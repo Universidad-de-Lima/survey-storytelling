@@ -1,0 +1,1737 @@
+/* ==================================================================
+   COMPONENTS.CSS — capa única (fusión portal + reporte, plan v3.1).
+   Orden de precedencia: portal/components.css > portal/sections.css > dashboard/components.css > dashboard/sections.css.
+   Decisiones en backup/migracion-20261102/_fusion-decisiones.log.eliminado
+   ================================================================== */
+
+.card {background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);}
+
+.repo-card {background: linear-gradient(135deg, var(--card) 0%, rgba(245,245,245,0.3) 100%);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;}
+
+.repo-card-inner {display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px;}
+
+.repo-card-tag {display: inline-flex; align-items: center;
+  background: rgba(26,26,26,0.08);
+  color: var(--primary);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: var(--font-family-primary);
+  font-size: var(--text-md);
+  font-weight: var(--font-semibold);}
+
+.repo-card-path {line-height: 17px;
+  margin: 8px 0 0;
+  font-family: var(--font-family-primary);
+  font-size: var(--text-sm);
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;}
+
+.bar-rose {background: var(--ulima-red);}
+
+.bar-amber {background: var(--ulima-yellow);}
+
+.survey-card {border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(245,245,245,0.3);
+  padding: 16px 20px;}
+
+.survey-card-title {font-size: var(--text-lg); line-height: 20px; font-weight: var(--font-bold); color: var(--foreground);
+  margin: 0 0 12px;}
+
+.filter-container-wrap {display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;}
+
+.filter-container-wrap > .filter-group {flex: 1 1 0;
+  min-width: 100px;}
+
+.filter-container-wrap > .filter-group .filter-select {min-width: 0;}
+
+.filter-container-wrap > .filter-reset {flex: 0 0 auto;
+  margin-left: 0;}
+
+.filter-label {line-height: 17px;
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  color: var(--gray-600);
+  letter-spacing: normal;
+  flex-shrink: 0;}
+
+.filter-reset {line-height: 17px;
+  padding: 6px 12px;
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--gray-600);
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  flex: 0 0 auto;
+  min-width: 90px;
+  position: relative;}
+
+.filter-multiselect-toggle {width: 100%;
+  min-width: 0;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;}
+
+.survey-filter-row {display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  margin-bottom: 14px;}
+
+.survey-filter-group {display: flex; align-items: center; gap: 6px;}
+
+.survey-filter-label {line-height: 17px; font-size: var(--text-sm); font-weight: var(--font-medium); color: var(--muted-foreground); white-space: nowrap;}
+
+.survey-filter-select {font-family: inherit; font-size: var(--text-md);
+  border: 1px solid var(--border); border-radius: 6px;
+  background: var(--background); color: var(--foreground);
+  padding: 5px 8px; max-width: 190px;}
+
+.survey-filter-reset {line-height: 17px;
+  font-family: inherit; font-size: var(--text-sm); font-weight: var(--font-medium);
+  border: 1px solid var(--border); border-radius: 6px;
+  background: var(--background); color: var(--foreground);
+  padding: 4px 10px; cursor: pointer;}
+
+.survey-filter-reset:hover {background: var(--muted);}
+
+.survey-bar-row {display: flex; align-items: center; gap: 10px; margin-bottom: 8px;}
+
+.survey-bar-label {width: 210px; flex-shrink: 0; font-size: var(--text-md); color: var(--foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+
+.survey-bar-wrap {flex: 1; height: 18px; background: var(--muted); border-radius: 4px; overflow: hidden;}
+
+.survey-bar {height: 100%; border-radius: 4px; min-width: 2px;}
+
+.survey-bar-value {width: 52px; flex-shrink: 0; text-align: right; font-size: var(--text-md); font-weight: var(--font-semibold); font-variant-numeric: tabular-nums;}
+
+.insight-box {background: var(--gray-50); border-left: 3px solid var(--black); padding: var(--space-lg) var(--space-xl); border-radius: var(--radius-lg); margin: var(--space-md) 0;}
+
+.insight-title {line-height: 18px; font-weight: var(--font-bold); color: var(--gray-700); margin-bottom: var(--space-xs); font-size: var(--text-md); letter-spacing: normal;}
+
+.insight-box.info .insight-title {color: var(--gray-900);}
+
+.insight-box.success .insight-title {color: var(--gray-900);}
+
+.survey-bars-vertical {display: flex; align-items: flex-end; gap: 10px; height: 180px; padding-top: 10px;}
+
+.survey-vbar {flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; min-width: 0;}
+
+.survey-vbar-fill {width: 100%; max-width: 44px; border-radius: var(--radius-md);}
+
+.survey-vbar-label {line-height: 15px; font-size: var(--text-xs); color: var(--muted-foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;}
+
+.survey-vbar-value {line-height: 17px; font-size: var(--text-sm); font-weight: var(--font-semibold); color: var(--foreground); font-variant-numeric: tabular-nums;}
+
+.survey-insight {border: 1px solid var(--border); border-radius: 10px;
+  background: rgba(245,245,245,0.3); padding: 14px 16px; margin-top: 14px;
+  font-size: var(--text-md); line-height: 19px; color: var(--muted-foreground);}
+
+.survey-insight strong {color: var(--foreground); font-weight: var(--font-semibold);}
+
+.survey-evidence {border-left: 4px solid rgba(26,26,26,0.5);
+  background: rgba(26,26,26,0.05);
+  padding: 8px 8px 8px 16px;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: rgba(26,26,26,0.8);
+  margin-top: 14px;
+  font-size: var(--text-lg);
+  line-height: 22px;}
+
+.survey-evidence strong {font-style: normal; font-weight: var(--font-semibold); color: var(--foreground);}
+
+.survey-evidence code {line-height: 17px;
+  background: var(--muted);
+  border: 1px solid rgba(232,232,232,0.6);
+  border-radius: 4px;
+  font-family: var(--font-family-primary);
+  font-size: var(--text-sm);
+  padding: 2px 6px;
+  color: rgba(26,26,26,0.9);}
+
+.kpi-card {background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  text-align: center;}
+
+.btn-dashboard[disabled] {opacity: 0.5; cursor: not-allowed;}
+
+.btn-primary[disabled] {opacity: 0.5; cursor: not-allowed;}
+
+.ring-grupo {line-height: 15px;
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--muted-foreground, var(--gray-500));
+  border-bottom: 1px solid var(--border, #e6e8eb);
+  padding-bottom: 5px;
+  margin: 18px 0 12px;}
+
+.ring-grid {display: grid;
+  
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 18px 14px;
+  max-width: 980px;}
+
+.ring {text-align: center;}
+
+.ring.pendiente .ring-nom {color: var(--muted-foreground, var(--gray-500));}
+
+.ring.pendiente .ring-centro b {color: var(--muted-foreground, var(--gray-500));}
+
+.ring.pendiente .ring-per {color: var(--ring-pendiente);}
+
+.ring.pendiente .ring-satisf span {color: var(--ring-pendiente);}
+
+.ring.pendiente .ring-tend {color: var(--ring-pendiente);}
+
+.ring-aro {position: relative;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 7px;
+  border-radius: var(--radius-full);}
+
+.ring-aro.vacio {background: conic-gradient(var(--ring-vacio) 0 100%);}
+
+.ring-centro {position: absolute;
+  inset: 8px;
+  background: var(--card, #fff);
+  border-radius: var(--radius-full);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;}
+
+.ring-centro b {font-size: 11px;
+  font-weight: var(--font-bold);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+overflow-wrap: anywhere;}
+
+.ring-centro i {line-height: 11px;
+  font-style: normal;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: normal;
+  color: var(--c, var(--muted-foreground, var(--gray-500)));
+  margin-top: 2px;}
+
+.ring-nom {display: block;
+  font-size: 11px;
+  font-weight: var(--font-medium);
+  line-height: 14px;
+overflow-wrap: anywhere;}
+
+.ring-per {line-height: 15px;
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--muted-foreground, var(--gray-500));
+  margin-top: 1px;
+overflow-wrap: anywhere;}
+
+.ring-satisf {display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 6px;}
+
+.ring-satisf .ring-barra {width: 40px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: var(--ring-track);
+  overflow: hidden;}
+
+.ring-satisf .ring-barra i {display: block; height: 100%;}
+
+/* Etiqueta que da contexto a la barra de satisfacción: mismo tono que la barra (y que la
+   palabra «NPS» del centro del aro); sin dato, el gris de siempre. */
+.ring-satisf .ring-satisf-label {font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  color: var(--c, var(--muted-foreground, var(--gray-500)));
+  white-space: nowrap;}
+
+.ring-satisf span {line-height: 15px; font-size: var(--text-xs); font-weight: var(--font-bold);}
+
+.ring-tend {line-height: 15px;
+  display: block;
+  font-size: var(--text-xs);
+  font-weight: var(--font-bold);
+  margin-top: 4px;
+overflow-wrap: anywhere;}
+
+/* El color lo pone la pantalla con `--c` (el del aro del NPS); verde y rojo quedan de respaldo. */
+.ring-tend.sube {color: var(--c, var(--ulima-green));}
+
+.ring-tend.baja {color: var(--c, var(--ulima-red));}
+
+.ring-tend.pendiente {color: var(--muted-foreground, var(--gray-500)); font-weight: var(--font-regular);}
+
+.sin-dato {color: var(--muted-foreground, var(--gray-500));}
+
+.preguntas {display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);}
+
+.preguntas-aviso {background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);}
+
+.preguntas-aviso-titulo {font-size: var(--text-2xl);
+  line-height: 27px;
+  font-weight: var(--font-bold);
+  color: var(--foreground);
+  margin-bottom: var(--space-sm);}
+
+.preguntas-aviso-texto {font-size: var(--text-lg);
+  line-height: 21px;
+  color: var(--gray-600);}
+
+.preguntas-etiqueta {display: block;
+  font-size: var(--text-sm);
+  line-height: 17px;
+  font-weight: var(--font-medium);
+  color: var(--gray-600);
+  margin-bottom: var(--space-xs);}
+
+.preguntas-fila {display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);}
+
+.preguntas-campo {flex: 1 1 320px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  color: var(--foreground);}
+
+.preguntas-campo:focus-visible {outline: var(--focus-outline);
+  outline-offset: var(--focus-outline-offset);}
+
+.preguntas-boton {padding: 10px 18px;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: var(--font-medium);
+  cursor: pointer;}
+
+.preguntas-boton:hover {opacity: 0.9;}
+
+.preguntas-respuestas {display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);}
+
+.fuera-de-alcance .preguntas-burbuja-respuesta {border-style: dashed;}
+
+.preguntas-respuesta-titulo {font-size: var(--text-xl);
+  line-height: 20px;
+  font-weight: var(--font-bold);
+  color: var(--foreground);
+  margin-bottom: var(--space-sm);}
+
+.preguntas-burbuja-pregunta {margin: 0 0 var(--space-sm);
+  text-align: right;}
+
+.preguntas-burbuja-pregunta > span {display: inline-block;
+  max-width: 100%;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px 14px 2px 14px;
+  background: var(--muted);
+  font-size: var(--text-lg);
+  line-height: 20px;
+  color: var(--foreground);
+  text-align: left;}
+
+.preguntas-burbuja-respuesta {display: inline-block;
+  max-width: 92%;
+  padding: var(--space-md) var(--space-lg);
+  border: 1px solid var(--border);
+  border-radius: 14px 14px 14px 2px;
+  background: var(--muted);}
+
+.preguntas-resultado {margin: var(--space-sm) 0 0;
+  font-size: var(--text-xl);
+  line-height: 21px;
+  color: var(--foreground);}
+
+.preguntas-lista {display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  font-size: var(--text-lg);
+  line-height: 21px;
+  color: var(--foreground);}
+
+.preguntas-fuente {margin-top: var(--space-md);
+  font-size: var(--text-md);
+  line-height: 18px;
+  color: var(--gray-600);}
+
+/* Los KPI usan una sola regla de rejilla (`.survey-kpi-grid`, más abajo) en Portal y en
+   Dirección: las tarjetas se reparten el ancho disponible. Antes el Portal público tenía
+   una excepción —columnas fijas de 300 px centradas— que dejaba dos tarjetas sueltas y se
+   desbordaba a partir de cuatro. */
+
+body[data-portal-variant="publica"] #uploadBtn {display: none;}
+
+body[data-portal-variant="publica"] #uploadModalOverlay {display: none;}
+
+/* La tabla detallada pública no muestra Ponderado ni Categoría (columnas 5 y 6 del orden actual:
+   Dimensión · Respuestas · Nivel de Satisfacción · VS PROMEDIO · Ponderado · Categoría ·
+   Distribución); en Dirección y en la ficha se ven todas. Se ocultan aquí —y no reestructurando las
+   filas— para no romper los data-rotulo que añade el constructor. */
+body[data-portal-variant="publica"] #tabla-preguntas th:nth-child(5),
+body[data-portal-variant="publica"] #tabla-preguntas td:nth-child(5),
+body[data-portal-variant="publica"] #tabla-preguntas th:nth-child(6),
+body[data-portal-variant="publica"] #tabla-preguntas td:nth-child(6) {display: none;}
+
+.upload-modal-overlay {position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 24px;}
+
+.upload-modal-overlay[hidden] {display: none;}
+
+.upload-modal {background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  width: 100%;
+  max-width: 640px;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);}
+
+.upload-modal-header {display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);}
+
+.upload-modal-header h2 {font-size: 1.1rem; margin: 0;}
+
+.upload-modal-body {padding: 22px;
+  max-height: 60vh;
+  overflow-y: auto;}
+
+.upload-label {display: block;
+  font-size: 0.85rem;
+  font-weight: var(--font-medium);
+  margin: 14px 0 6px;
+  color: var(--foreground);}
+
+.upload-dropzone {border: 2px dashed var(--border);
+  border-radius: 12px;
+  padding: 28px 18px;
+  text-align: center;
+  color: var(--muted-foreground);
+  margin-top: 8px;
+  transition: border-color 0.15s, background 0.15s;}
+
+.upload-dropzone.dragover {border-color: var(--ulima-orange);
+  background: var(--ulima-orange-soft);}
+
+.upload-dropzone p {margin: 0 0 12px;}
+
+.upload-file-list {margin-top: 14px; display: flex; flex-direction: column; gap: 8px;}
+
+.upload-file-item {border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--muted);}
+
+.upload-file-item.has-ok {border-left: 3px solid var(--ulima-green);}
+
+.upload-file-item.has-error {border-left: 3px solid var(--ulima-red);}
+
+.upload-file-item.has-pending {border-left: 3px solid var(--ulima-orange);}
+
+.upload-file-errors {font-size: 0.8rem; color: var(--ulima-red); margin-top: 4px;}
+
+.upload-file-name {font-weight: var(--font-semibold);
+  font-size: 0.9rem;
+  word-break: break-all;}
+
+.upload-file-meta {font-size: 0.8rem; color: var(--muted-foreground); margin-top: 2px;}
+
+.upload-summary {margin-top: 12px; font-size: 0.9rem; color: var(--muted-foreground);}
+
+.upload-status {margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  background: rgba(128, 128, 128, 0.12);}
+
+.upload-status-info {background: var(--gray-100); color: var(--foreground);}
+
+.upload-status-error {background: var(--ulima-red-soft); color: var(--ulima-red);}
+
+.upload-status[hidden] {display: none;}
+
+/* La línea de avance que la ventana pide a /api/estado mientras el ETL trabaja. */
+.upload-traza {display: block;
+   margin-top: 6px;
+   font-size: 0.8rem;
+   line-height: 1.4;
+   word-break: break-word;}
+
+.btn-primary {display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.9rem;
+  font-weight: var(--font-medium);
+  cursor: pointer;
+  transition: opacity 0.15s;}
+
+.btn-primary:hover {opacity: 0.9;}
+
+.survey-section {margin-bottom: var(--space-bloque);}
+/* El único hueco largo del proyecto: el espacio sobre cada título de sección. */
+.survey-section:has(> .survey-section-title) {margin-top: var(--space-titulo);}
+
+/* En el Dashboard el título es lo primero de la vista: 6 px de margen más los
+   24 px de relleno del contenedor dan los mismos 30 px que hay entre la tarjeta
+   de metadatos y el primer título de un ítem. */
+.survey-section.dash-seccion {margin-top: 6px;}
+
+.survey-section:last-child {margin-bottom: 0;}
+
+.survey-section-title {line-height: 27px;
+  display: flex; align-items: center; gap: 8px;
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  color: var(--gray-900);
+  letter-spacing: normal;
+  font-family: var(--font-family-display);
+  margin: 0 0 var(--space-bloque);}
+
+.survey-section-title svg {color: var(--primary);}
+
+.survey-subsection-title {font-size: var(--text-lg);
+  line-height: 20px;
+  font-weight: var(--font-bold);
+  color: var(--gray-700);
+  margin: var(--space-subtitulo) 0 var(--space-bloque);
+  letter-spacing: normal;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);}
+
+.survey-subsection-title::before {content: '';
+  width: 3px;
+  height: 14px;
+  background: var(--ulima-orange);
+  border-radius: var(--radius-xs);}
+
+.survey-kpi-grid {display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;}
+
+.survey-kpi {position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: rgba(245,245,245,0.3);
+  padding: 16px;
+  box-shadow: 0 1px 3px 0 rgba(0,0,0,0.1), 0 1px 2px -1px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;}
+
+.survey-kpi-bar-top {position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;}
+
+.survey-kpi-body {min-width: 0; flex: 1;}
+
+.survey-kpi-value {font-size: var(--text-3xl); font-weight: var(--font-bold); letter-spacing: -1px; line-height: 26px; margin: 0;}
+
+.survey-kpi-icon {width: 24px; height: 24px;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-lg);
+  color: var(--white);}
+
+.survey-kpi-icon svg {width: 66%; height: 66%;}
+
+.survey-kpi-label {font-size: var(--text-sm); line-height: 17px; font-weight: var(--font-medium); color: var(--kpi-texto, var(--kpi-color, var(--foreground))); letter-spacing: 0; margin-top: 6px; white-space: nowrap;}
+
+.survey-kpi-meta {font-size: var(--text-sm); color: var(--muted-foreground); margin-top: 4px; line-height: 15px;}
+
+.grid-2 .card {padding-right: 16px;
+  padding-bottom: var(--space-interno-bajo);}
+
+/* Ni la gráfica ni su última fila suman margen: el aire de abajo lo pone el relleno. */
+.grid-2 .card .bar-chart:last-child {margin-bottom: 0;}
+
+.grid-2 .card .bar-chart .bar-item:last-child {margin-bottom: 0;}
+
+.card-title {font-size: var(--text-lg);
+  line-height: 20px;
+  font-weight: var(--font-bold);
+  color: var(--gray-700);
+  margin-bottom: var(--space-lg);
+  letter-spacing: normal;
+  padding-left: 12px;
+  margin-top: 4px;}
+
+.bar-chart {margin: var(--space-sm) 0;
+  padding-left: 12px;}
+
+.bar-label {width: 230px;
+  font-size: var(--text-sm);
+  font-weight: var(--font-regular);
+  color: var(--gray-700);
+  flex-shrink: 0;
+  text-align: right;
+  line-height: 13px;
+  min-height: 1.2em;
+  overflow: hidden;}
+
+.bar-label .bar-label-text {display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;}
+
+.bar-container {flex: 1;
+  height: 22px;
+  background: var(--gray-100);
+  border-radius: var(--radius-md);
+  overflow: visible;
+  position: relative;
+  /* Las barras no son enlaces: el cursor normal evita que parezcan clicables. */
+  cursor: default;}
+
+#top3-cards .bar-container {cursor: default;}
+
+.bar-fill {position: relative;
+  height: 100%;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: var(--space-sm);
+  transition: opacity 0.3s ease;}
+
+.bar-fill.high {background: var(--gray-700);}
+
+.bar-fill.medium {background: var(--gray-400);}
+
+.bar-tooltip {position: fixed;
+  background: rgba(0, 0, 0, 0.80);
+  color: white;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  font-size: var(--text-md);
+  font-weight: var(--font-regular);
+  pointer-events: none;
+  z-index: 1050;
+  display: none;
+  max-width: 320px;
+  white-space: normal;}
+
+/* La tabla de comentarios muestra diez filas; el resto se carga al desplazarse. */
+.table-scroll:has(#tabla-explorador-comentarios) {max-height: 630px; overflow-y: auto;}
+
+/* La capa de la cabecera cubre el tramo de barra que cae a su altura: la barra se ve por detrás,
+   como si arrancara justo debajo de la cabecera. */
+.tabla-banda {position: relative;}
+
+.tabla-banda-tapa {
+  position: absolute;
+  /* 1 px de la caja es el borde de la tabla: la capa arranca donde arranca la cabecera, no antes. */
+  top: 1px;
+  right: 0;
+  width: 18px;
+  height: 31px;
+  background: var(--gray-700);
+  border-top-right-radius: calc(var(--radius-lg) - 1px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* El canal de la barra deja una franja a la derecha de la cabecera. Se rellena con el mismo gris de la
+   cabecera para que la franja parezca continua hasta el borde; el fondo no se desplaza, así que solo
+   cubre el alto de la cabecera. */
+.table-scroll:has(#tabla-explorador-comentarios) {
+  background-image: linear-gradient(to right, transparent calc(100% - 16px), var(--gray-700) calc(100% - 16px));
+  background-repeat: no-repeat;
+  background-size: 100% 31px;
+  background-position: top left;
+}
+
+/* El encabezado se queda fijo mientras se recorre la lista. */
+#tabla-explorador-comentarios thead th {position: sticky; top: 0; z-index: 1;}
+
+/* Hover estándar: los botones que no traen borde reservan un contorno transparente que se dibuja en
+   naranja al pasar el ratón. Se usa outline y no border porque el outline no altera el tamaño. */
+.btn-primary {outline: 1px solid transparent; outline-offset: -1px;}
+
+.btn-dashboard:not(:disabled):hover,
+.icon-btn:not(:disabled):hover,
+.btn-primary:not(:disabled):hover,
+.btn-download:not(:disabled):hover,
+.btn-zip:not(:disabled):hover,
+.file-tab:not(:disabled):hover {outline-color: var(--ulima-orange);}
+
+/* Columna «Ciclo»: se oculta entera cuando el ítem no tiene ciclos (los datos llegan como «NA»). */
+.survey-table.sin-ciclo th:nth-child(2),
+.survey-table.sin-ciclo td:nth-child(2) {display: none;}
+
+.survey-table-wrap {overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);}
+
+.table-scroll thead th:first-child {border-top-left-radius: var(--radius-lg);}
+
+.table-scroll thead th:last-child {border-top-right-radius: var(--radius-lg);}
+
+.survey-table-wrap thead th:first-child {border-top-left-radius: var(--radius-lg);}
+
+.survey-table-wrap thead th:last-child {border-top-right-radius: var(--radius-lg);}
+
+.survey-table {line-height: 17px; width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--text-sm);}
+
+/* Cabeceras que se escriben tal cual, sin el paso a mayúsculas de la tabla. */
+.survey-table th.th-minusculas {text-transform: none;}
+
+.survey-table th {line-height: 15px;
+  background: var(--gray-700);
+  color: white;
+  padding: var(--space-sm) var(--space-md);
+  text-align: left;
+  font-weight: var(--font-medium);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 10;}
+
+.survey-table td {border-bottom: 1px solid var(--gray-200);
+  padding: var(--space-sm) var(--space-md);
+  color: rgba(26,26,26,0.85);
+  vertical-align: top;
+  font-weight: var(--font-regular);}
+
+.survey-table td.text-center {white-space: nowrap;}
+
+.survey-table tr:last-child td {border-bottom: none;}
+
+.survey-table .text-center {text-align: center;}
+
+.survey-dist-bar {display: flex; height: 32px; border-radius: var(--radius-md); overflow: hidden; margin-bottom: 12px;}
+
+.survey-legend {line-height: 17px; display: flex; flex-wrap: wrap; gap: 14px; font-size: var(--text-sm); color: var(--muted-foreground);}
+
+.survey-legend-item {display: flex; align-items: center; gap: 6px;}
+
+.survey-legend-dot {width: 10px; height: 10px; border-radius: var(--radius-md); flex-shrink: 0;}
+
+.csat-distribution {background: rgba(245,245,245,0.3);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  margin-bottom: var(--space-bloque);}
+
+.csat-bar {line-height: 17px;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);}
+
+#nps-bar {line-height: 17px;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);}
+
+.csat-bar-row {display: flex;
+  height: 32px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;}
+
+.csat-label {white-space: nowrap;
+  font-size: var(--text-md);
+  letter-spacing: 0;}
+
+.heatmap-cell {padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  font-weight: var(--font-bold);
+  text-align: center;
+  white-space: nowrap;}
+
+.heat-high {background: var(--gray-700); color: white;}
+
+.heat-medium {background: var(--gray-400); color: white;}
+
+.distribution-bar {width: 100%;
+  height: 16px;
+  display: flex;
+  border-radius: var(--radius-md);
+  overflow: hidden;}
+
+.distribution-segment {line-height: 12px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-xxs);
+  font-weight: var(--font-bold);
+  color: white;
+  cursor: default;}
+
+.insight-box.warning {background: var(--gray-50);
+  border-left: 3px solid var(--black);
+  padding: var(--space-lg) var(--space-xl);
+  border-radius: var(--radius-lg);
+  margin: var(--space-bloque) 0;}
+
+.insight-box.warning .insight-title {line-height: 18px;
+  font-weight: var(--font-bold);
+  color: var(--gray-900);
+  margin-bottom: var(--space-xs);
+  font-size: var(--text-md);
+  letter-spacing: normal;}
+
+.insight-box.warning .insight-text {color: var(--gray-600);
+  font-size: var(--text-md);
+  font-weight: var(--font-regular);
+  line-height: 1.5;}
+
+.kpi-bar {height: 6px;
+  background: var(--gray-100);
+  border-radius: var(--radius-sm);
+  margin-top: var(--space-md);
+  overflow: hidden;}
+
+.kpi-bar-fill {height: 100%;
+  border-radius: var(--radius-sm);}
+
+.kpi-meta {line-height: 17px;
+  font-size: var(--text-sm);
+  margin-top: var(--space-sm);
+  font-weight: var(--font-medium);}
+
+.csat-segment:hover {opacity: 0.85;}
+
+.dist-label {white-space: nowrap;
+  overflow: visible;
+  position: relative;
+  z-index: 1;}
+
+.insight-box.alert {background: var(--gray-50);
+  border-color: var(--black);}
+
+.insight-box.success {background: var(--gray-50);
+  border-color: var(--black);}
+
+.insight-box.info {background: var(--gray-50);
+  border-color: var(--black);}
+
+.insight-box.alert .insight-title {color: var(--gray-900);}
+
+.filter-ciclo-actions {display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex: 1 1 0;
+  min-width: 130px;
+  overflow: visible;}
+
+.filter-ciclo-actions .filter-group {flex: 1 1 0;
+  min-width: 130px;
+  max-width: none;}
+
+.filter-ciclo-actions .filter-reset {margin-left: 0;
+  align-self: center;}
+
+.bar-fill.medium .bar-value {color: var(--white);}
+
+.bar-value-outside {position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray-700);
+  margin-left: var(--space-sm);
+  white-space: nowrap;
+  z-index: var(--z-base);}
+
+.bar-value-outside::before {content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 8px;
+  height: 1px;
+  background: var(--gray-400);}
+
+.survey-table.sin-ciclo th:nth-child(2) {display: none;}
+
+.survey-table.sin-ciclo td:nth-child(2) {display: none;}
+
+.distribution-bar.animated {animation: stackedGrow 0.6s ease-out forwards;}
+
+.distribution-segment:hover {opacity: 0.8;}
+
+#sentimiento-bar-chart .bar-value-outside::before {display: none;}
+
+#seg-nps-container .bar-value-outside::before {display: none;}
+
+#tabla-preguntas th.text-center {text-align: center;}
+
+#tabla-detalle th.text-center {text-align: center;}
+
+#tabla-visibilidad th.text-center {text-align: center;}
+
+#tabla-nps-carrera th.text-center {text-align: center;}
+
+#tabla-preguntas td:nth-child(2) {white-space: nowrap;}
+
+#tabla-preguntas td:nth-child(3) {white-space: nowrap;}
+
+/* La primera columna de «Nivel de Satisfacción detallado por dimensión» va en una línea mientras
+   la fila siga siendo fila (≥481 px). El nombre más largo de la taxonomía —«Software especializado
+   empleado en la carrera»— pide 229 px y la columna se quedaba con 227 px a 960 px de ventana, así
+   que se partía en dos por dos píxeles; y a 860 px se partían 5 filas en 1.5 y 6 en 1.0. Con el
+   «no partir», la columna toma su ancho real y la tabla no cambia de ancho: el resto de columnas
+   cede 3–6 px cada una y las barras de «Distribución» pierden 3–8 px. Por debajo de 481 px manda el
+   patrón de tarjetas. */
+@media (min-width: 481px) {
+  #tabla-preguntas th:first-child,
+  #tabla-preguntas td:first-child {white-space: nowrap;}
+}
+
+#tabla-visibilidad td:nth-child(2) {white-space: nowrap;}
+
+#tabla-visibilidad td:nth-child(3) {white-space: nowrap;}
+
+/* La columna de la carrera va siempre en una línea: «Negocios Internacionales» necesita
+   176 px (11 px de fuente más 24 de relleno). Las dos cabeceras «VS PROMEDIO (… %)» pueden
+   ocupar dos líneas, que es lo que libera ese ancho sin tocar las cifras. */
+@media (min-width: 769px) {
+  #tabla-detalle th:first-child,
+  #tabla-detalle td:first-child {min-width: 176px;
+    white-space: nowrap;}
+
+  #tabla-detalle th:nth-child(4),
+  #tabla-detalle th:nth-child(6) {white-space: normal;}
+}
+
+/* Banda de tableta (481–768 px): la regla de arriba no llega y, con la tabla forzada a 900 px,
+   la primera columna se quedaba con 135 px, así que «Maestría en Gestión de Ingeniería de la
+   Construcción» o «Dirección de Empleabilidad, Alumni y Vinculación Empresarial» se partían en
+   2–4 líneas. Aquí se mantiene en una línea: la tabla crece 9–52 px y el contenedor, que en esta
+   banda ya se desplaza en horizontal, absorbe la diferencia. Por debajo de 481 px la fila deja de
+   ser fila (patrón de tarjetas) y esto no aplica. */
+@media (min-width: 481px) and (max-width: 768px) {
+  #tabla-detalle th:first-child,
+  #tabla-detalle td:first-child {white-space: nowrap;}
+}
+
+/* La primera columna de «Detalle por …» usa el mismo relleno de 12 px que el resto de tablas: la
+   alineación izquierda se unifica en 12 px en todas las tablas del portal (2026-11-13). */
+
+/* Las dos cabeceras «VS PROMEDIO (x %)» parten igual: cuando el JS detecta que una ocupa dos
+   líneas y la otra una, marca las dos con «dos-lineas» y aquí se manda la referencia a su línea. */
+#tabla-detalle th.dos-lineas #detalle-promedio-ref,
+#tabla-detalle th.dos-lineas #detalle-promedio-nps-ref {display: block;}
+
+/* La referencia del promedio viaja entera: si la cabecera no cabe, el salto ocurre ANTES del
+   paréntesis («VS PROMEDIO» / «(89,16 %)») y nunca dentro («(89,16» / «%)»), que era como
+   quedaba en las encuestas con cifras más anchas. Vale para las dos tablas que la usan. */
+#tabla-detalle th #detalle-promedio-ref,
+#tabla-detalle th #detalle-promedio-nps-ref,
+#tabla-preguntas th #preguntas-promedio-ref {white-space: nowrap;}
+
+/* Cabeceras de esta tabla con el relleno general de 12 px, igual que el cuerpo y que el resto de
+   tablas. Consecuencia asumida: «VS PROMEDIO (x %)» ya no cabe en una línea en 1.6 y 1.7 y se parte
+   antes del paréntesis; `igualarCabecerasPromedio` marca las dos cabeceras a la vez para que la
+   referencia caiga en la segunda línea en ambas. */
+
+@media (max-width: 768px) {
+
+  .ring-grid {grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-columns: minmax(0, 1fr);}
+
+  .filter-group {flex: 1 1 0;
+    min-width: 0;}
+
+  .filter-reset {flex: 0 0 auto;
+    margin-left: auto;
+    min-width: 64px;
+    padding: 4px 8px;
+    text-align: center;}
+
+  .bar-label {line-height: 17px; width: 230px; font-size: var(--text-sm);}
+
+  .survey-section-title {font-size: var(--text-xl); line-height: 21px;}
+
+  /* Con el título en 14 px, el subtítulo baja a 12 para no quedarle a un píxel. */
+  .survey-subsection-title {font-size: var(--text-md);}
+
+  #tabla-detalle {min-width: 900px;}
+
+  #tabla-preguntas {min-width: 750px;}
+
+  #tabla-visibilidad {min-width: 750px;}
+
+  .header-brand {gap: var(--space-sm);}
+
+  .main-content {padding: var(--space-lg) var(--space-md);}
+
+  .section {margin-bottom: var(--space-3xl);}
+
+  .section-title {font-size: var(--text-xl); line-height: 21px;}
+
+  .filter-ciclo-actions {flex: 1 1 100%;
+    gap: var(--space-sm);}
+
+  .filter-ciclo-actions .filter-group {flex: 1 1 auto;}
+
+  .bar-container {margin-right: 40px;}
+
+  .bar-value {line-height: 15px;
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--dark);
+    margin-left: 6px;
+    min-width: auto;
+    font-size: var(--text-xs);}
+
+  .bar-value::before {display: none;}
+
+  .bar-value-outside::before {display: none;}
+
+  .insight-box {padding: var(--space-md) var(--space-lg);}
+
+  .table-scroll {max-height: 380px;
+    overflow-y: auto;}
+
+  .survey-table th {top: 0;}
+
+}
+
+@media (max-width: 480px) {
+
+  .ring-grupo {letter-spacing: normal;}
+
+  .ring-per {line-height: 17px; font-size: var(--text-sm);}
+
+  .ring-tend {line-height: 17px; font-size: var(--text-sm);}
+
+  .filter-group {flex: 1 1 calc(33.333% - var(--space-sm));}
+
+  .filter-reset {flex: 1 1 calc(33.333% - var(--space-sm));}
+
+  .bar-label {line-height: 15px;
+    width: 100%;
+    text-align: left;
+    min-height: auto;
+    font-size: var(--text-xs);}
+
+  .main-content {padding: var(--space-md) var(--space-sm);}
+
+  .section-title {font-size: var(--text-xl); line-height: 21px;}
+
+  .bar-container {margin-right: 40px;}
+
+  .bar-value {position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--dark);
+    margin-left: 6px;
+    min-width: auto;}
+
+  .bar-value::before {display: none;}
+
+  .bar-value-outside::before {display: none;}
+
+  .csat-bar {line-height: 17px; font-size: var(--text-xs);}
+
+  .legend {line-height: 15px; font-size: var(--text-xs);}
+
+    .table-scroll {max-height: 300px;}
+
+}
+
+@media (min-width: 768px) {
+
+  .survey-kpi-value {font-size: var(--display-md); line-height: 31px;}
+
+  .survey-kpi-icon {width: 28px; height: 28px;}
+
+  .survey-table-wrap {overflow: visible;}
+
+}
+
+@media (max-width: 780px) {
+
+  .filter-container {gap: var(--space-md);
+    padding: var(--space-sm) var(--space-md);
+    overflow: visible;}
+
+}
+
+@keyframes stackedGrow {from { max-width: 0%; }
+  to   { max-width: 100%; }}
+
+/* ── Cabecera del informe (variante informe: sin menú lateral ni navegación) ── */
+/* ── Columnas prioritarias (fase 4): en tableta la tabla detallada de Dirección muestra
+   Dimensión · Top 3 · Ponderado · Distribución; Top 2 Box (3) y Categoría (5) se ocultan.
+   La portada pública no entra aquí: ya oculta Ponderado y Categoría por la regla de la variante. ── */
+@media (max-width: 768px) {
+  body:not([data-portal-variant="publica"]) #tabla-preguntas th:nth-child(3),
+  body:not([data-portal-variant="publica"]) #tabla-preguntas td:nth-child(3),
+  body:not([data-portal-variant="publica"]) #tabla-preguntas th:nth-child(5),
+  body:not([data-portal-variant="publica"]) #tabla-preguntas td:nth-child(5) { display: none; }
+}
+
+/* ── Filas como tarjetas en móvil (fase 4): cada celda muestra su rótulo. ── */
+@media (max-width: 480px) {
+  /* Sin esto las tablas conservaban el `min-width` de la banda de tableta (900 y 750 px): cada
+     tarjeta medía 900 px dentro de una pantalla de 380–440 y los valores quedaban fuera de vista,
+     así que se veían los rótulos sin sus cifras. En tarjetas no hay columnas que alinear. */
+  #tabla-preguntas, #tabla-detalle, #tabla-visibilidad {min-width: 0;}
+
+      #tabla-preguntas thead, #tabla-detalle thead, #tabla-visibilidad thead { display: none; }
+  #tabla-preguntas tbody tr, #tabla-detalle tbody tr, #tabla-visibilidad tbody tr {
+    display: block; border: 1px solid var(--border); border-radius: var(--radius-md);
+    margin-bottom: var(--space-md); padding: var(--space-sm) var(--space-md); background: var(--card);
+  }
+  #tabla-preguntas td, #tabla-detalle td, #tabla-visibilidad td {
+    display: flex; justify-content: space-between; align-items: center; gap: var(--space-md);
+    border: 0; padding: 4px 0; text-align: right;
+  }
+  /* El rótulo de la tarjeta va en la misma caja que la cabecera de la tabla en escritorio
+     (`th { text-transform: uppercase }`): «Vs promedio» se lee «VS PROMEDIO» en los dos sitios. */
+  #tabla-preguntas td::before, #tabla-detalle td::before, #tabla-visibilidad td::before {
+    content: attr(data-rotulo); font-weight: var(--font-semibold); color: var(--muted-foreground);
+    text-align: left; flex-shrink: 0; text-transform: uppercase;
+  }
+  /* En público la columna se llama «Nivel de Satisfacción» también en la tarjeta. */
+  body[data-portal-variant="publica"] #tabla-preguntas td[data-rotulo="Top 3 Box"]::before {
+    content: 'Nivel de Satisfacción';
+  }
+}
+
+/* Texto de carga de las cáscaras */
+.texto-carga {
+  padding: var(--space-xl) 0;
+  font-size: var(--text-md);
+  color: var(--muted-foreground);
+}
+
+/* ══ Titular de sección y nota colapsable (plan v3.5) ═══════════════════════
+   El titular da el mensaje clave en una línea; el detalle queda detrás de
+   «Ver detalle» para no alargar la página. Componente nuevo: no reescribe
+   .insight-box/.insight-title/.insight-text (los usa sentiment-view). */
+.section-headline {
+  font-size: var(--text-md);
+  line-height: 20px;
+  color: var(--gray-700);
+  margin: var(--space-sm) 0 var(--space-bloque);
+  /* Ocupa todo el ancho disponible: una línea si cabe y envuelve solo cuando la
+     pantalla no alcanza (el ancho lo fija .main-content). */
+  max-width: 100%;
+  text-wrap: pretty;
+}
+
+/* Notas del informe: título y texto siempre visibles, sin plegado. */
+.insight-title + .insight-text {margin-top: var(--space-sm);}
+
+/* ── Tarjetas del Ejecutivo: nombre, valor y comparativa ──
+   El nombre va arriba, el valor en medio y la comparativa debajo. El alto mínimo es el
+   mismo para todas las tarjetas, con o sin periodo anterior. */
+/* Relleno simétrico: el aire de arriba y el de abajo son el mismo (16 px). Sin alto mínimo
+   ni reparto «space-between», que empujaba el pie y dejaba el hueco solo abajo. */
+#ejecutivo .survey-kpi {padding: 16px 20px;}
+
+#ejecutivo .survey-kpi-body {display: flex;
+  flex-direction: column;
+  gap: 2px;}
+
+#ejecutivo .survey-kpi-body .survey-kpi-label {margin: 0;
+  order: -1;}
+
+#ejecutivo .survey-kpi-value {margin-top: 4px;}
+
+#ejecutivo .survey-kpi-icon {align-self: flex-end;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md, 8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--kpi-color) 15%, transparent);
+  color: var(--kpi-color);}
+
+/* El pie va con el color de su KPI, igual que la cabecera: el signo lo dice la flecha. */
+#ejecutivo .survey-kpi-tend {margin: 6px 0 0;
+  font-size: 11px;
+  font-weight: var(--font-regular);
+  line-height: 14px;
+  color: var(--kpi-texto, var(--kpi-color, var(--foreground)));
+  white-space: nowrap;}
+
+#ejecutivo .survey-kpi-tend.sube,
+#ejecutivo .survey-kpi-tend.baja {color: var(--kpi-texto, var(--kpi-color, var(--foreground)));}
+
+/* Sin periodo anterior no hay cifra, pero la linea sigue siendo del KPI: mismo color y
+   peso normal para distinguirla de una comparativa real. */
+#ejecutivo .survey-kpi-tend.pendiente {color: var(--kpi-texto, var(--kpi-color, var(--foreground)));
+  font-weight: var(--font-regular);}
+
+/* ── Tablero: que entre sin barra vertical en pantallas de oficina ──
+   Medido con el DOM real: a 1440×900 el panel de anillos desbordaba 109 px y a
+   1280×800, 209 px. Los recortes se hacen por ALTO de ventana (no por ancho) para
+   no tocar la legibilidad del resto de vistas ni de la ficha. */
+@media (max-height: 950px) {
+  .ring-aro {width: 60px; height: 60px;}
+  .ring-grid {gap: 12px 14px;}
+  .ring-grupo {margin: 12px 0 8px; padding-bottom: 4px;}
+  .ring-nom, .ring-per, .ring-tend {line-height: 14px;}
+  }
+
+@media (max-height: 820px) {
+  .ring-aro {width: 48px; height: 48px;}
+    .ring-grid {gap: 10px 12px;}
+  .ring-grupo {margin: 10px 0 6px;}
+}
+
+/* --- Análisis cualitativo: prioridades por núcleo --- */
+.cuali-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-bloque);
+  align-items: start;
+  margin-top: var(--space-md);
+}
+.cuali-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px var(--space-interno-bajo);
+  background: var(--card);
+  min-width: 0;
+}
+.cuali-cabecera { margin-bottom: 8px; }
+.cuali-titulo {
+  font-size: var(--text-lg);
+  line-height: 20px;
+  font-weight: var(--font-bold);
+  margin: 0 0 4px;
+  color: var(--gray-700);
+}
+.cuali-ayuda {
+  font-size: var(--text-md);
+  color: var(--muted-foreground);
+  margin: 0 0 10px;
+  line-height: 20px;
+}
+.cuali-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+  line-height: 17px;
+  font-size: var(--text-sm);
+  color: var(--muted-foreground);
+}
+.cuali-punto {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+.cuali-etiqueta {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  letter-spacing: normal;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  margin: 12px 0 6px;
+}
+.cuali-etiqueta:first-child { margin-top: 0; }
+.cuali-etiqueta.rojo { color: var(--ulima-red); }
+.cuali-etiqueta.verde { color: #2f7d4f; }
+
+/* Palabras de color dentro de una leyenda: los mismos tonos que las etiquetas. */
+.legend .en-verde { color: var(--ulima-green);
+  font-weight: var(--font-bold);}
+
+.legend .en-rojo { color: var(--ulima-red);
+  font-weight: var(--font-bold);}
+#cuali-cat {
+  font-size: var(--text-2xl);
+  line-height: 24px;
+}
+.cuali-kpis { display: flex; flex-wrap: wrap; gap: 16px; margin: 6px 0 10px; }
+.cuali-kpi { display: flex; flex-direction: column; }
+.cuali-kpi-v {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  line-height: 22px;
+  color: var(--gray-700);
+}
+.cuali-kpi-v.rojo { color: var(--ulima-red); }
+.cuali-kpi-v.verde { color: #2f7d4f; }
+.cuali-kpi-v.neutro { color: var(--kpi-neutro); }
+.cuali-kpi-l {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--muted-foreground);
+}
+.cuali-verbatim {
+  font-size: var(--text-md);
+  line-height: 20px;
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  border-left: 3px solid var(--border);
+  background: var(--gray-50);
+  border-radius: 0 6px 6px 0;
+  color: var(--foreground);
+}
+.cuali-vacio { font-size: var(--text-md); color: var(--muted-foreground); margin: 0 0 8px; }
+
+/* SVG de la matriz */
+.cuali-zona.atender { fill: var(--ulima-red-soft); }
+.cuali-zona.mantener { fill: var(--ulima-yellow-soft); }
+.cuali-zona.pocos { fill: var(--ulima-orange-soft); }
+.cuali-zona.poco { fill: var(--gray-soft); }
+.cuali-division { stroke: #c3c9d2; stroke-dasharray: 4 4; }
+.cuali-eje { font-size: var(--text-sm); font-weight: var(--font-medium); fill: #6b7280; }
+
+/* Los valores de los ejes del gráfico de globos van a 10 px, como el radar; los títulos
+   de esos ejes se quedan en 11 px (por eso se excluyen) y el resto de rótulos que comparten
+   .cuali-eje (composición, matriz) tampoco cambian. */
+.cuali-grid .cuali-eje:not(.cuali-eje-titulo) { font-size: var(--text-xs); }
+/* Solo los títulos de los ejes suben de tamaño; las escalas siguen en --text-xs. */
+.cuali-eje-titulo { font-size: var(--text-sm); }
+/* Nombres de tema en el gráfico de composición: un escalón por encima de las cifras. */
+.cuali-etiqueta-tema { font-size: var(--text-sm); }
+/* Los dos porcentajes de la derecha: el negativo en rojo y el positivo en verde. */
+.cuali-cifra-neg { fill: var(--ulima-red); }
+.cuali-cifra-pos { fill: var(--ulima-green); }
+.cuali-punto-svg {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.16s ease, fill-opacity 0.16s ease;
+}
+.cuali-punto-svg:hover { transform: scale(1.18); fill-opacity: 1; }
+.cuali-punto-svg.activo { fill-opacity: 1; }
+.cuali-punto-svg:focus { outline: none; }
+.cuali-punto-svg:focus-visible { outline: none; filter: brightness(1.15); }
+.cuali-punto-svg.atender, .cuali-punto.atender { background: var(--ulima-red); fill: var(--ulima-red); }
+.cuali-punto-svg.mantener, .cuali-punto.mantener { background: var(--ulima-yellow); fill: var(--ulima-yellow); }
+.cuali-punto-svg.pocos, .cuali-punto.pocos { background: var(--ulima-orange); fill: var(--ulima-orange); }
+.cuali-punto-svg.poco, .cuali-punto.poco { background: var(--kpi-neutro); fill: var(--kpi-neutro); }
+.cuali-punto-svg { fill-opacity: 0.62; }
+.barra-neg { fill: var(--ulima-red); fill-opacity: 0.85; }
+/* Neutros: gris del portal, centrado sobre la línea del eje. */
+.barra-neu { fill: var(--kpi-neutro); fill-opacity: 0.85; }
+.barra-pos { fill: #2e9e5b; fill-opacity: 0.85; }
+/* Mismo realce que las otras barras del portal (.csat-segment / .distribution-segment). */
+.barra-neg:hover, .barra-pos:hover, .barra-neu:hover { opacity: 0.8; }
+
+/* Anillo del globo elegido: late despacio para no marear. */
+.cuali-anillo {
+  fill: none;
+  stroke: #6b7280;
+  stroke-width: 1.5;
+  opacity: 0.9;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cuali-latido 1.8s ease-in-out infinite;
+}
+@keyframes cuali-latido {
+  0%, 100% { transform: scale(1); opacity: 0.75; }
+  50% { transform: scale(1.12); opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cuali-punto-svg { transition: none; }
+  .cuali-punto-svg:hover { transform: none; }
+  .cuali-anillo { animation: none; }
+}
+
+/* El gráfico de composición muestra todos los temas, con scroll propio. */
+#cuali-barras {
+  max-height: 480px;
+  overflow-y: auto;
+  padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gray-300) transparent;
+}
+@media (max-width: 900px) {
+  #cuali-barras { max-height: 340px; }
+}
+
+/* Tarjeta de los gráficos cualitativos: el .card del portal no trae relleno. */
+.cuali-grafico-card { padding: var(--space-md) var(--space-lg); }
+/* Los dos gráficos del bloque «Composición y Matriz de sentimiento» van lado a lado:
+   composición a la izquierda (pide más ancho por rótulos y cifras) y la matriz a la
+   derecha. En pantallas angostas se apilan. */
+.cuali-graficos {display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-bloque);
+  align-items: stretch;}
+
+/* Como las dos tarjetas se estiran a la misma altura, cada gráfico se centra en el
+   espacio que sobra. Para que el aire de arriba (desde la última línea de la ayuda
+   hasta el primer cubo o barra) sea igual al de abajo (del último cubo o barra al
+   borde de la tarjeta) se anulan el margen de la cabecera y el relleno inferior. */
+.cuali-graficos .cuali-grafico-card {display: flex;
+  flex-direction: column;
+  padding-bottom: 0;}
+
+.cuali-graficos .cuali-cabecera {margin-bottom: 0;}
+
+/* La ayuda tampoco deja margen: el aire de arriba lo pone el centrado. */
+.cuali-graficos .cuali-ayuda {margin-bottom: 0;}
+
+/* El rótulo del panel se lee como el título de la tarjeta de al lado: 13 px, negrita y
+   gris oscuro, sin mayúsculas sostenidas. Solo el rótulo del panel (hijo directo): los de
+   las listas («Lo que dicen en negativo/positivo») siguen en 11 px, mayúsculas y su color. */
+#cuali-detalle > .cuali-etiqueta {
+  /* Idéntico al .cuali-titulo de las otras tres tarjetas: mismo tamaño, peso, color,
+     sin mayúsculas, sin espaciado extra entre letras y con su mismo interlineado. */
+  font-size: var(--text-lg);
+  line-height: 20px;
+  font-weight: var(--font-bold);
+  text-transform: none;
+  color: var(--gray-700);
+  margin: 0 0 4px;
+}
+
+/* El nombre de la dimensión elegida ("Todos" o la dimensión del globo) lleva el mismo
+   gris que el rótulo «Dimensión seleccionada». Solo dentro del panel, para no tocar los
+   títulos de las tarjetas. */
+#cuali-detalle .cuali-titulo {color: var(--muted-foreground);}
+
+/* Lo que se destaca dentro de una ayuda va sin negrita, solo un escalón más oscuro
+   que el gris del texto (gray-500 → gray-600). */
+.cuali-ayuda strong {font-weight: var(--font-bold); color: var(--gray-700);}
+
+.cuali-graficos #cuali-matriz-intensidad,
+.cuali-graficos #cuali-barras {margin-top: auto;
+  margin-bottom: auto;}
+
+@media (max-width: 640px) {
+  .cuali-graficos {grid-template-columns: minmax(0, 1fr);}
+  /* El bloque de prioridades se apila igual que la fila de composición. */
+  .cuali-grid {grid-template-columns: minmax(0, 1fr);}
+}
+/* El filtro de la sección va después de una tarjeta: mismo aire que card → insight-box. */
+.cuali-filtro { margin-top: var(--space-bloque); }
+
+/* Matriz sentimiento × intensidad (SVG responsivo, como el demo) */
+#cuali-matriz-intensidad svg { display: block; width: 100%; height: auto; }
+.cuali-matriz-rotulo { font-size: var(--text-sm); font-weight: var(--font-bold); }
+.cuali-matriz-rotulo.neg { fill: var(--ulima-red); }
+.cuali-matriz-rotulo.neu { fill: #9aa3ad; }
+.cuali-matriz-rotulo.pos { fill: #2e9e5b; }
+/* Cabecera de intensidades (1..5): 10 px (como los rótulos del radar) y gris oscuro. */
+.cuali-matriz-cabe { font-size: var(--text-xs); fill: var(--gray-700); }
+
+.cuali-matriz-cifra { font-size: var(--text-sm); fill: #1f2937; }
+/* La cifra de la celda más intensa: sobre el relleno oscuro, en blanco. */
+.cuali-matriz-cifra.clara { fill: var(--white); }
+
+/* --- Análisis cualitativo: panel de comentarios a la altura de la gráfica --- */
+.cuali-grid { align-items: stretch; }
+#cuali-detalle {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.cuali-grupo {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1 1 0;
+  overflow: hidden;
+}
+.cuali-grupo + .cuali-grupo { margin-top: 12px; }
+.cuali-lista {
+  overflow-y: auto;
+  min-height: 0;
+  flex: 1 1 auto;
+  padding-right: 6px;
+  padding-bottom: 4px;
+}
+.cuali-lista .cuali-verbatim:last-child { margin-bottom: 2px; }
+.cuali-cuenta {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--muted-foreground);
+  margin-left: 2px;
+}
+@media (max-width: 900px) {
+  /* En una columna el panel no puede estirarse: cada grupo toma su alto y la lista se
+     queda con un tope y su propio scroll. */
+  #cuali-detalle { overflow: visible; height: auto; }
+  .cuali-grupo { flex: 0 0 auto; overflow: visible; }
+  .cuali-lista { max-height: 280px; }
+}
+
+/* ============================================================
+   Ventana flotante del asistente (botón con el icono de la universidad)
+   Reutiliza los tokens, las burbujas de `.preguntas-*` y la barra del portal.
+   ============================================================ */
+.asistente-boton {
+  position: fixed;
+  right: var(--space-xl);
+  bottom: calc(var(--alto-pie) + var(--space-md));
+  z-index: 60;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--white);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+}
+
+.asistente-boton img {display: block;}
+
+.asistente-boton.abierto {box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);}
+
+/* El atributo hidden tiene que ganar: sin esta regla, display:flex lo anula y la ventana
+   aparecería abierta al cargar la página. */
+.asistente[hidden] {display: none;}
+
+.asistente {
+  position: fixed;
+  right: var(--space-xl);
+  bottom: calc(var(--alto-pie) + var(--space-md) + 56px + var(--space-md));
+  z-index: 60;
+  width: 380px;
+  max-width: calc(100vw - var(--space-xl) * 2);
+  height: min(560px, calc(100vh - 140px));
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+}
+
+.asistente-cabecera {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--border);
+}
+
+.asistente-titulo {
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  color: var(--foreground);
+}
+
+.asistente-cerrar {margin-left: auto;}
+
+.asistente-hilo {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md);
+}
+
+.asistente-hilo .preguntas-burbuja-respuesta {max-width: 100%;}
+
+.asistente-espera {border-style: dashed;}
+
+.asistente-form {
+  display: flex;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-top: 1px solid var(--border);
+}
+
+.asistente-campo {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 7px var(--space-sm);
+  font-family: var(--font-family-primary);
+  font-size: var(--text-lg);
+  color: var(--foreground);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.asistente-campo:focus-visible {outline: var(--focus-outline); outline-offset: var(--focus-outline-offset);}
+
+.asistente-enviar {
+  padding: 7px var(--space-md);
+  font-size: var(--text-lg);
+}
+
+.asistente-inicio {display: flex; flex-direction: column; gap: var(--space-sm);}
+
+.asistente-inicio-texto {
+  font-size: var(--text-md);
+  line-height: 18px;
+  color: var(--gray-600);
+}
+
+.asistente-sugerencias {display: flex; flex-wrap: wrap; gap: var(--space-xs);}
+
+.asistente-sugerencia {
+  padding: 4px var(--space-sm);
+  font-family: var(--font-family-primary);
+  font-size: var(--text-md);
+  color: var(--gray-600);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  text-align: left;
+}
+
+.asistente-reintentar {
+  margin-top: var(--space-sm);
+  padding: 4px var(--space-md);
+  font-family: var(--font-family-primary);
+  font-size: var(--text-md);
+  color: var(--gray-700);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.asistente-enviar[disabled] {opacity: 0.55; cursor: progress;}
+
+.asistente-figura {margin-top: var(--space-xs);}
+
+/* La tabla es la única que se desplaza: la ventana ni la conversación se mueven. */
+
+/* Aviso de revisión del análisis cualitativo (solo versión de Dirección). */
+.alerta-revision {
+  margin: 0 0 var(--space-lg);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--ulima-yellow);
+  border-left: 3px solid var(--ulima-orange);
+  border-radius: var(--radius-md);
+  background: var(--ulima-yellow-soft);
+}
+
+.alerta-revision-titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  font-size: var(--text-md);
+  font-weight: var(--font-semibold);
+  color: var(--foreground);
+  list-style: none;
+}
+
+.alerta-revision-titulo::-webkit-details-marker {display: none;}
+
+.alerta-revision-marca {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 var(--space-xs);
+  border-radius: var(--radius-full);
+  background: var(--ulima-orange);
+  color: var(--white);
+  font-size: var(--text-xs);
+  font-weight: var(--font-bold);
+}
+
+.alerta-revision-ayuda {
+  margin: var(--space-sm) 0 var(--space-md);
+  font-size: var(--text-sm);
+  line-height: 18px;
+  color: var(--gray-600);
+}
+
+.alerta-revision-caso {
+  padding: var(--space-sm) 0;
+  border-top: 1px solid var(--ulima-yellow);
+}
+
+.alerta-revision-texto {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--text-md);
+  font-weight: var(--font-medium);
+  color: var(--foreground);
+}
+
+.alerta-revision-datos {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--gray-600);
+}
+
+.asistente-figura .table-scroll {max-height: 220px; margin: 0; overflow: auto;}
+
+@media (max-width: 640px) {
+  .asistente {
+    right: 0;
+    left: 0;
+    bottom: var(--alto-pie);
+    width: auto;
+    max-width: none;
+    height: 86vh;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  .asistente-boton {right: var(--space-md); bottom: calc(var(--alto-pie) + var(--space-sm));}
+}

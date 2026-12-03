@@ -1,0 +1,346 @@
+{
+  "version": "2.1",
+  "resumen": {
+    "encuestas": 3998,
+    "carreras": 12,
+    "facultades": 7,
+    "fecha_inicio": "2025-10-20",
+    "fecha_fin": "2025-11-28",
+    "dias": 40,
+    "dias_recoleccion": 31,
+    "año": 2025,
+    "periodo": "2025-2",
+    "nps": {
+      "score": 61.31,
+      "promotores": 2669,
+      "pasivos": 1111,
+      "detractores": 218,
+      "total": 3998
+    },
+    "csat": {
+      "score": 96.97,
+      "t3b": 3877,
+      "total": 3998,
+      "t2b": 2761,
+      "t2b_pct": 69.06,
+      "top3_pct": 96.97,
+      "ponderado": 81.22061030515259
+    }
+  },
+  "hallazgos": {
+    "csat_pct": 97,
+    "nps_score": 61,
+    "nps_tipo": "Excelente",
+    "nps_etapas": {
+      "Avanzado": 61.46,
+      "Inicial": 63.13,
+      "Intermedio": 60.59
+    },
+    "tendencia": "disminuye",
+    "delta": 2,
+    "top_dimensiones": [
+      {
+        "name": "Perfil de egreso",
+        "score": 96.46
+      },
+      {
+        "name": "Servicio de enseñanza",
+        "score": 95.6
+      }
+    ],
+    "top_facultades": [
+      {
+        "name": "Facultad de Arquitectura",
+        "score": 99.05
+      },
+      {
+        "name": "Facultad de Derecho",
+        "score": 98.05
+      }
+    ]
+  },
+  "nps": {
+    "promotores": 2669,
+    "pasivos": 1111,
+    "detractores": 218,
+    "score": 61.31
+  },
+  "csat": {
+    "Totalmente satisfecho": 1626,
+    "Muy satisfecho": 1135,
+    "Satisfecho": 1116,
+    "Insatisfecho": 97,
+    "Totalmente insatisfecho": 24,
+    "No utilizo": 0,
+    "No conozco": 0
+  },
+  "_export": {
+    "nombre_encuesta": "encuesta_de_satisfacción_estudiantil_pregrado_2025_2",
+    "fecha_generacion": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "direccion_ip",
+      "nombre": "Dirección IP",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "agente_usuario",
+      "nombre": "Agente Usuario",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "url_de_la_encuesta_a_la_que_accede_el_encuestado",
+      "nombre": "URL de la encuesta a la que accede el encuestado",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "tiempo_empleado",
+      "nombre": "Tiempo empleado",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "recopilador",
+      "nombre": "Recopilador",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "net_promoter_score_de_un_total_de_10",
+      "nombre": "Net Promoter Score (de un total de 10)",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "csat_score",
+      "nombre": "CSAT Score",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "carrera",
+      "nombre": "Carrera",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "ciclo",
+      "nombre": "Ciclo",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "perfil_del_egreso_de_la_carrera",
+      "nombre": "Perfil del egreso de la carrera",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "plan_curricular_y_perfil_de_egreso",
+      "nombre": "Plan curricular y perfil de egreso",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "cursos_del_programa_y_contenidos",
+      "nombre": "Cursos del programa y contenidos",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "la_calidad_del_servicio_de_ensenanza_de_tu_carrera",
+      "nombre": "La calidad del servicio de enseñanza de tu carrera",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "claridad_de_los_recursos_academicos",
+      "nombre": "Claridad de los recursos académicos",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "la_calidad_de_la_formacion_academica_de_tu_carrera",
+      "nombre": "La calidad de la formación académica de tu carrera",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "la_evaluacion_del_aprendizaje_de_tu_carrera",
+      "nombre": "La evaluación del aprendizaje de tu carrera",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "intercambio_estudiantil",
+      "nombre": "Intercambio estudiantil",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "informacion_sobre_el_record_academico",
+      "nombre": "Información sobre el récord académico",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "el_material_bibliografico_fisico_o_digital_disponible_en_la_biblioteca",
+      "nombre": "El material bibliográfico físico o digital disponible en la Biblioteca",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "atencion_del_personal_administrativo",
+      "nombre": "Atención del personal administrativo",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "procedimientos_administrativos",
+      "nombre": "Procedimientos administrativos",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "ayuda_financiera",
+      "nombre": "Ayuda financiera",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "servicio_medico_y_su_infraestructura",
+      "nombre": "Servicio médico y su infraestructura",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "servicio_de_atencion_psicopedagogica",
+      "nombre": "Servicio de atención psicopedagógica",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "talleres_de_actividades_artisticas_y_culturales",
+      "nombre": "Talleres de actividades artísticas y culturales",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "actividades_deportivas",
+      "nombre": "Actividades deportivas",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "empleabilidad_vinculacion_y_alumni",
+      "nombre": "Empleabilidad, vinculación y ALUMNI",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "aulas_de_clase",
+      "nombre": "Aulas de clase",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "ambientes_y_salas_para_estudio",
+      "nombre": "Ambientes y salas para estudio",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "equipamiento_tecnologico_en_laboratorios",
+      "nombre": "Equipamiento tecnológico en laboratorios",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "condiciones_ambientales_en_laboratorios",
+      "nombre": "Condiciones ambientales en laboratorios",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "software_especializado_empleado_en_la_carrera",
+      "nombre": "Software especializado empleado en la carrera",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "el_portal_web_de_la_universidad_mi_ulima",
+      "nombre": "El portal web de la Universidad: Mi Ulima",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "aula_virtual",
+      "nombre": "Aula virtual",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "la_conexion_wifi_del_campus_para_acceder_a_los_recursos_institucionales_como_mi_ulima_blackboard_zoom_correo_institucional_y_biblioteca_virtual",
+      "nombre": "La conexión wifi del campus para acceder a los recursos institucionales como Mi Ulima, Blackboard, Zoom, correo institucional y biblioteca virtual",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "soporte_tecnico_del_sistema_informatico",
+      "nombre": "Soporte técnico del sistema informático",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "csat_sujeto",
+      "nombre": "Satisfacción con tu carrera",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "csat_universidad",
+      "nombre": "Satisfacción con la Universidad",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nps",
+      "nombre": "Recomendación (0 al 10)",
+      "tipo": "medida",
+      "escala": "NPS"
+    },
+    {
+      "id": "facultad",
+      "nombre": "Facultad",
+      "tipo": "agrupacion",
+      "escala": ""
+    }
+  ],
+  "escala": {
+    "familia": "texto",
+    "etiquetas": {
+      "Totalmente satisfecho": "Totalmente satisfecho",
+      "Muy satisfecho": "Muy satisfecho",
+      "Satisfecho": "Satisfecho",
+      "Insatisfecho": "Insatisfecho",
+      "Totalmente insatisfecho": "Totalmente insatisfecho"
+    },
+    "positivas": [
+      "Totalmente satisfecho",
+      "Muy satisfecho",
+      "Satisfecho"
+    ],
+    "visibilidad": [
+      "No utilizo",
+      "No conozco"
+    ],
+    "visibilidad_etiquetas": {
+      "No utilizo": "No utilizo",
+      "No conozco": "No conozco"
+    }
+  }
+}

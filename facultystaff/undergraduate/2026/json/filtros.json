@@ -1,0 +1,432 @@
+{
+  "version": "2.3",
+  "preguntas": [
+    {
+      "id": "direccion_ip",
+      "nombre": "Dirección IP",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "agente_usuario",
+      "nombre": "Agente Usuario",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "url_de_la_encuesta_a_la_que_accede_el_encuestado",
+      "nombre": "URL de la encuesta a la que accede el encuestado",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "recopilador",
+      "nombre": "Recopilador",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "net_promoter_score_de_un_total_de_10",
+      "nombre": "Net Promoter Score (de un total de 10)",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "csat_score",
+      "nombre": "CSAT Score",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "carrera",
+      "nombre": "Carrera",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "dug_antiguedad",
+      "nombre": "Años en la Universidad",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "dug_perfil_egreso",
+      "nombre": "Perfil de egreso",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_plan_curricular",
+      "nombre": "Plan curricular y perfil de egreso",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_cursos_contenidos",
+      "nombre": "Cursos y contenidos",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_horas_asignadas",
+      "nombre": "Horas asignadas",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_carga_trabajo",
+      "nombre": "Carga de trabajo",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_carga_lectiva",
+      "nombre": "Carga lectiva y no lectiva",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_coordinacion_asignaturas",
+      "nombre": "Coordinación de asignaturas",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_registro_notas",
+      "nombre": "Registro de notas",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_liderazgo_autoridades",
+      "nombre": "Liderazgo de las autoridades",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_trato_autoridades",
+      "nombre": "Trato de las autoridades",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_comunicacion_autoridades",
+      "nombre": "Comunicación con las autoridades",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_clima_laboral",
+      "nombre": "Clima laboral",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_promocion_reconocimiento",
+      "nombre": "Promoción y reconocimiento",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_internacionalizacion",
+      "nombre": "Internacionalización",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_responsabilidad_social",
+      "nombre": "Responsabilidad social",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_retroalimentacion_erd",
+      "nombre": "Retroalimentación ERD",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_capacitacion_generales",
+      "nombre": "Capacitación en competencias generales",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_capacitacion_pedagogia",
+      "nombre": "Capacitación en pedagogía",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_investigacion_idic",
+      "nombre": "Investigación (IDIC)",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_investigacion_carrera",
+      "nombre": "Investigación (carrera)",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_recursos_investigacion",
+      "nombre": "Recursos para investigación",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_promocion_investigacion",
+      "nombre": "Promoción de la investigación",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_publicacion_investigacion",
+      "nombre": "Publicación en revistas indexadas",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_difusion_investigacion",
+      "nombre": "Difusión de investigaciones",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_material_bibliografico",
+      "nombre": "Material bibliográfico",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "el_servicio_recibido_por_el_personal_administrativo_de_tu_carrera",
+      "nombre": "El servicio recibido por el personal administrativo de tu carrera",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_servicio_medico",
+      "nombre": "Servicio médico",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_atencion_psicopedagogica",
+      "nombre": "Atención psicopedagógica",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_actividades_deportivas",
+      "nombre": "Actividades deportivas",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_aulas_clase",
+      "nombre": "Aulas de clase",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_ambientes_estudio",
+      "nombre": "Ambientes y salas para estudio",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_laboratorios_equipamiento",
+      "nombre": "Laboratorios (equipamiento)",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_laboratorios_condiciones",
+      "nombre": "Laboratorios (condiciones)",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_instalaciones_sociales",
+      "nombre": "Instalaciones para relación social",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_oficinas_docentes",
+      "nombre": "Oficinas o cubículos",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "el_software_especializado_empleado_en_tu_carrera",
+      "nombre": "El software especializado empleado en tu carrera",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_portal_mi_ulima",
+      "nombre": "Portal web (Mi Ulima)",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_aula_virtual",
+      "nombre": "Aula virtual",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "la_conexion_wifi_del_campus_para_acceder_a_los_recursos_institucionales_como_mi_ulima_blackboard_zoom_correo_institucional_y_biblioteca_virtual",
+      "nombre": "La conexión wifi del campus para acceder a los recursos institucionales como Mi Ulima, Blackboard, Zoom, correo institucional y biblioteca virtual",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_soporte_tecnico",
+      "nombre": "Soporte técnico",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "csat_sujeto",
+      "nombre": "Satisfacción con tu facultad o programa",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "csat_universidad",
+      "nombre": "Satisfacción con la Universidad",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nps",
+      "nombre": "Recomendación (0 al 10)",
+      "tipo": "medida",
+      "escala": "NPS"
+    },
+    {
+      "id": "ciclo",
+      "nombre": "Ciclo",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "facultad",
+      "nombre": "Facultad",
+      "tipo": "agrupacion",
+      "escala": ""
+    }
+  ],
+  "has_ciclo": false,
+  "facultades": [
+    "Facultad de Arquitectura",
+    "Facultad de Ciencias Empresariales",
+    "Facultad de Comunicación",
+    "Facultad de Derecho",
+    "Facultad de Economía",
+    "Facultad de Ingeniería",
+    "Facultad de Psicología",
+    "Programa de Estudios Generales"
+  ],
+  "carreras": [
+    "Administración",
+    "Arquitectura",
+    "Comunicación",
+    "Contabilidad y Finanzas",
+    "Derecho",
+    "Economía",
+    "Ingeniería Ambiental",
+    "Ingeniería Civil",
+    "Ingeniería Industrial",
+    "Ingeniería Mecatrónica",
+    "Ingeniería de Sistemas",
+    "Marketing",
+    "Negocios Internacionales",
+    "Programa de Estudios Generales",
+    "Psicología"
+  ],
+  "ciclos": [],
+  "facultad_carrera": {
+    "Programa de Estudios Generales": [
+      "Programa de Estudios Generales"
+    ],
+    "Facultad de Ingeniería": [
+      "Ingeniería Ambiental",
+      "Ingeniería Civil",
+      "Ingeniería Industrial",
+      "Ingeniería Mecatrónica",
+      "Ingeniería de Sistemas"
+    ],
+    "Facultad de Ciencias Empresariales": [
+      "Administración",
+      "Contabilidad y Finanzas",
+      "Marketing",
+      "Negocios Internacionales"
+    ],
+    "Facultad de Psicología": [
+      "Psicología"
+    ],
+    "Facultad de Comunicación": [
+      "Comunicación"
+    ],
+    "Facultad de Derecho": [
+      "Derecho"
+    ],
+    "Facultad de Arquitectura": [
+      "Arquitectura"
+    ],
+    "Facultad de Economía": [
+      "Economía"
+    ]
+  },
+  "campos_control": [
+    {
+      "pregunta": "¿A qué carrera o programa dedicas la mayor cantidad de horas en la Universidad de Lima?",
+      "nombre": "Carrera",
+      "dimension": "Carrera"
+    }
+  ],
+  "campos_perfil": [
+    {
+      "pregunta": "¿Cuántos años laboras en la Universidad de Lima?",
+      "dimension": "Años laborales"
+    }
+  ],
+  "escala": {
+    "familia": "texto",
+    "etiquetas": {
+      "Totalmente satisfecho": "Totalmente satisfecho",
+      "Muy satisfecho": "Muy satisfecho",
+      "Satisfecho": "Satisfecho",
+      "Insatisfecho": "Insatisfecho",
+      "Totalmente insatisfecho": "Totalmente insatisfecho"
+    },
+    "positivas": [
+      "Totalmente satisfecho",
+      "Muy satisfecho",
+      "Satisfecho"
+    ],
+    "visibilidad": [
+      "No utilizo",
+      "No conozco"
+    ],
+    "visibilidad_etiquetas": {
+      "No utilizo": "No utilizo",
+      "No conozco": "No conozco"
+    }
+  },
+  "unidad": {
+    "dimension": "Carrera",
+    "etiqueta": "Carrera o Programa",
+    "singular": "carrera o programa",
+    "plural": "carreras o programas",
+    "pregunta": "¿A qué carrera o programa dedicas la mayor cantidad de horas en la Universidad de Lima?"
+  },
+  "sujeto": {
+    "sujeto": "los docentes",
+    "verbo": "están satisfechos"
+  }
+}

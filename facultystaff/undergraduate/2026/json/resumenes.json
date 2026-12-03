@@ -1,0 +1,721 @@
+{
+  "version": "1.1",
+  "preguntas": [
+    {
+      "id": "direccion_ip",
+      "nombre": "Dirección IP",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "agente_usuario",
+      "nombre": "Agente Usuario",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "url_de_la_encuesta_a_la_que_accede_el_encuestado",
+      "nombre": "URL de la encuesta a la que accede el encuestado",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "recopilador",
+      "nombre": "Recopilador",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "net_promoter_score_de_un_total_de_10",
+      "nombre": "Net Promoter Score (de un total de 10)",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "csat_score",
+      "nombre": "CSAT Score",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "carrera",
+      "nombre": "Carrera",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "dug_antiguedad",
+      "nombre": "Años en la Universidad",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "dug_perfil_egreso",
+      "nombre": "Perfil de egreso",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_plan_curricular",
+      "nombre": "Plan curricular y perfil de egreso",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_cursos_contenidos",
+      "nombre": "Cursos y contenidos",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_horas_asignadas",
+      "nombre": "Horas asignadas",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_carga_trabajo",
+      "nombre": "Carga de trabajo",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_carga_lectiva",
+      "nombre": "Carga lectiva y no lectiva",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_coordinacion_asignaturas",
+      "nombre": "Coordinación de asignaturas",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_registro_notas",
+      "nombre": "Registro de notas",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_liderazgo_autoridades",
+      "nombre": "Liderazgo de las autoridades",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_trato_autoridades",
+      "nombre": "Trato de las autoridades",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_comunicacion_autoridades",
+      "nombre": "Comunicación con las autoridades",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_clima_laboral",
+      "nombre": "Clima laboral",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_promocion_reconocimiento",
+      "nombre": "Promoción y reconocimiento",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_internacionalizacion",
+      "nombre": "Internacionalización",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_responsabilidad_social",
+      "nombre": "Responsabilidad social",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_retroalimentacion_erd",
+      "nombre": "Retroalimentación ERD",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_capacitacion_generales",
+      "nombre": "Capacitación en competencias generales",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_capacitacion_pedagogia",
+      "nombre": "Capacitación en pedagogía",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_investigacion_idic",
+      "nombre": "Investigación (IDIC)",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_investigacion_carrera",
+      "nombre": "Investigación (carrera)",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_recursos_investigacion",
+      "nombre": "Recursos para investigación",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_promocion_investigacion",
+      "nombre": "Promoción de la investigación",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_publicacion_investigacion",
+      "nombre": "Publicación en revistas indexadas",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_difusion_investigacion",
+      "nombre": "Difusión de investigaciones",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_material_bibliografico",
+      "nombre": "Material bibliográfico",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "el_servicio_recibido_por_el_personal_administrativo_de_tu_carrera",
+      "nombre": "El servicio recibido por el personal administrativo de tu carrera",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_servicio_medico",
+      "nombre": "Servicio médico",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_atencion_psicopedagogica",
+      "nombre": "Atención psicopedagógica",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_actividades_deportivas",
+      "nombre": "Actividades deportivas",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_aulas_clase",
+      "nombre": "Aulas de clase",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_ambientes_estudio",
+      "nombre": "Ambientes y salas para estudio",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_laboratorios_equipamiento",
+      "nombre": "Laboratorios (equipamiento)",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_laboratorios_condiciones",
+      "nombre": "Laboratorios (condiciones)",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_instalaciones_sociales",
+      "nombre": "Instalaciones para relación social",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_oficinas_docentes",
+      "nombre": "Oficinas o cubículos",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "el_software_especializado_empleado_en_tu_carrera",
+      "nombre": "El software especializado empleado en tu carrera",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_portal_mi_ulima",
+      "nombre": "Portal web (Mi Ulima)",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_aula_virtual",
+      "nombre": "Aula virtual",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "la_conexion_wifi_del_campus_para_acceder_a_los_recursos_institucionales_como_mi_ulima_blackboard_zoom_correo_institucional_y_biblioteca_virtual",
+      "nombre": "La conexión wifi del campus para acceder a los recursos institucionales como Mi Ulima, Blackboard, Zoom, correo institucional y biblioteca virtual",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "dug_soporte_tecnico",
+      "nombre": "Soporte técnico",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "csat_sujeto",
+      "nombre": "Satisfacción con tu facultad o programa",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "csat_universidad",
+      "nombre": "Satisfacción con la Universidad",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nps",
+      "nombre": "Recomendación (0 al 10)",
+      "tipo": "medida",
+      "escala": "NPS"
+    },
+    {
+      "id": "ciclo",
+      "nombre": "Ciclo",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "facultad",
+      "nombre": "Facultad",
+      "tipo": "agrupacion",
+      "escala": ""
+    }
+  ],
+  "ids": [
+    {
+      "facultad": "Facultad de Arquitectura",
+      "carrera": "Arquitectura",
+      "ciclo": "NA",
+      "total": 48
+    },
+    {
+      "facultad": "Facultad de Ciencias Empresariales",
+      "carrera": "Administración",
+      "ciclo": "NA",
+      "total": 56
+    },
+    {
+      "facultad": "Facultad de Ciencias Empresariales",
+      "carrera": "Contabilidad y Finanzas",
+      "ciclo": "NA",
+      "total": 18
+    },
+    {
+      "facultad": "Facultad de Ciencias Empresariales",
+      "carrera": "Marketing",
+      "ciclo": "NA",
+      "total": 13
+    },
+    {
+      "facultad": "Facultad de Ciencias Empresariales",
+      "carrera": "Negocios Internacionales",
+      "ciclo": "NA",
+      "total": 27
+    },
+    {
+      "facultad": "Facultad de Comunicación",
+      "carrera": "Comunicación",
+      "ciclo": "NA",
+      "total": 67
+    },
+    {
+      "facultad": "Facultad de Derecho",
+      "carrera": "Derecho",
+      "ciclo": "NA",
+      "total": 50
+    },
+    {
+      "facultad": "Facultad de Economía",
+      "carrera": "Economía",
+      "ciclo": "NA",
+      "total": 14
+    },
+    {
+      "facultad": "Facultad de Ingeniería",
+      "carrera": "Ingeniería Ambiental",
+      "ciclo": "NA",
+      "total": 3
+    },
+    {
+      "facultad": "Facultad de Ingeniería",
+      "carrera": "Ingeniería Civil",
+      "ciclo": "NA",
+      "total": 20
+    },
+    {
+      "facultad": "Facultad de Ingeniería",
+      "carrera": "Ingeniería Industrial",
+      "ciclo": "NA",
+      "total": 82
+    },
+    {
+      "facultad": "Facultad de Ingeniería",
+      "carrera": "Ingeniería Mecatrónica",
+      "ciclo": "NA",
+      "total": 3
+    },
+    {
+      "facultad": "Facultad de Ingeniería",
+      "carrera": "Ingeniería de Sistemas",
+      "ciclo": "NA",
+      "total": 36
+    },
+    {
+      "facultad": "Facultad de Psicología",
+      "carrera": "Psicología",
+      "ciclo": "NA",
+      "total": 36
+    },
+    {
+      "facultad": "Programa de Estudios Generales",
+      "carrera": "Programa de Estudios Generales",
+      "ciclo": "NA",
+      "total": 122
+    }
+  ],
+  "nps_carrera": [
+    {
+      "carrera": "Arquitectura",
+      "promotores": 41,
+      "pasivos": 6,
+      "detractores": 1,
+      "score": 83.33,
+      "facultad": "Facultad de Arquitectura"
+    },
+    {
+      "carrera": "Administración",
+      "promotores": 49,
+      "pasivos": 2,
+      "detractores": 5,
+      "score": 78.57,
+      "facultad": "Facultad de Ciencias Empresariales"
+    },
+    {
+      "carrera": "Contabilidad y Finanzas",
+      "promotores": 14,
+      "pasivos": 4,
+      "detractores": 0,
+      "score": 77.78,
+      "facultad": "Facultad de Ciencias Empresariales"
+    },
+    {
+      "carrera": "Marketing",
+      "promotores": 8,
+      "pasivos": 4,
+      "detractores": 1,
+      "score": 53.85,
+      "facultad": "Facultad de Ciencias Empresariales"
+    },
+    {
+      "carrera": "Negocios Internacionales",
+      "promotores": 25,
+      "pasivos": 1,
+      "detractores": 1,
+      "score": 88.89,
+      "facultad": "Facultad de Ciencias Empresariales"
+    },
+    {
+      "carrera": "Comunicación",
+      "promotores": 48,
+      "pasivos": 12,
+      "detractores": 7,
+      "score": 61.19,
+      "facultad": "Facultad de Comunicación"
+    },
+    {
+      "carrera": "Derecho",
+      "promotores": 45,
+      "pasivos": 4,
+      "detractores": 1,
+      "score": 88.0,
+      "facultad": "Facultad de Derecho"
+    },
+    {
+      "carrera": "Economía",
+      "promotores": 11,
+      "pasivos": 3,
+      "detractores": 0,
+      "score": 78.57,
+      "facultad": "Facultad de Economía"
+    },
+    {
+      "carrera": "Ingeniería Ambiental",
+      "promotores": 2,
+      "pasivos": 1,
+      "detractores": 0,
+      "score": 66.67,
+      "facultad": "Facultad de Ingeniería"
+    },
+    {
+      "carrera": "Ingeniería Civil",
+      "promotores": 15,
+      "pasivos": 3,
+      "detractores": 2,
+      "score": 65.0,
+      "facultad": "Facultad de Ingeniería"
+    },
+    {
+      "carrera": "Ingeniería Industrial",
+      "promotores": 71,
+      "pasivos": 10,
+      "detractores": 1,
+      "score": 85.37,
+      "facultad": "Facultad de Ingeniería"
+    },
+    {
+      "carrera": "Ingeniería Mecatrónica",
+      "promotores": 3,
+      "pasivos": 0,
+      "detractores": 0,
+      "score": 100.0,
+      "facultad": "Facultad de Ingeniería"
+    },
+    {
+      "carrera": "Ingeniería de Sistemas",
+      "promotores": 30,
+      "pasivos": 5,
+      "detractores": 1,
+      "score": 80.56,
+      "facultad": "Facultad de Ingeniería"
+    },
+    {
+      "carrera": "Psicología",
+      "promotores": 30,
+      "pasivos": 4,
+      "detractores": 2,
+      "score": 77.78,
+      "facultad": "Facultad de Psicología"
+    },
+    {
+      "carrera": "Programa de Estudios Generales",
+      "promotores": 105,
+      "pasivos": 11,
+      "detractores": 6,
+      "score": 81.15,
+      "facultad": "Programa de Estudios Generales"
+    }
+  ],
+  "csat_carrera": [
+    {
+      "carrera": "Administración",
+      "facultad": "Facultad de Ciencias Empresariales",
+      "Totalmente satisfecho": 35,
+      "Muy satisfecho": 18,
+      "Satisfecho": 3,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Arquitectura",
+      "facultad": "Facultad de Arquitectura",
+      "Totalmente satisfecho": 22,
+      "Muy satisfecho": 22,
+      "Satisfecho": 4,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Comunicación",
+      "facultad": "Facultad de Comunicación",
+      "Totalmente satisfecho": 34,
+      "Muy satisfecho": 17,
+      "Satisfecho": 12,
+      "Insatisfecho": 2,
+      "Totalmente insatisfecho": 2,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 94.03
+    },
+    {
+      "carrera": "Contabilidad y Finanzas",
+      "facultad": "Facultad de Ciencias Empresariales",
+      "Totalmente satisfecho": 9,
+      "Muy satisfecho": 5,
+      "Satisfecho": 4,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Derecho",
+      "facultad": "Facultad de Derecho",
+      "Totalmente satisfecho": 30,
+      "Muy satisfecho": 17,
+      "Satisfecho": 3,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Economía",
+      "facultad": "Facultad de Economía",
+      "Totalmente satisfecho": 7,
+      "Muy satisfecho": 5,
+      "Satisfecho": 2,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Ingeniería Ambiental",
+      "facultad": "Facultad de Ingeniería",
+      "Totalmente satisfecho": 2,
+      "Muy satisfecho": 1,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Ingeniería Civil",
+      "facultad": "Facultad de Ingeniería",
+      "Totalmente satisfecho": 11,
+      "Muy satisfecho": 5,
+      "Satisfecho": 3,
+      "Insatisfecho": 1,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 95.0
+    },
+    {
+      "carrera": "Ingeniería Industrial",
+      "facultad": "Facultad de Ingeniería",
+      "Totalmente satisfecho": 48,
+      "Muy satisfecho": 28,
+      "Satisfecho": 2,
+      "Insatisfecho": 3,
+      "Totalmente insatisfecho": 1,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 95.12
+    },
+    {
+      "carrera": "Ingeniería Mecatrónica",
+      "facultad": "Facultad de Ingeniería",
+      "Totalmente satisfecho": 2,
+      "Muy satisfecho": 1,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Ingeniería de Sistemas",
+      "facultad": "Facultad de Ingeniería",
+      "Totalmente satisfecho": 22,
+      "Muy satisfecho": 13,
+      "Satisfecho": 1,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Marketing",
+      "facultad": "Facultad de Ciencias Empresariales",
+      "Totalmente satisfecho": 8,
+      "Muy satisfecho": 3,
+      "Satisfecho": 1,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 1,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 92.31
+    },
+    {
+      "carrera": "Negocios Internacionales",
+      "facultad": "Facultad de Ciencias Empresariales",
+      "Totalmente satisfecho": 16,
+      "Muy satisfecho": 8,
+      "Satisfecho": 2,
+      "Insatisfecho": 1,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 96.3
+    },
+    {
+      "carrera": "Programa de Estudios Generales",
+      "facultad": "Programa de Estudios Generales",
+      "Totalmente satisfecho": 78,
+      "Muy satisfecho": 26,
+      "Satisfecho": 16,
+      "Insatisfecho": 2,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 98.36
+    },
+    {
+      "carrera": "Psicología",
+      "facultad": "Facultad de Psicología",
+      "Totalmente satisfecho": 18,
+      "Muy satisfecho": 12,
+      "Satisfecho": 5,
+      "Insatisfecho": 1,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 97.22
+    }
+  ],
+  "nps_ciclo_carrera": [],
+  "csat_ciclo_carrera": []
+}

@@ -1,0 +1,7 @@
+# Paquetes de exportación: contienen comentarios crudos de estudiantes (PII).
+# No se commitean ni se publican en GitHub Pages (ver .github/workflows/pages.yml).
+**/exports/*.zip
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

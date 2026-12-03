@@ -1,0 +1,324 @@
+{
+  "version": "2.3",
+  "preguntas": [
+    {
+      "id": "direccion_ip",
+      "nombre": "Dirección IP",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "agente_usuario",
+      "nombre": "Agente Usuario",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "url_de_la_encuesta_a_la_que_accede_el_encuestado",
+      "nombre": "URL de la encuesta a la que accede el encuestado",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "recopilador",
+      "nombre": "Recopilador",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "net_promoter_score_de_un_total_de_10",
+      "nombre": "Net Promoter Score (de un total de 10)",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "csat_score",
+      "nombre": "CSAT Score",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "dpg_antiguedad",
+      "nombre": "Años en la Universidad",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "dpg_modalidad",
+      "nombre": "Modalidad de dictado",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "carrera",
+      "nombre": "Programa",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "dpg_perfil_egreso",
+      "nombre": "Claridad del perfil de egreso",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_coherencia_plan",
+      "nombre": "Coherencia perfil-plan curricular",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_contribucion_asignatura",
+      "nombre": "Contribución de la asignatura al perfil",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_ubicacion_asignatura",
+      "nombre": "Ubicación de la asignatura en el plan",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_horas_asignadas",
+      "nombre": "Horas asignadas",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_sistema_evaluacion",
+      "nombre": "Sistema de evaluación del aprendizaje",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_informacion_asignatura",
+      "nombre": "Información para la asignatura",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_lineamientos",
+      "nombre": "Claridad de los lineamientos",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_soporte_academico",
+      "nombre": "Soporte académico recibido",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_atencion_secretaria",
+      "nombre": "Atención de la secretaría académica",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_material_bibliografico",
+      "nombre": "Material bibliográfico",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_bases_datos",
+      "nombre": "Acceso a bases de datos",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_condiciones_aulas",
+      "nombre": "Condiciones físicas de las aulas",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_equipamiento_aulas",
+      "nombre": "Equipamiento tecnológico de las aulas",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_espacios_academicos",
+      "nombre": "Espacios para actividades académicas",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_aula_virtual",
+      "nombre": "Aula virtual",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_software",
+      "nombre": "Software especializado",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_internet",
+      "nombre": "Acceso a internet",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_soporte_tecnico",
+      "nombre": "Soporte técnico",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_gestion_academica",
+      "nombre": "Gestión académica de las autoridades",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_comunicacion_direccion",
+      "nombre": "Claridad de la comunicación",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_accesibilidad_direccion",
+      "nombre": "Accesibilidad de la dirección",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_respuesta_problemas",
+      "nombre": "Respuesta ante problemas",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_clima_colaboracion",
+      "nombre": "Clima de colaboración",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_reuniones_coordinacion",
+      "nombre": "Reuniones de coordinación",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_retroalimentacion_docente",
+      "nombre": "Retroalimentación de la evaluación docente",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_capacitacion",
+      "nombre": "Actividades de capacitación",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_apoyo_investigacion",
+      "nombre": "Apoyo a la investigación",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_actividades_academicas",
+      "nombre": "Actividades académicas nacionales e internacionales",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_satisfaccion_general",
+      "nombre": "Experiencia general como docente",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "nps",
+      "nombre": "Recomendación (0 al 10)",
+      "tipo": "medida",
+      "escala": "NPS"
+    },
+    {
+      "id": "ciclo",
+      "nombre": "Ciclo",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "facultad",
+      "nombre": "Facultad",
+      "tipo": "agrupacion",
+      "escala": ""
+    }
+  ],
+  "has_ciclo": false,
+  "facultades": [],
+  "carreras": [
+    "Doctorado en Administración",
+    "Doctorado en Comunicación",
+    "Maestría en Administración y Dirección de Negocios",
+    "Maestría en Banca y Finanzas",
+    "Maestría en Ciencia de Datos para los Negocios",
+    "Maestría en Comunicación y Gestión de Contenidos",
+    "Maestría en Derecho Empresarial",
+    "Maestría en Dirección de Operaciones y Proyectos",
+    "Maestría en Gestión de Ingeniería de la Construcción",
+    "Maestría en Gestión de la Innovación",
+    "Maestría en Gestión de las Ciudades",
+    "Maestría en Marketing y Gestión Comercial",
+    "Maestría en Tributación y Política Fiscal"
+  ],
+  "ciclos": [],
+  "facultad_carrera": {},
+  "campos_control": [
+    {
+      "pregunta": "Programa:",
+      "nombre": "Programa",
+      "dimension": "Programa"
+    }
+  ],
+  "campos_perfil": [
+    {
+      "pregunta": "Número de años que labora en la Universidad de Lima:",
+      "dimension": "Años laborales"
+    },
+    {
+      "pregunta": "Modalidad de dictado",
+      "dimension": "Modalidad"
+    }
+  ],
+  "escala": {
+    "familia": "satisfaccion_num",
+    "etiquetas": {
+      "Totalmente satisfecho": "Muy satisfecho(a)",
+      "Muy satisfecho": "Satisfecho(a)",
+      "Satisfecho": "Ni satisfecho(a) ni insatisfecho(a)",
+      "Insatisfecho": "Insatisfecho(a)",
+      "Totalmente insatisfecho": "Muy insatisfecho(a)"
+    },
+    "positivas": [
+      "Totalmente satisfecho",
+      "Muy satisfecho"
+    ],
+    "visibilidad": [
+      "No utilizo"
+    ],
+    "visibilidad_etiquetas": {
+      "No utilizo": "No aplica"
+    }
+  },
+  "unidad": {
+    "dimension": "Programa",
+    "etiqueta": "Programa",
+    "singular": "programa",
+    "plural": "programas",
+    "pregunta": "Programa:"
+  },
+  "sujeto": {
+    "sujeto": "los docentes",
+    "verbo": "están satisfechos"
+  }
+}

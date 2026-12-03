@@ -1,0 +1,1099 @@
+{
+  "version": "1.1",
+  "preguntas": [
+    {
+      "id": "direccion_ip",
+      "nombre": "Dirección IP",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "agente_usuario",
+      "nombre": "Agente Usuario",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "url_de_la_encuesta_a_la_que_accede_el_encuestado",
+      "nombre": "URL de la encuesta a la que accede el encuestado",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "recopilador",
+      "nombre": "Recopilador",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "net_promoter_score_de_un_total_de_10",
+      "nombre": "Net Promoter Score (de un total de 10)",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "csat_score",
+      "nombre": "CSAT Score",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "carrera",
+      "nombre": "Dependencia",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "nd_antiguedad",
+      "nombre": "Años en la Universidad",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "nd_organizacion_puesto",
+      "nombre": "Organización del puesto de trabajo",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nd_claridad_funciones",
+      "nombre": "Claridad de funciones y responsabilidades",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nd_carga_laboral",
+      "nombre": "Distribución de la carga laboral",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nd_liderazgo",
+      "nombre": "Liderazgo y compromiso de la jefatura",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nd_comunicacion_jefatura",
+      "nombre": "Comunicación de la jefatura",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nd_mecanismos_comunicacion",
+      "nombre": "Mecanismos de comunicación y coordinación",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nd_solucion_problemas",
+      "nombre": "Solución de problemas",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nd_trabajo_equipo",
+      "nombre": "Trabajo en equipo",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nd_comunicacion_companeros",
+      "nombre": "Comunicación con compañeros",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nd_coordinacion_dependencias",
+      "nombre": "Coordinación con otras dependencias",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nd_motivacion",
+      "nombre": "Motivación para aportar ideas",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nd_clima_laboral",
+      "nombre": "Clima laboral",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nd_promocion_reconocimiento",
+      "nombre": "Promoción y reconocimiento",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nd_retroalimentacion",
+      "nombre": "Retroalimentación del desempeño",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nd_becas",
+      "nombre": "Programa de becas internas",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nd_capacitacion",
+      "nombre": "Programas de capacitación",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nd_servicio_medico",
+      "nombre": "Servicio médico y su infraestructura",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nd_actividades_deportivas",
+      "nombre": "Actividades deportivas",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nd_instalaciones_sociales",
+      "nombre": "Instalaciones para relación social",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nd_oficinas",
+      "nombre": "Oficinas o cubículos",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nd_software",
+      "nombre": "Software especializado",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nd_portal_mi_ulima",
+      "nombre": "Portal web (Mi Ulima)",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nd_aula_virtual",
+      "nombre": "Aula virtual",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "la_conexion_wifi_del_campus_para_acceder_a_los_recursos_institucionales_como_mi_ulima_blackboard_zoom_correo_institucional_y_biblioteca_virtual",
+      "nombre": "La conexión wifi del campus para acceder a los recursos institucionales como Mi Ulima, Blackboard, Zoom, correo institucional y biblioteca virtual",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nd_soporte_tecnico",
+      "nombre": "Soporte técnico",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "csat_sujeto",
+      "nombre": "Satisfacción con tu dependencia",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "csat_universidad",
+      "nombre": "Satisfacción con la Universidad",
+      "tipo": "medida",
+      "escala": "CSAT"
+    },
+    {
+      "id": "nps",
+      "nombre": "Recomendación (0 al 10)",
+      "tipo": "medida",
+      "escala": "NPS"
+    },
+    {
+      "id": "ciclo",
+      "nombre": "Ciclo",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "facultad",
+      "nombre": "Facultad",
+      "tipo": "agrupacion",
+      "escala": ""
+    }
+  ],
+  "ids": [
+    {
+      "facultad": "Otra",
+      "carrera": "Centro Cultural",
+      "ciclo": "NA",
+      "total": 3
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Centro de Emprendimiento",
+      "ciclo": "NA",
+      "total": 4
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Centro de Sostenibilidad",
+      "ciclo": "NA",
+      "total": 4
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Centro para la Inteligencia Artificial Responsable",
+      "ciclo": "NA",
+      "total": 2
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Defensoría Universitaria",
+      "ciclo": "NA",
+      "total": 1
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Dirección Universitaria de Administración y Finanzas",
+      "ciclo": "NA",
+      "total": 73
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Dirección Universitaria de Comunicación",
+      "ciclo": "NA",
+      "total": 22
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Dirección Universitaria de Informática y Sistemas",
+      "ciclo": "NA",
+      "total": 14
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Dirección Universitaria de Personal",
+      "ciclo": "NA",
+      "total": 16
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Dirección Universitaria de Servicios Académicos y Registro",
+      "ciclo": "NA",
+      "total": 15
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Dirección de Biblioteca",
+      "ciclo": "NA",
+      "total": 27
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Dirección de Bienestar",
+      "ciclo": "NA",
+      "total": 81
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Dirección de Comercial",
+      "ciclo": "NA",
+      "total": 24
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Dirección de Educación Continua",
+      "ciclo": "NA",
+      "total": 20
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Dirección de Empleabilidad, Alumni y Vinculación Empresarial",
+      "ciclo": "NA",
+      "total": 5
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Dirección de Internacionalización",
+      "ciclo": "NA",
+      "total": 8
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Dirección de Planificación y Acreditación",
+      "ciclo": "NA",
+      "total": 7
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Escuela de Posgrado",
+      "ciclo": "NA",
+      "total": 11
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Facultad de Arquitectura",
+      "ciclo": "NA",
+      "total": 8
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Facultad de Ciencias Empresariales",
+      "ciclo": "NA",
+      "total": 13
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Facultad de Comunicación",
+      "ciclo": "NA",
+      "total": 18
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Facultad de Derecho",
+      "ciclo": "NA",
+      "total": 6
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Facultad de Economía",
+      "ciclo": "NA",
+      "total": 1
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Facultad de Ingeniería",
+      "ciclo": "NA",
+      "total": 37
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Facultad de Psicología",
+      "ciclo": "NA",
+      "total": 5
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Fondo Editorial",
+      "ciclo": "NA",
+      "total": 12
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Instituto de Investigación Científica",
+      "ciclo": "NA",
+      "total": 7
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Oficina de Asesoría Legal",
+      "ciclo": "NA",
+      "total": 8
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Oficina de Auditoría Interna",
+      "ciclo": "NA",
+      "total": 2
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Oficina de Innovación y Calidad Educativa",
+      "ciclo": "NA",
+      "total": 3
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Programa de Estudios Generales",
+      "ciclo": "NA",
+      "total": 7
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Rectorado",
+      "ciclo": "NA",
+      "total": 1
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Secretaría General",
+      "ciclo": "NA",
+      "total": 10
+    }
+  ],
+  "nps_carrera": [
+    {
+      "carrera": "Centro Cultural",
+      "promotores": 3,
+      "pasivos": 0,
+      "detractores": 0,
+      "score": 100.0,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Centro de Emprendimiento",
+      "promotores": 1,
+      "pasivos": 0,
+      "detractores": 3,
+      "score": -50.0,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Centro de Sostenibilidad",
+      "promotores": 2,
+      "pasivos": 0,
+      "detractores": 2,
+      "score": 0.0,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Centro para la Inteligencia Artificial Responsable",
+      "promotores": 2,
+      "pasivos": 0,
+      "detractores": 0,
+      "score": 100.0,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Defensoría Universitaria",
+      "promotores": 1,
+      "pasivos": 0,
+      "detractores": 0,
+      "score": 100.0,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Dirección Universitaria de Administración y Finanzas",
+      "promotores": 52,
+      "pasivos": 17,
+      "detractores": 4,
+      "score": 65.75,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Dirección Universitaria de Comunicación",
+      "promotores": 8,
+      "pasivos": 8,
+      "detractores": 6,
+      "score": 9.09,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Dirección Universitaria de Informática y Sistemas",
+      "promotores": 14,
+      "pasivos": 0,
+      "detractores": 0,
+      "score": 100.0,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Dirección Universitaria de Personal",
+      "promotores": 10,
+      "pasivos": 3,
+      "detractores": 3,
+      "score": 43.75,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Dirección Universitaria de Servicios Académicos y Registro",
+      "promotores": 10,
+      "pasivos": 4,
+      "detractores": 1,
+      "score": 60.0,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Dirección de Biblioteca",
+      "promotores": 19,
+      "pasivos": 5,
+      "detractores": 3,
+      "score": 59.26,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Dirección de Bienestar",
+      "promotores": 70,
+      "pasivos": 8,
+      "detractores": 3,
+      "score": 82.72,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Dirección de Comercial",
+      "promotores": 8,
+      "pasivos": 9,
+      "detractores": 7,
+      "score": 4.17,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Dirección de Educación Continua",
+      "promotores": 13,
+      "pasivos": 1,
+      "detractores": 6,
+      "score": 35.0,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Dirección de Empleabilidad, Alumni y Vinculación Empresarial",
+      "promotores": 2,
+      "pasivos": 3,
+      "detractores": 0,
+      "score": 40.0,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Dirección de Internacionalización",
+      "promotores": 6,
+      "pasivos": 2,
+      "detractores": 0,
+      "score": 75.0,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Dirección de Planificación y Acreditación",
+      "promotores": 3,
+      "pasivos": 1,
+      "detractores": 3,
+      "score": 0.0,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Escuela de Posgrado",
+      "promotores": 10,
+      "pasivos": 1,
+      "detractores": 0,
+      "score": 90.91,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Facultad de Arquitectura",
+      "promotores": 8,
+      "pasivos": 0,
+      "detractores": 0,
+      "score": 100.0,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Facultad de Ciencias Empresariales",
+      "promotores": 7,
+      "pasivos": 4,
+      "detractores": 2,
+      "score": 38.46,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Facultad de Comunicación",
+      "promotores": 12,
+      "pasivos": 6,
+      "detractores": 0,
+      "score": 66.67,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Facultad de Derecho",
+      "promotores": 6,
+      "pasivos": 0,
+      "detractores": 0,
+      "score": 100.0,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Facultad de Economía",
+      "promotores": 1,
+      "pasivos": 0,
+      "detractores": 0,
+      "score": 100.0,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Facultad de Ingeniería",
+      "promotores": 26,
+      "pasivos": 7,
+      "detractores": 4,
+      "score": 59.46,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Facultad de Psicología",
+      "promotores": 5,
+      "pasivos": 0,
+      "detractores": 0,
+      "score": 100.0,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Fondo Editorial",
+      "promotores": 9,
+      "pasivos": 1,
+      "detractores": 2,
+      "score": 58.33,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Instituto de Investigación Científica",
+      "promotores": 3,
+      "pasivos": 4,
+      "detractores": 0,
+      "score": 42.86,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Oficina de Asesoría Legal",
+      "promotores": 8,
+      "pasivos": 0,
+      "detractores": 0,
+      "score": 100.0,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Oficina de Auditoría Interna",
+      "promotores": 2,
+      "pasivos": 0,
+      "detractores": 0,
+      "score": 100.0,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Oficina de Innovación y Calidad Educativa",
+      "promotores": 1,
+      "pasivos": 2,
+      "detractores": 0,
+      "score": 33.33,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Programa de Estudios Generales",
+      "promotores": 7,
+      "pasivos": 0,
+      "detractores": 0,
+      "score": 100.0,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Rectorado",
+      "promotores": 0,
+      "pasivos": 1,
+      "detractores": 0,
+      "score": 0.0,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Secretaría General",
+      "promotores": 5,
+      "pasivos": 3,
+      "detractores": 2,
+      "score": 30.0,
+      "facultad": "Otra"
+    }
+  ],
+  "csat_carrera": [
+    {
+      "carrera": "Centro Cultural",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 3,
+      "Muy satisfecho": 0,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Centro de Emprendimiento",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 0,
+      "Muy satisfecho": 0,
+      "Satisfecho": 3,
+      "Insatisfecho": 1,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 75.0
+    },
+    {
+      "carrera": "Centro de Sostenibilidad",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 1,
+      "Muy satisfecho": 1,
+      "Satisfecho": 2,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Centro para la Inteligencia Artificial Responsable",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 2,
+      "Muy satisfecho": 0,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Defensoría Universitaria",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 1,
+      "Muy satisfecho": 0,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Dirección Universitaria de Administración y Finanzas",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 35,
+      "Muy satisfecho": 19,
+      "Satisfecho": 18,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 1,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 98.63
+    },
+    {
+      "carrera": "Dirección Universitaria de Comunicación",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 3,
+      "Muy satisfecho": 9,
+      "Satisfecho": 7,
+      "Insatisfecho": 3,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 86.36
+    },
+    {
+      "carrera": "Dirección Universitaria de Informática y Sistemas",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 5,
+      "Muy satisfecho": 8,
+      "Satisfecho": 1,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Dirección Universitaria de Personal",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 8,
+      "Muy satisfecho": 4,
+      "Satisfecho": 4,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Dirección Universitaria de Servicios Académicos y Registro",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 7,
+      "Muy satisfecho": 4,
+      "Satisfecho": 4,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Dirección de Biblioteca",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 15,
+      "Muy satisfecho": 5,
+      "Satisfecho": 6,
+      "Insatisfecho": 1,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 96.3
+    },
+    {
+      "carrera": "Dirección de Bienestar",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 58,
+      "Muy satisfecho": 13,
+      "Satisfecho": 9,
+      "Insatisfecho": 1,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 98.77
+    },
+    {
+      "carrera": "Dirección de Comercial",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 7,
+      "Muy satisfecho": 6,
+      "Satisfecho": 10,
+      "Insatisfecho": 1,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 95.83
+    },
+    {
+      "carrera": "Dirección de Educación Continua",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 6,
+      "Muy satisfecho": 6,
+      "Satisfecho": 6,
+      "Insatisfecho": 1,
+      "Totalmente insatisfecho": 1,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 90.0
+    },
+    {
+      "carrera": "Dirección de Empleabilidad, Alumni y Vinculación Empresarial",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 0,
+      "Muy satisfecho": 2,
+      "Satisfecho": 3,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Dirección de Internacionalización",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 5,
+      "Muy satisfecho": 1,
+      "Satisfecho": 2,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Dirección de Planificación y Acreditación",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 3,
+      "Muy satisfecho": 0,
+      "Satisfecho": 3,
+      "Insatisfecho": 1,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 85.71
+    },
+    {
+      "carrera": "Escuela de Posgrado",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 8,
+      "Muy satisfecho": 3,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Facultad de Arquitectura",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 5,
+      "Muy satisfecho": 2,
+      "Satisfecho": 1,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Facultad de Ciencias Empresariales",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 7,
+      "Muy satisfecho": 3,
+      "Satisfecho": 2,
+      "Insatisfecho": 1,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 92.31
+    },
+    {
+      "carrera": "Facultad de Comunicación",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 7,
+      "Muy satisfecho": 4,
+      "Satisfecho": 7,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Facultad de Derecho",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 5,
+      "Muy satisfecho": 1,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Facultad de Economía",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 1,
+      "Muy satisfecho": 0,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Facultad de Ingeniería",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 16,
+      "Muy satisfecho": 14,
+      "Satisfecho": 5,
+      "Insatisfecho": 1,
+      "Totalmente insatisfecho": 1,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 94.59
+    },
+    {
+      "carrera": "Facultad de Psicología",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 3,
+      "Muy satisfecho": 2,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Fondo Editorial",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 5,
+      "Muy satisfecho": 3,
+      "Satisfecho": 3,
+      "Insatisfecho": 1,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 91.67
+    },
+    {
+      "carrera": "Instituto de Investigación Científica",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 3,
+      "Muy satisfecho": 2,
+      "Satisfecho": 2,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Oficina de Asesoría Legal",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 5,
+      "Muy satisfecho": 3,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Oficina de Auditoría Interna",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 2,
+      "Muy satisfecho": 0,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Oficina de Innovación y Calidad Educativa",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 1,
+      "Muy satisfecho": 0,
+      "Satisfecho": 2,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Programa de Estudios Generales",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 3,
+      "Muy satisfecho": 2,
+      "Satisfecho": 2,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Rectorado",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 0,
+      "Muy satisfecho": 0,
+      "Satisfecho": 1,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Secretaría General",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 5,
+      "Muy satisfecho": 2,
+      "Satisfecho": 3,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    }
+  ],
+  "nps_ciclo_carrera": [],
+  "csat_ciclo_carrera": []
+}

@@ -1,0 +1,67 @@
+name: Deploy portal a GitHub Pages
+
+# Publica el portal estático de Encuestas de Satisfacción.
+# No ejecuta ETL: los JSON de cada período son los que están commiteados en
+# <nivel>/<periodo>/json/. Solo empaqueta el sitio y lo despliega.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Preparar artefacto del sitio
+        # Se copia a _site dejando fuera lo que no debe servirse:
+        #   .git, .github        -> metadatos del repositorio
+        #   */exports/*.zip      -> paquetes con comentarios crudos de estudiantes
+        #                           (política de PII heredada del proyecto anterior)
+        run: |
+          mkdir -p _site
+          rsync -a \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='_site' \
+            --exclude='exports' \
+            ./ _site/
+          echo "Archivos publicados: $(find _site -type f | wc -l)"
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: './_site'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+
+      - name: Verificación posterior
+        if: success()
+        run: |
+          BASE="${{ steps.deployment.outputs.page_url }}"
+          echo "Comprobando $BASE"
+          sleep 10
+          for path in "" "students/undergraduate/periodos.json" "students/undergraduate/2026-2/json/dashboard_data.json"; do
+            CODE=$(curl -s -o /dev/null -w "%{http_code}" "$BASE$path" || echo "000")
+            echo "  $path -> $CODE"
+          done

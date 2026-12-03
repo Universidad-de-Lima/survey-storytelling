@@ -1,0 +1,1981 @@
+{
+  "version": "1.1",
+  "preguntas": [
+    {
+      "id": "direccion_ip",
+      "nombre": "Dirección IP",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "agente_usuario",
+      "nombre": "Agente Usuario",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "url_de_la_encuesta_a_la_que_accede_el_encuestado",
+      "nombre": "URL de la encuesta a la que accede el encuestado",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "recopilador",
+      "nombre": "Recopilador",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "net_promoter_score_de_un_total_de_10",
+      "nombre": "Net Promoter Score (de un total de 10)",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "csat_score",
+      "nombre": "CSAT Score",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "carrera",
+      "nombre": "Programa",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "nivel_semestre_actual",
+      "nombre": "Nivel / Semestre actual:",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "pg_sexo",
+      "nombre": "Sexo",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "pg_edad",
+      "nombre": "Edad",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "pg_residencia",
+      "nombre": "Residencia",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "pg_grado_academico",
+      "nombre": "Grado académico",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "pg_carrera_profesion",
+      "nombre": "Carrera (profesión)",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "pg_situacion_laboral",
+      "nombre": "Situación laboral",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "pg_sector",
+      "nombre": "Sector",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "pg_puesto",
+      "nombre": "Puesto",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "pg_rubro",
+      "nombre": "Rubro",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "pg_competencias",
+      "nombre": "Competencias del programa",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_secuencia_plan",
+      "nombre": "Secuencia del plan de estudios",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_contenidos_actualizados",
+      "nombre": "Contenidos actualizados",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_carga_academica",
+      "nombre": "Carga de trabajo académico",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_duracion_asignaturas",
+      "nombre": "Duración de las asignaturas",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_dominio_docente",
+      "nombre": "Dominio de los contenidos por los profesores",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_metodologias",
+      "nombre": "Metodologías de enseñanza",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_retroalimentacion",
+      "nombre": "Retroalimentación recibida",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_plazos_academicos",
+      "nombre": "Atención de solicitudes académicas",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_atencion_administrativa",
+      "nombre": "Atención del personal administrativo",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_informacion_pagos",
+      "nombre": "Información sobre pagos",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_comunicaciones",
+      "nombre": "Comunicaciones de la Escuela",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_recursos_bibliograficos",
+      "nombre": "Recursos bibliográficos",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_aulas",
+      "nombre": "Aulas de clase",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_equipamiento_aulas",
+      "nombre": "Equipamiento de las aulas",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_espacios_limpios",
+      "nombre": "Limpieza de los espacios",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_aula_virtual",
+      "nombre": "Aula virtual",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_conexion_internet",
+      "nombre": "Conexión a internet",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_perfil_profesional",
+      "nombre": "Fortalecimiento del perfil profesional",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_liderazgo",
+      "nombre": "Desarrollo de liderazgo",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_red_contactos",
+      "nombre": "Red de contactos profesionales",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_internacionalizacion",
+      "nombre": "Oportunidades de internacionalización",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_csat_programa",
+      "nombre": "Satisfacción con la calidad académica",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_lealtad_programa",
+      "nombre": "Volvería a estudiar el programa",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "nps",
+      "nombre": "Recomendación (0 al 10)",
+      "tipo": "medida",
+      "escala": "NPS"
+    },
+    {
+      "id": "facultad",
+      "nombre": "Facultad",
+      "tipo": "agrupacion",
+      "escala": ""
+    }
+  ],
+  "ids": [
+    {
+      "facultad": "Otra",
+      "carrera": "Doctorado en Administración",
+      "ciclo": "Nivel 1",
+      "total": 13
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Doctorado en Administración",
+      "ciclo": "Nivel 3",
+      "total": 15
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Doctorado en Administración",
+      "ciclo": "Nivel 5",
+      "total": 13
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Doctorado en Administración",
+      "ciclo": "Nivel 6",
+      "total": 5
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Doctorado en Comunicación",
+      "ciclo": "Nivel 1",
+      "total": 11
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Doctorado en Comunicación",
+      "ciclo": "Nivel 3",
+      "total": 9
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Doctorado en Comunicación",
+      "ciclo": "Nivel 4",
+      "total": 2
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Doctorado en Comunicación",
+      "ciclo": "Nivel 5",
+      "total": 9
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "ciclo": "Nivel 1",
+      "total": 30
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "ciclo": "Nivel 2",
+      "total": 11
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "ciclo": "Nivel 3",
+      "total": 1
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "ciclo": "Nivel 4",
+      "total": 3
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "ciclo": "Nivel 5",
+      "total": 5
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "ciclo": "Nivel 6",
+      "total": 6
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Banca y Finanzas",
+      "ciclo": "Nivel 1",
+      "total": 26
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Banca y Finanzas",
+      "ciclo": "Nivel 3",
+      "total": 1
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Banca y Finanzas",
+      "ciclo": "Nivel 4",
+      "total": 11
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Banca y Finanzas",
+      "ciclo": "Nivel 5",
+      "total": 3
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Ciencia de Datos para los Negocios",
+      "ciclo": "Nivel 1",
+      "total": 25
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Comunicación y Gestión de Contenidos",
+      "ciclo": "Nivel 1",
+      "total": 16
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Comunicación y Gestión de Contenidos",
+      "ciclo": "Nivel 4",
+      "total": 11
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Comunicación y Gestión de Contenidos",
+      "ciclo": "Nivel 5",
+      "total": 7
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Derecho Empresarial",
+      "ciclo": "Nivel 1",
+      "total": 21
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Derecho Empresarial",
+      "ciclo": "Nivel 2",
+      "total": 27
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Derecho Empresarial",
+      "ciclo": "Nivel 3",
+      "total": 19
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Derecho Empresarial",
+      "ciclo": "Nivel 4",
+      "total": 22
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Derecho Empresarial",
+      "ciclo": "Nivel 5",
+      "total": 6
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Dirección de Operaciones y Proyectos",
+      "ciclo": "Nivel 1",
+      "total": 21
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Dirección de Operaciones y Proyectos",
+      "ciclo": "Nivel 2",
+      "total": 28
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Dirección de Operaciones y Proyectos",
+      "ciclo": "Nivel 4",
+      "total": 9
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Dirección de Operaciones y Proyectos",
+      "ciclo": "Nivel 5",
+      "total": 2
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Dirección de Operaciones y Proyectos",
+      "ciclo": "Nivel 6",
+      "total": 8
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Gestión de Ingeniería de la Construcción",
+      "ciclo": "Nivel 1",
+      "total": 28
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Gestión de la Innovación",
+      "ciclo": "Nivel 1",
+      "total": 21
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Gestión de la Innovación",
+      "ciclo": "Nivel 4",
+      "total": 13
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Gestión de la Innovación",
+      "ciclo": "Nivel 6",
+      "total": 7
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Gestión de las Ciudades",
+      "ciclo": "Nivel 2",
+      "total": 27
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Gestión de las Ciudades",
+      "ciclo": "Nivel 4",
+      "total": 15
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Gestión de las Ciudades",
+      "ciclo": "Nivel 6",
+      "total": 7
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Liderazgo Positivo y Gestión del Talento",
+      "ciclo": "Nivel 1",
+      "total": 9
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Liderazgo Positivo y Gestión del Talento",
+      "ciclo": "Nivel 2",
+      "total": 6
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Liderazgo Positivo y Gestión del Talento",
+      "ciclo": "Nivel 3",
+      "total": 1
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Marketing y Gestión Comercial",
+      "ciclo": "Nivel 1",
+      "total": 20
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Marketing y Gestión Comercial",
+      "ciclo": "Nivel 4",
+      "total": 16
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Marketing y Gestión Comercial",
+      "ciclo": "Nivel 5",
+      "total": 3
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "ciclo": "Nivel 1",
+      "total": 18
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "ciclo": "Nivel 2",
+      "total": 20
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "ciclo": "Nivel 3",
+      "total": 10
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "ciclo": "Nivel 4",
+      "total": 25
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "ciclo": "Nivel 5",
+      "total": 1
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "ciclo": "Nivel 6",
+      "total": 5
+    }
+  ],
+  "nps_carrera": [
+    {
+      "carrera": "Doctorado en Administración",
+      "promotores": 41,
+      "pasivos": 5,
+      "detractores": 0,
+      "score": 89.13,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Doctorado en Comunicación",
+      "promotores": 24,
+      "pasivos": 6,
+      "detractores": 1,
+      "score": 74.19,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "promotores": 26,
+      "pasivos": 19,
+      "detractores": 11,
+      "score": 26.79,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Maestría en Banca y Finanzas",
+      "promotores": 31,
+      "pasivos": 9,
+      "detractores": 1,
+      "score": 73.17,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Maestría en Ciencia de Datos para los Negocios",
+      "promotores": 16,
+      "pasivos": 6,
+      "detractores": 3,
+      "score": 52.0,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Maestría en Comunicación y Gestión de Contenidos",
+      "promotores": 18,
+      "pasivos": 9,
+      "detractores": 7,
+      "score": 32.35,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Maestría en Derecho Empresarial",
+      "promotores": 43,
+      "pasivos": 29,
+      "detractores": 23,
+      "score": 21.05,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Maestría en Dirección de Operaciones y Proyectos",
+      "promotores": 47,
+      "pasivos": 20,
+      "detractores": 1,
+      "score": 67.65,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Maestría en Gestión de Ingeniería de la Construcción",
+      "promotores": 10,
+      "pasivos": 7,
+      "detractores": 11,
+      "score": -3.57,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Maestría en Gestión de la Innovación",
+      "promotores": 21,
+      "pasivos": 11,
+      "detractores": 9,
+      "score": 29.27,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Maestría en Gestión de las Ciudades",
+      "promotores": 31,
+      "pasivos": 9,
+      "detractores": 9,
+      "score": 44.9,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Maestría en Liderazgo Positivo y Gestión del Talento",
+      "promotores": 16,
+      "pasivos": 0,
+      "detractores": 0,
+      "score": 100.0,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Maestría en Marketing y Gestión Comercial",
+      "promotores": 14,
+      "pasivos": 12,
+      "detractores": 13,
+      "score": 2.56,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "promotores": 57,
+      "pasivos": 17,
+      "detractores": 5,
+      "score": 65.82,
+      "facultad": "Otra"
+    }
+  ],
+  "csat_carrera": [
+    {
+      "carrera": "Doctorado en Administración",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 31,
+      "Muy satisfecho": 11,
+      "Satisfecho": 3,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 1,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 97.83
+    },
+    {
+      "carrera": "Doctorado en Comunicación",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 20,
+      "Muy satisfecho": 9,
+      "Satisfecho": 2,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 13,
+      "Muy satisfecho": 26,
+      "Satisfecho": 9,
+      "Insatisfecho": 4,
+      "Totalmente insatisfecho": 4,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 85.71
+    },
+    {
+      "carrera": "Maestría en Banca y Finanzas",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 19,
+      "Muy satisfecho": 21,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 1,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 97.56
+    },
+    {
+      "carrera": "Maestría en Ciencia de Datos para los Negocios",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 8,
+      "Muy satisfecho": 13,
+      "Satisfecho": 1,
+      "Insatisfecho": 3,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 88.0
+    },
+    {
+      "carrera": "Maestría en Comunicación y Gestión de Contenidos",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 12,
+      "Muy satisfecho": 10,
+      "Satisfecho": 7,
+      "Insatisfecho": 4,
+      "Totalmente insatisfecho": 1,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 85.29
+    },
+    {
+      "carrera": "Maestría en Derecho Empresarial",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 29,
+      "Muy satisfecho": 32,
+      "Satisfecho": 14,
+      "Insatisfecho": 9,
+      "Totalmente insatisfecho": 11,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 78.95
+    },
+    {
+      "carrera": "Maestría en Dirección de Operaciones y Proyectos",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 28,
+      "Muy satisfecho": 35,
+      "Satisfecho": 5,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Gestión de Ingeniería de la Construcción",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 4,
+      "Muy satisfecho": 10,
+      "Satisfecho": 10,
+      "Insatisfecho": 4,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 85.71
+    },
+    {
+      "carrera": "Maestría en Gestión de la Innovación",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 15,
+      "Muy satisfecho": 9,
+      "Satisfecho": 10,
+      "Insatisfecho": 4,
+      "Totalmente insatisfecho": 3,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 82.93
+    },
+    {
+      "carrera": "Maestría en Gestión de las Ciudades",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 17,
+      "Muy satisfecho": 20,
+      "Satisfecho": 7,
+      "Insatisfecho": 3,
+      "Totalmente insatisfecho": 2,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 89.8
+    },
+    {
+      "carrera": "Maestría en Liderazgo Positivo y Gestión del Talento",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 12,
+      "Muy satisfecho": 4,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Marketing y Gestión Comercial",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 6,
+      "Muy satisfecho": 16,
+      "Satisfecho": 8,
+      "Insatisfecho": 5,
+      "Totalmente insatisfecho": 4,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 76.92
+    },
+    {
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 42,
+      "Muy satisfecho": 26,
+      "Satisfecho": 6,
+      "Insatisfecho": 3,
+      "Totalmente insatisfecho": 2,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 93.67
+    }
+  ],
+  "nps_ciclo_carrera": [
+    {
+      "facultad": "Otra",
+      "carrera": "Doctorado en Administración",
+      "ciclo": "Nivel 1",
+      "promotores": 12,
+      "pasivos": 1,
+      "detractores": 0,
+      "score": 92.31
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Doctorado en Administración",
+      "ciclo": "Nivel 3",
+      "promotores": 13,
+      "pasivos": 2,
+      "detractores": 0,
+      "score": 86.67
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Doctorado en Administración",
+      "ciclo": "Nivel 5",
+      "promotores": 13,
+      "pasivos": 0,
+      "detractores": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Doctorado en Administración",
+      "ciclo": "Nivel 6",
+      "promotores": 3,
+      "pasivos": 2,
+      "detractores": 0,
+      "score": 60.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Doctorado en Comunicación",
+      "ciclo": "Nivel 1",
+      "promotores": 10,
+      "pasivos": 1,
+      "detractores": 0,
+      "score": 90.91
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Doctorado en Comunicación",
+      "ciclo": "Nivel 3",
+      "promotores": 6,
+      "pasivos": 2,
+      "detractores": 1,
+      "score": 55.56
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Doctorado en Comunicación",
+      "ciclo": "Nivel 4",
+      "promotores": 2,
+      "pasivos": 0,
+      "detractores": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Doctorado en Comunicación",
+      "ciclo": "Nivel 5",
+      "promotores": 6,
+      "pasivos": 3,
+      "detractores": 0,
+      "score": 66.67
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "ciclo": "Nivel 1",
+      "promotores": 17,
+      "pasivos": 10,
+      "detractores": 3,
+      "score": 46.67
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "ciclo": "Nivel 2",
+      "promotores": 4,
+      "pasivos": 5,
+      "detractores": 2,
+      "score": 18.18
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "ciclo": "Nivel 3",
+      "promotores": 1,
+      "pasivos": 0,
+      "detractores": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "ciclo": "Nivel 4",
+      "promotores": 1,
+      "pasivos": 1,
+      "detractores": 1,
+      "score": 0.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "ciclo": "Nivel 5",
+      "promotores": 1,
+      "pasivos": 1,
+      "detractores": 3,
+      "score": -40.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "ciclo": "Nivel 6",
+      "promotores": 2,
+      "pasivos": 2,
+      "detractores": 2,
+      "score": 0.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Banca y Finanzas",
+      "ciclo": "Nivel 1",
+      "promotores": 19,
+      "pasivos": 6,
+      "detractores": 1,
+      "score": 69.23
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Banca y Finanzas",
+      "ciclo": "Nivel 3",
+      "promotores": 1,
+      "pasivos": 0,
+      "detractores": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Banca y Finanzas",
+      "ciclo": "Nivel 4",
+      "promotores": 9,
+      "pasivos": 2,
+      "detractores": 0,
+      "score": 81.82
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Banca y Finanzas",
+      "ciclo": "Nivel 5",
+      "promotores": 2,
+      "pasivos": 1,
+      "detractores": 0,
+      "score": 66.67
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Ciencia de Datos para los Negocios",
+      "ciclo": "Nivel 1",
+      "promotores": 16,
+      "pasivos": 6,
+      "detractores": 3,
+      "score": 52.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Comunicación y Gestión de Contenidos",
+      "ciclo": "Nivel 1",
+      "promotores": 14,
+      "pasivos": 2,
+      "detractores": 0,
+      "score": 87.5
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Comunicación y Gestión de Contenidos",
+      "ciclo": "Nivel 4",
+      "promotores": 3,
+      "pasivos": 5,
+      "detractores": 3,
+      "score": 0.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Comunicación y Gestión de Contenidos",
+      "ciclo": "Nivel 5",
+      "promotores": 1,
+      "pasivos": 2,
+      "detractores": 4,
+      "score": -42.86
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Derecho Empresarial",
+      "ciclo": "Nivel 1",
+      "promotores": 14,
+      "pasivos": 7,
+      "detractores": 0,
+      "score": 66.67
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Derecho Empresarial",
+      "ciclo": "Nivel 2",
+      "promotores": 13,
+      "pasivos": 8,
+      "detractores": 6,
+      "score": 25.93
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Derecho Empresarial",
+      "ciclo": "Nivel 3",
+      "promotores": 7,
+      "pasivos": 4,
+      "detractores": 8,
+      "score": -5.26
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Derecho Empresarial",
+      "ciclo": "Nivel 4",
+      "promotores": 8,
+      "pasivos": 6,
+      "detractores": 8,
+      "score": 0.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Derecho Empresarial",
+      "ciclo": "Nivel 5",
+      "promotores": 1,
+      "pasivos": 4,
+      "detractores": 1,
+      "score": 0.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Dirección de Operaciones y Proyectos",
+      "ciclo": "Nivel 1",
+      "promotores": 12,
+      "pasivos": 8,
+      "detractores": 1,
+      "score": 52.38
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Dirección de Operaciones y Proyectos",
+      "ciclo": "Nivel 2",
+      "promotores": 26,
+      "pasivos": 2,
+      "detractores": 0,
+      "score": 92.86
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Dirección de Operaciones y Proyectos",
+      "ciclo": "Nivel 4",
+      "promotores": 5,
+      "pasivos": 4,
+      "detractores": 0,
+      "score": 55.56
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Dirección de Operaciones y Proyectos",
+      "ciclo": "Nivel 5",
+      "promotores": 1,
+      "pasivos": 1,
+      "detractores": 0,
+      "score": 50.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Dirección de Operaciones y Proyectos",
+      "ciclo": "Nivel 6",
+      "promotores": 3,
+      "pasivos": 5,
+      "detractores": 0,
+      "score": 37.5
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Gestión de Ingeniería de la Construcción",
+      "ciclo": "Nivel 1",
+      "promotores": 10,
+      "pasivos": 7,
+      "detractores": 11,
+      "score": -3.57
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Gestión de la Innovación",
+      "ciclo": "Nivel 1",
+      "promotores": 16,
+      "pasivos": 2,
+      "detractores": 3,
+      "score": 61.9
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Gestión de la Innovación",
+      "ciclo": "Nivel 4",
+      "promotores": 5,
+      "pasivos": 6,
+      "detractores": 2,
+      "score": 23.08
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Gestión de la Innovación",
+      "ciclo": "Nivel 6",
+      "promotores": 0,
+      "pasivos": 3,
+      "detractores": 4,
+      "score": -57.14
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Gestión de las Ciudades",
+      "ciclo": "Nivel 2",
+      "promotores": 15,
+      "pasivos": 5,
+      "detractores": 7,
+      "score": 29.63
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Gestión de las Ciudades",
+      "ciclo": "Nivel 4",
+      "promotores": 12,
+      "pasivos": 2,
+      "detractores": 1,
+      "score": 73.33
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Gestión de las Ciudades",
+      "ciclo": "Nivel 6",
+      "promotores": 4,
+      "pasivos": 2,
+      "detractores": 1,
+      "score": 42.86
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Liderazgo Positivo y Gestión del Talento",
+      "ciclo": "Nivel 1",
+      "promotores": 9,
+      "pasivos": 0,
+      "detractores": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Liderazgo Positivo y Gestión del Talento",
+      "ciclo": "Nivel 2",
+      "promotores": 6,
+      "pasivos": 0,
+      "detractores": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Liderazgo Positivo y Gestión del Talento",
+      "ciclo": "Nivel 3",
+      "promotores": 1,
+      "pasivos": 0,
+      "detractores": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Marketing y Gestión Comercial",
+      "ciclo": "Nivel 1",
+      "promotores": 13,
+      "pasivos": 7,
+      "detractores": 0,
+      "score": 65.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Marketing y Gestión Comercial",
+      "ciclo": "Nivel 4",
+      "promotores": 1,
+      "pasivos": 5,
+      "detractores": 10,
+      "score": -56.25
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Marketing y Gestión Comercial",
+      "ciclo": "Nivel 5",
+      "promotores": 0,
+      "pasivos": 0,
+      "detractores": 3,
+      "score": -100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "ciclo": "Nivel 1",
+      "promotores": 14,
+      "pasivos": 4,
+      "detractores": 0,
+      "score": 77.78
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "ciclo": "Nivel 2",
+      "promotores": 13,
+      "pasivos": 6,
+      "detractores": 1,
+      "score": 60.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "ciclo": "Nivel 3",
+      "promotores": 8,
+      "pasivos": 1,
+      "detractores": 1,
+      "score": 70.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "ciclo": "Nivel 4",
+      "promotores": 18,
+      "pasivos": 5,
+      "detractores": 2,
+      "score": 64.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "ciclo": "Nivel 5",
+      "promotores": 1,
+      "pasivos": 0,
+      "detractores": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "ciclo": "Nivel 6",
+      "promotores": 3,
+      "pasivos": 1,
+      "detractores": 1,
+      "score": 40.0
+    }
+  ],
+  "csat_ciclo_carrera": [
+    {
+      "facultad": "Otra",
+      "carrera": "Doctorado en Administración",
+      "ciclo": "Nivel 1",
+      "Totalmente satisfecho": 9,
+      "Muy satisfecho": 4,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Doctorado en Administración",
+      "ciclo": "Nivel 3",
+      "Totalmente satisfecho": 10,
+      "Muy satisfecho": 4,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 1,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 93.33
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Doctorado en Administración",
+      "ciclo": "Nivel 5",
+      "Totalmente satisfecho": 10,
+      "Muy satisfecho": 3,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Doctorado en Administración",
+      "ciclo": "Nivel 6",
+      "Totalmente satisfecho": 2,
+      "Muy satisfecho": 0,
+      "Satisfecho": 3,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Doctorado en Comunicación",
+      "ciclo": "Nivel 1",
+      "Totalmente satisfecho": 10,
+      "Muy satisfecho": 1,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Doctorado en Comunicación",
+      "ciclo": "Nivel 3",
+      "Totalmente satisfecho": 2,
+      "Muy satisfecho": 6,
+      "Satisfecho": 1,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Doctorado en Comunicación",
+      "ciclo": "Nivel 4",
+      "Totalmente satisfecho": 2,
+      "Muy satisfecho": 0,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Doctorado en Comunicación",
+      "ciclo": "Nivel 5",
+      "Totalmente satisfecho": 6,
+      "Muy satisfecho": 2,
+      "Satisfecho": 1,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "ciclo": "Nivel 1",
+      "Totalmente satisfecho": 7,
+      "Muy satisfecho": 19,
+      "Satisfecho": 2,
+      "Insatisfecho": 1,
+      "Totalmente insatisfecho": 1,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 92.86
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "ciclo": "Nivel 2",
+      "Totalmente satisfecho": 2,
+      "Muy satisfecho": 5,
+      "Satisfecho": 2,
+      "Insatisfecho": 1,
+      "Totalmente insatisfecho": 1,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 77.78
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "ciclo": "Nivel 3",
+      "Totalmente satisfecho": 1,
+      "Muy satisfecho": 0,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "ciclo": "Nivel 4",
+      "Totalmente satisfecho": 0,
+      "Muy satisfecho": 0,
+      "Satisfecho": 3,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 0.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "ciclo": "Nivel 5",
+      "Totalmente satisfecho": 1,
+      "Muy satisfecho": 1,
+      "Satisfecho": 1,
+      "Insatisfecho": 2,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 50.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "ciclo": "Nivel 6",
+      "Totalmente satisfecho": 2,
+      "Muy satisfecho": 1,
+      "Satisfecho": 1,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 2,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 60.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Banca y Finanzas",
+      "ciclo": "Nivel 1",
+      "Totalmente satisfecho": 11,
+      "Muy satisfecho": 15,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Banca y Finanzas",
+      "ciclo": "Nivel 3",
+      "Totalmente satisfecho": 0,
+      "Muy satisfecho": 1,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Banca y Finanzas",
+      "ciclo": "Nivel 4",
+      "Totalmente satisfecho": 6,
+      "Muy satisfecho": 4,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 1,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 90.91
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Banca y Finanzas",
+      "ciclo": "Nivel 5",
+      "Totalmente satisfecho": 2,
+      "Muy satisfecho": 1,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Ciencia de Datos para los Negocios",
+      "ciclo": "Nivel 1",
+      "Totalmente satisfecho": 8,
+      "Muy satisfecho": 13,
+      "Satisfecho": 1,
+      "Insatisfecho": 3,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 87.5
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Comunicación y Gestión de Contenidos",
+      "ciclo": "Nivel 1",
+      "Totalmente satisfecho": 10,
+      "Muy satisfecho": 4,
+      "Satisfecho": 2,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Comunicación y Gestión de Contenidos",
+      "ciclo": "Nivel 4",
+      "Totalmente satisfecho": 2,
+      "Muy satisfecho": 4,
+      "Satisfecho": 1,
+      "Insatisfecho": 4,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 60.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Comunicación y Gestión de Contenidos",
+      "ciclo": "Nivel 5",
+      "Totalmente satisfecho": 0,
+      "Muy satisfecho": 2,
+      "Satisfecho": 4,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 1,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 66.67
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Derecho Empresarial",
+      "ciclo": "Nivel 1",
+      "Totalmente satisfecho": 10,
+      "Muy satisfecho": 9,
+      "Satisfecho": 1,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 1,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 95.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Derecho Empresarial",
+      "ciclo": "Nivel 2",
+      "Totalmente satisfecho": 9,
+      "Muy satisfecho": 9,
+      "Satisfecho": 5,
+      "Insatisfecho": 1,
+      "Totalmente insatisfecho": 3,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 81.82
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Derecho Empresarial",
+      "ciclo": "Nivel 3",
+      "Totalmente satisfecho": 5,
+      "Muy satisfecho": 3,
+      "Satisfecho": 6,
+      "Insatisfecho": 1,
+      "Totalmente insatisfecho": 4,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 61.54
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Derecho Empresarial",
+      "ciclo": "Nivel 4",
+      "Totalmente satisfecho": 4,
+      "Muy satisfecho": 7,
+      "Satisfecho": 2,
+      "Insatisfecho": 6,
+      "Totalmente insatisfecho": 3,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 55.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Derecho Empresarial",
+      "ciclo": "Nivel 5",
+      "Totalmente satisfecho": 1,
+      "Muy satisfecho": 4,
+      "Satisfecho": 0,
+      "Insatisfecho": 1,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 83.33
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Dirección de Operaciones y Proyectos",
+      "ciclo": "Nivel 1",
+      "Totalmente satisfecho": 5,
+      "Muy satisfecho": 11,
+      "Satisfecho": 5,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Dirección de Operaciones y Proyectos",
+      "ciclo": "Nivel 2",
+      "Totalmente satisfecho": 18,
+      "Muy satisfecho": 10,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Dirección de Operaciones y Proyectos",
+      "ciclo": "Nivel 4",
+      "Totalmente satisfecho": 2,
+      "Muy satisfecho": 7,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Dirección de Operaciones y Proyectos",
+      "ciclo": "Nivel 5",
+      "Totalmente satisfecho": 1,
+      "Muy satisfecho": 1,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Dirección de Operaciones y Proyectos",
+      "ciclo": "Nivel 6",
+      "Totalmente satisfecho": 2,
+      "Muy satisfecho": 6,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Gestión de Ingeniería de la Construcción",
+      "ciclo": "Nivel 1",
+      "Totalmente satisfecho": 4,
+      "Muy satisfecho": 10,
+      "Satisfecho": 10,
+      "Insatisfecho": 4,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 77.78
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Gestión de la Innovación",
+      "ciclo": "Nivel 1",
+      "Totalmente satisfecho": 12,
+      "Muy satisfecho": 6,
+      "Satisfecho": 1,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 2,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 90.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Gestión de la Innovación",
+      "ciclo": "Nivel 4",
+      "Totalmente satisfecho": 3,
+      "Muy satisfecho": 2,
+      "Satisfecho": 5,
+      "Insatisfecho": 3,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 62.5
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Gestión de la Innovación",
+      "ciclo": "Nivel 6",
+      "Totalmente satisfecho": 0,
+      "Muy satisfecho": 1,
+      "Satisfecho": 4,
+      "Insatisfecho": 1,
+      "Totalmente insatisfecho": 1,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 33.33
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Gestión de las Ciudades",
+      "ciclo": "Nivel 2",
+      "Totalmente satisfecho": 7,
+      "Muy satisfecho": 13,
+      "Satisfecho": 3,
+      "Insatisfecho": 2,
+      "Totalmente insatisfecho": 2,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 83.33
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Gestión de las Ciudades",
+      "ciclo": "Nivel 4",
+      "Totalmente satisfecho": 8,
+      "Muy satisfecho": 4,
+      "Satisfecho": 2,
+      "Insatisfecho": 1,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 92.31
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Gestión de las Ciudades",
+      "ciclo": "Nivel 6",
+      "Totalmente satisfecho": 2,
+      "Muy satisfecho": 3,
+      "Satisfecho": 2,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Liderazgo Positivo y Gestión del Talento",
+      "ciclo": "Nivel 1",
+      "Totalmente satisfecho": 8,
+      "Muy satisfecho": 1,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Liderazgo Positivo y Gestión del Talento",
+      "ciclo": "Nivel 2",
+      "Totalmente satisfecho": 3,
+      "Muy satisfecho": 3,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Liderazgo Positivo y Gestión del Talento",
+      "ciclo": "Nivel 3",
+      "Totalmente satisfecho": 1,
+      "Muy satisfecho": 0,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Marketing y Gestión Comercial",
+      "ciclo": "Nivel 1",
+      "Totalmente satisfecho": 6,
+      "Muy satisfecho": 12,
+      "Satisfecho": 1,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 1,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 94.74
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Marketing y Gestión Comercial",
+      "ciclo": "Nivel 4",
+      "Totalmente satisfecho": 0,
+      "Muy satisfecho": 4,
+      "Satisfecho": 6,
+      "Insatisfecho": 4,
+      "Totalmente insatisfecho": 2,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 40.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Marketing y Gestión Comercial",
+      "ciclo": "Nivel 5",
+      "Totalmente satisfecho": 0,
+      "Muy satisfecho": 0,
+      "Satisfecho": 1,
+      "Insatisfecho": 1,
+      "Totalmente insatisfecho": 1,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 0.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "ciclo": "Nivel 1",
+      "Totalmente satisfecho": 12,
+      "Muy satisfecho": 6,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "ciclo": "Nivel 2",
+      "Totalmente satisfecho": 9,
+      "Muy satisfecho": 8,
+      "Satisfecho": 2,
+      "Insatisfecho": 1,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 94.44
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "ciclo": "Nivel 3",
+      "Totalmente satisfecho": 6,
+      "Muy satisfecho": 2,
+      "Satisfecho": 1,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 1,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 88.89
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "ciclo": "Nivel 4",
+      "Totalmente satisfecho": 12,
+      "Muy satisfecho": 8,
+      "Satisfecho": 3,
+      "Insatisfecho": 2,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 90.91
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "ciclo": "Nivel 5",
+      "Totalmente satisfecho": 0,
+      "Muy satisfecho": 1,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "ciclo": "Nivel 6",
+      "Totalmente satisfecho": 3,
+      "Muy satisfecho": 1,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 1,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 80.0
+    }
+  ]
+}

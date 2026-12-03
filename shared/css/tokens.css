@@ -1,0 +1,141 @@
+﻿/* ============================================================
+   TOKENS â€” Design tokens y variables CSS
+   Fuente canÃ³nica de colores, tipografÃ­a, espaciado y estados.
+   ============================================================ */
+
+:root {
+  /* â”€â”€ Colores institucionales â”€â”€ */
+  --ulima-orange: #FF5117;
+  /* La version clara del naranja: el mismo naranja con transparencia. */
+  --ulima-orange-soft: color-mix(in srgb, var(--ulima-orange) 15%, transparent);
+  /* Unico rojo del portal (2026-11-17): relleno y texto. Antes convivian --rose,
+     --ulima-red-text, --danger-text y --mark-inc; todos apuntan aqui. */
+  --ulima-red: #FF0000;
+
+
+  /* â”€â”€ Escala de grises â”€â”€ */
+  --gray-900: #111827;
+  --gray-800: #1F2937;
+  --gray-700: #374151;
+  --gray-600: #4B5563;
+  --gray-500: #6B7280;
+  --gray-400: #9CA3AF;
+  --gray-300: #D1D5DB;
+  --gray-200: #E5E7EB;
+  --gray-100: #F3F4F6;
+  --gray-50: #F9FAFB;
+  --white: #FFFFFF;
+  --black: #000000;
+
+  /* â”€â”€ Estados semÃ¡nticos â”€â”€ */
+
+  /* â”€â”€ TipografÃ­a â”€â”€ */
+  /* Se declara en la raÃ­z para que ningÃºn elemento quede sin familia (el
+     navegador pondrÃ­a una con serifas). */
+  font-family: var(--font-family-primary);
+  --font-family-primary: 'Roboto', 'Lusitania';
+  --font-family-display: 'Roboto', 'Lusitania';
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-black: 900;
+
+  /* NÃºmeros grandes de los indicadores: son cifras destacadas, no texto de
+     lectura, asÃ­ que tienen su propia escala por encima de la de texto. */
+  --display-md: 28px;
+  --display-xl: 36px;
+
+  /* â”€â”€ Accesibilidad â”€â”€ */
+  --focus-outline: 2px solid var(--ulima-orange);
+  --focus-outline-offset: 2px;
+
+  /* â”€â”€ Capas z-index â”€â”€ */
+  --z-base: 1;
+  --z-skip-link: 9999;
+  --z-filter-open: 1040;
+  --z-filter-panel: 1051;
+  --z-tooltip: 1100;
+
+  /* â”€â”€ Espaciado Utilitario â”€â”€ */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 20px;
+  --space-2xl: 24px;
+  --space-3xl: 32px;
+  --space-4xl: 48px;
+
+  /* â”€â”€ Ritmo vertical (huecos entre bloques); los rellenos usan los --space-<tamaÃ±o> â”€â”€ */
+  --space-bloque: 12px;      /* todo lo demÃ¡s */
+  --space-subtitulo: 24px;   /* encima de cada subtÃ­tulo */
+  --space-interno-bajo: 12px; /* aire mÃ­nimo antes del borde de una caja */
+  --space-titulo: 30px;      /* encima de los tÃ­tulos de secciÃ³n y del copete */
+
+  --brand: var(--ulima-orange);
+
+  /* â”€â”€ Escala TipogrÃ¡fica â”€â”€ */
+  --text-xxs: 8px;
+  --text-xs: 10px;
+  --text-sm: 11px;
+  --text-md: 12px;
+  --text-lg: 13px;
+  --text-xl: 14px;
+  --text-2xl: 18px;
+  --text-3xl: 24px;
+
+  /* â”€â”€ Radios de Borde â”€â”€ */
+    --radius-xs: 2px;
+    --radius-sm: 3px;
+    --radius-md: 4px;
+    --radius-lg: 8px;
+    --radius-full: 9999px;
+
+    /* â”€â”€ Layout Portal â”€â”€ */
+    --header-h: 65px;
+    --sidebar-w: 288px;
+
+    /* â”€â”€ Colores Accent (portal) â”€â”€ */
+    /* Unico verde del portal (2026-11-17). Antes convivian --emerald, --emerald-text,
+     --success-text, --positive-color y --postcondition; todos apuntan aqui. */
+  --ulima-green: #2e9e5b;
+  /* La version clara del rojo: el mismo rojo con transparencia (antes era un rosa fijo). */
+  --ulima-red-soft: color-mix(in srgb, var(--ulima-red) 15%, transparent);
+
+  /* El mismo verde con transparencia: unica version clara del portal. */
+  --ulima-green-soft: color-mix(in srgb, var(--ulima-green) 15%, transparent);
+    /* Unico amarillo del portal (2026-11-18). Antes convivian --amber, --amber-text,
+       --warning-text, --warning-pastel y --mark-hip; todos apuntan aqui. */
+    --ulima-yellow: #F59E0B;
+    /* La version clara del amarillo: el mismo con transparencia al 15 %. */
+    --ulima-yellow-soft: color-mix(in srgb, var(--ulima-yellow) 15%, transparent);
+/* La version clara del gris, para el cuadrante Â«poco criticoÂ» del grafico de prioridades. */
+--gray-soft: color-mix(in srgb, var(--gray-500) 15%, transparent);
+  --kpi-neutro: #666666;
+  
+    /* â”€â”€ Tonos de TEXTO de los KPI (2026-11-17) â”€â”€
+       Mismo matiz que los accent, pero oscurecido para cumplir WCAG 2.2 AA sobre blanco:
+       â‰¥ 4,5:1 en texto pequeÃ±o y â‰¥ 3:1 en texto grande. Los tonos vivos de arriba se
+       quedan para rellenos: barra superior de la tarjeta, icono y bordes. */
+    --kpi-neutro-text: #4B5563;
+
+    /* Color de TEXTO de una tarjeta KPI. Cada tarjeta lo sobrescribe en lÃ­nea con
+       su pareja oscura; si no, se comporta como antes (color del KPI). */
+    --kpi-texto: var(--kpi-color, var(--foreground));
+
+    /* Pista neutra de los anillos (Ãºltima mediciÃ³n de cada encuesta) */
+    --ring-track: #eef0f2;
+
+    /* â”€â”€ Sombras â”€â”€ */
+    --shadow-dropdown: 0 8px 20px rgba(15, 23, 42, 0.08);
+    --shadow-tooltip: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+  /* â”€â”€ Colores que estaban sueltos en las hojas (mismos valores, ahora con nombre) â”€â”€ */
+  --btn-zip-hover: #333;             /* fondo del botÃ³n de descarga al pasar el mouse */
+  --scrollbar-thumb: #b3b3b3;        /* barra de desplazamiento del portal */
+  --scrollbar-thumb-hover: #8a8a8a;  /* la misma barra, al pasar el mouse */
+--alto-pie: 38px;              /* alto del pie; el JS lo mide y lo ajusta */
+  --ring-pendiente: #6f7480;         /* texto del anillo cuando el perÃ­odo estÃ¡ pendiente */
+  --ring-vacio: #dfe3e7;             /* aro del anillo sin datos */
+}

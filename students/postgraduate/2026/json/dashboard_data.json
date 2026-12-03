@@ -1,0 +1,359 @@
+{
+  "version": "2.1",
+  "resumen": {
+    "encuestas": 648,
+    "carreras": 14,
+    "facultades": 0,
+    "fecha_inicio": "2026-10-05",
+    "fecha_fin": "2026-11-17",
+    "dias": 44,
+    "dias_recoleccion": 41,
+    "año": 2026,
+    "periodo": "2026",
+    "nps": {
+      "score": 46.45,
+      "promotores": 395,
+      "pasivos": 159,
+      "detractores": 94,
+      "total": 648
+    },
+    "csat": {
+      "score": 76.85,
+      "t3b": 498,
+      "total": 648,
+      "t2b": 498,
+      "t2b_pct": 76.85,
+      "top3_pct": 89.51,
+      "ponderado": 80.27777777777779
+    },
+    "empleabilidad": {
+      "score": 96.14,
+      "empleados": 623,
+      "total": 648
+    }
+  },
+  "hallazgos": {
+    "csat_pct": 77,
+    "nps_score": 46,
+    "nps_tipo": "Bueno",
+    "nps_etapas": {
+      "Inicial": 59.46,
+      "Intermedio": 50.29,
+      "Avanzado": 27.57
+    },
+    "tendencia": "disminuye",
+    "delta": 32,
+    "top_dimensiones": [
+      {
+        "name": "Aula virtual",
+        "score": 91.67
+      },
+      {
+        "name": "Información sobre pagos",
+        "score": 91.36
+      }
+    ],
+    "top_facultades": []
+  },
+  "nps": {
+    "promotores": 395,
+    "pasivos": 159,
+    "detractores": 94,
+    "score": 46.45
+  },
+  "csat": {
+    "Totalmente satisfecho": 256,
+    "Muy satisfecho": 242,
+    "Satisfecho": 82,
+    "Insatisfecho": 39,
+    "Totalmente insatisfecho": 29,
+    "No utilizo": 0,
+    "No conozco": 0
+  },
+  "_export": {
+    "nombre_encuesta": "encuesta_de_satisfacción_estudiantil_escuela_de_posgrado_2026",
+    "fecha_generacion": "2026-12-02"
+  },
+  "preguntas": [
+    {
+      "id": "direccion_ip",
+      "nombre": "Dirección IP",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "agente_usuario",
+      "nombre": "Agente Usuario",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "url_de_la_encuesta_a_la_que_accede_el_encuestado",
+      "nombre": "URL de la encuesta a la que accede el encuestado",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "recopilador",
+      "nombre": "Recopilador",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "net_promoter_score_de_un_total_de_10",
+      "nombre": "Net Promoter Score (de un total de 10)",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "csat_score",
+      "nombre": "CSAT Score",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "carrera",
+      "nombre": "Programa",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "nivel_semestre_actual",
+      "nombre": "Nivel / Semestre actual:",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "pg_sexo",
+      "nombre": "Sexo",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "pg_edad",
+      "nombre": "Edad",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "pg_residencia",
+      "nombre": "Residencia",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "pg_grado_academico",
+      "nombre": "Grado académico",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "pg_carrera_profesion",
+      "nombre": "Carrera (profesión)",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "pg_situacion_laboral",
+      "nombre": "Situación laboral",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "pg_sector",
+      "nombre": "Sector",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "pg_puesto",
+      "nombre": "Puesto",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "pg_rubro",
+      "nombre": "Rubro",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "pg_competencias",
+      "nombre": "Competencias del programa",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_secuencia_plan",
+      "nombre": "Secuencia del plan de estudios",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_contenidos_actualizados",
+      "nombre": "Contenidos actualizados",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_carga_academica",
+      "nombre": "Carga de trabajo académico",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_duracion_asignaturas",
+      "nombre": "Duración de las asignaturas",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_dominio_docente",
+      "nombre": "Dominio de los contenidos por los profesores",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_metodologias",
+      "nombre": "Metodologías de enseñanza",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_retroalimentacion",
+      "nombre": "Retroalimentación recibida",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_plazos_academicos",
+      "nombre": "Atención de solicitudes académicas",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_atencion_administrativa",
+      "nombre": "Atención del personal administrativo",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_informacion_pagos",
+      "nombre": "Información sobre pagos",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_comunicaciones",
+      "nombre": "Comunicaciones de la Escuela",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_recursos_bibliograficos",
+      "nombre": "Recursos bibliográficos",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_aulas",
+      "nombre": "Aulas de clase",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_equipamiento_aulas",
+      "nombre": "Equipamiento de las aulas",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_espacios_limpios",
+      "nombre": "Limpieza de los espacios",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_aula_virtual",
+      "nombre": "Aula virtual",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_conexion_internet",
+      "nombre": "Conexión a internet",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_perfil_profesional",
+      "nombre": "Fortalecimiento del perfil profesional",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_liderazgo",
+      "nombre": "Desarrollo de liderazgo",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_red_contactos",
+      "nombre": "Red de contactos profesionales",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_internacionalizacion",
+      "nombre": "Oportunidades de internacionalización",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_csat_programa",
+      "nombre": "Satisfacción con la calidad académica",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "pg_lealtad_programa",
+      "nombre": "Volvería a estudiar el programa",
+      "tipo": "medida",
+      "escala": "acuerdo"
+    },
+    {
+      "id": "nps",
+      "nombre": "Recomendación (0 al 10)",
+      "tipo": "medida",
+      "escala": "NPS"
+    },
+    {
+      "id": "facultad",
+      "nombre": "Facultad",
+      "tipo": "agrupacion",
+      "escala": ""
+    }
+  ],
+  "escala": {
+    "familia": "acuerdo",
+    "etiquetas": {
+      "Totalmente satisfecho": "Totalmente de acuerdo",
+      "Muy satisfecho": "De acuerdo",
+      "Satisfecho": "Ni de acuerdo ni en desacuerdo",
+      "Insatisfecho": "En desacuerdo",
+      "Totalmente insatisfecho": "Totalmente en desacuerdo"
+    },
+    "positivas": [
+      "Totalmente satisfecho",
+      "Muy satisfecho"
+    ],
+    "visibilidad": [
+      "No utilizo",
+      "No conozco"
+    ],
+    "visibilidad_etiquetas": {
+      "No utilizo": "No utilizo",
+      "No conozco": "No conozco"
+    }
+  }
+}

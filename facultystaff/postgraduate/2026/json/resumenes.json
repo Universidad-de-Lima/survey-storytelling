@@ -1,0 +1,603 @@
+{
+  "version": "1.1",
+  "preguntas": [
+    {
+      "id": "direccion_ip",
+      "nombre": "Dirección IP",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "agente_usuario",
+      "nombre": "Agente Usuario",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "url_de_la_encuesta_a_la_que_accede_el_encuestado",
+      "nombre": "URL de la encuesta a la que accede el encuestado",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "recopilador",
+      "nombre": "Recopilador",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "net_promoter_score_de_un_total_de_10",
+      "nombre": "Net Promoter Score (de un total de 10)",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "csat_score",
+      "nombre": "CSAT Score",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "dpg_antiguedad",
+      "nombre": "Años en la Universidad",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "dpg_modalidad",
+      "nombre": "Modalidad de dictado",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "carrera",
+      "nombre": "Programa",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "dpg_perfil_egreso",
+      "nombre": "Claridad del perfil de egreso",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_coherencia_plan",
+      "nombre": "Coherencia perfil-plan curricular",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_contribucion_asignatura",
+      "nombre": "Contribución de la asignatura al perfil",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_ubicacion_asignatura",
+      "nombre": "Ubicación de la asignatura en el plan",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_horas_asignadas",
+      "nombre": "Horas asignadas",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_sistema_evaluacion",
+      "nombre": "Sistema de evaluación del aprendizaje",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_informacion_asignatura",
+      "nombre": "Información para la asignatura",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_lineamientos",
+      "nombre": "Claridad de los lineamientos",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_soporte_academico",
+      "nombre": "Soporte académico recibido",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_atencion_secretaria",
+      "nombre": "Atención de la secretaría académica",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_material_bibliografico",
+      "nombre": "Material bibliográfico",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_bases_datos",
+      "nombre": "Acceso a bases de datos",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_condiciones_aulas",
+      "nombre": "Condiciones físicas de las aulas",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_equipamiento_aulas",
+      "nombre": "Equipamiento tecnológico de las aulas",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_espacios_academicos",
+      "nombre": "Espacios para actividades académicas",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_aula_virtual",
+      "nombre": "Aula virtual",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_software",
+      "nombre": "Software especializado",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_internet",
+      "nombre": "Acceso a internet",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_soporte_tecnico",
+      "nombre": "Soporte técnico",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_gestion_academica",
+      "nombre": "Gestión académica de las autoridades",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_comunicacion_direccion",
+      "nombre": "Claridad de la comunicación",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_accesibilidad_direccion",
+      "nombre": "Accesibilidad de la dirección",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_respuesta_problemas",
+      "nombre": "Respuesta ante problemas",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_clima_colaboracion",
+      "nombre": "Clima de colaboración",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_reuniones_coordinacion",
+      "nombre": "Reuniones de coordinación",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_retroalimentacion_docente",
+      "nombre": "Retroalimentación de la evaluación docente",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_capacitacion",
+      "nombre": "Actividades de capacitación",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_apoyo_investigacion",
+      "nombre": "Apoyo a la investigación",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_actividades_academicas",
+      "nombre": "Actividades académicas nacionales e internacionales",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "dpg_satisfaccion_general",
+      "nombre": "Experiencia general como docente",
+      "tipo": "medida",
+      "escala": "satisfaccion"
+    },
+    {
+      "id": "nps",
+      "nombre": "Recomendación (0 al 10)",
+      "tipo": "medida",
+      "escala": "NPS"
+    },
+    {
+      "id": "ciclo",
+      "nombre": "Ciclo",
+      "tipo": "agrupacion",
+      "escala": ""
+    },
+    {
+      "id": "facultad",
+      "nombre": "Facultad",
+      "tipo": "agrupacion",
+      "escala": ""
+    }
+  ],
+  "ids": [
+    {
+      "facultad": "Otra",
+      "carrera": "Doctorado en Administración",
+      "ciclo": "NA",
+      "total": 7
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Doctorado en Comunicación",
+      "ciclo": "NA",
+      "total": 9
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "ciclo": "NA",
+      "total": 15
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Banca y Finanzas",
+      "ciclo": "NA",
+      "total": 8
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Ciencia de Datos para los Negocios",
+      "ciclo": "NA",
+      "total": 3
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Comunicación y Gestión de Contenidos",
+      "ciclo": "NA",
+      "total": 13
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Derecho Empresarial",
+      "ciclo": "NA",
+      "total": 15
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Dirección de Operaciones y Proyectos",
+      "ciclo": "NA",
+      "total": 20
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Gestión de Ingeniería de la Construcción",
+      "ciclo": "NA",
+      "total": 7
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Gestión de la Innovación",
+      "ciclo": "NA",
+      "total": 9
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Gestión de las Ciudades",
+      "ciclo": "NA",
+      "total": 7
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Marketing y Gestión Comercial",
+      "ciclo": "NA",
+      "total": 9
+    },
+    {
+      "facultad": "Otra",
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "ciclo": "NA",
+      "total": 19
+    }
+  ],
+  "nps_carrera": [
+    {
+      "carrera": "Doctorado en Administración",
+      "promotores": 7,
+      "pasivos": 0,
+      "detractores": 0,
+      "score": 100.0,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Doctorado en Comunicación",
+      "promotores": 7,
+      "pasivos": 2,
+      "detractores": 0,
+      "score": 77.78,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "promotores": 14,
+      "pasivos": 1,
+      "detractores": 0,
+      "score": 93.33,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Maestría en Banca y Finanzas",
+      "promotores": 7,
+      "pasivos": 1,
+      "detractores": 0,
+      "score": 87.5,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Maestría en Ciencia de Datos para los Negocios",
+      "promotores": 3,
+      "pasivos": 0,
+      "detractores": 0,
+      "score": 100.0,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Maestría en Comunicación y Gestión de Contenidos",
+      "promotores": 11,
+      "pasivos": 2,
+      "detractores": 0,
+      "score": 84.62,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Maestría en Derecho Empresarial",
+      "promotores": 15,
+      "pasivos": 0,
+      "detractores": 0,
+      "score": 100.0,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Maestría en Dirección de Operaciones y Proyectos",
+      "promotores": 18,
+      "pasivos": 2,
+      "detractores": 0,
+      "score": 90.0,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Maestría en Gestión de Ingeniería de la Construcción",
+      "promotores": 6,
+      "pasivos": 1,
+      "detractores": 0,
+      "score": 85.71,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Maestría en Gestión de la Innovación",
+      "promotores": 8,
+      "pasivos": 1,
+      "detractores": 0,
+      "score": 88.89,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Maestría en Gestión de las Ciudades",
+      "promotores": 7,
+      "pasivos": 0,
+      "detractores": 0,
+      "score": 100.0,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Maestría en Marketing y Gestión Comercial",
+      "promotores": 5,
+      "pasivos": 3,
+      "detractores": 1,
+      "score": 44.44,
+      "facultad": "Otra"
+    },
+    {
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "promotores": 17,
+      "pasivos": 2,
+      "detractores": 0,
+      "score": 89.47,
+      "facultad": "Otra"
+    }
+  ],
+  "csat_carrera": [
+    {
+      "carrera": "Doctorado en Administración",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 7,
+      "Muy satisfecho": 0,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Doctorado en Comunicación",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 4,
+      "Muy satisfecho": 5,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 11,
+      "Muy satisfecho": 4,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Banca y Finanzas",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 6,
+      "Muy satisfecho": 2,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Ciencia de Datos para los Negocios",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 2,
+      "Muy satisfecho": 1,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Comunicación y Gestión de Contenidos",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 9,
+      "Muy satisfecho": 3,
+      "Satisfecho": 1,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Derecho Empresarial",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 11,
+      "Muy satisfecho": 3,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 1,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 93.33
+    },
+    {
+      "carrera": "Maestría en Dirección de Operaciones y Proyectos",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 15,
+      "Muy satisfecho": 5,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Gestión de Ingeniería de la Construcción",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 4,
+      "Muy satisfecho": 3,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Gestión de la Innovación",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 6,
+      "Muy satisfecho": 3,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Gestión de las Ciudades",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 6,
+      "Muy satisfecho": 1,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Marketing y Gestión Comercial",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 4,
+      "Muy satisfecho": 4,
+      "Satisfecho": 1,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "facultad": "Otra",
+      "Totalmente satisfecho": 11,
+      "Muy satisfecho": 8,
+      "Satisfecho": 0,
+      "Insatisfecho": 0,
+      "Totalmente insatisfecho": 0,
+      "No utilizo": 0,
+      "No conozco": 0,
+      "score": 100.0
+    }
+  ],
+  "nps_ciclo_carrera": [],
+  "csat_ciclo_carrera": []
+}
