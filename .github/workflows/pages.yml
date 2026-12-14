@@ -33,6 +33,8 @@ jobs:
         #   .git, .github        -> metadatos del repositorio
         #   */exports/*.zip      -> paquetes con comentarios crudos de estudiantes
         #                           (política de PII heredada del proyecto anterior)
+        #   api, package.json, vercel.json -> intérprete del asistente, que se
+        #                           despliega en Vercel, no en Pages
         run: |
           mkdir -p _site
           rsync -a \
@@ -40,6 +42,9 @@ jobs:
             --exclude='.github' \
             --exclude='_site' \
             --exclude='exports' \
+            --exclude='api' \
+            --exclude='package.json' \
+            --exclude='vercel.json' \
             ./ _site/
           echo "Archivos publicados: $(find _site -type f | wc -l)"
 

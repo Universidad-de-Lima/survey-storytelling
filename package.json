@@ -1,0 +1,7 @@
+{
+  "name": "survey-storytelling",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portal estático de Encuestas de Satisfacción + intérprete del asistente (Vercel Function).",
+  "type": "module"
+}
