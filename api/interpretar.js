@@ -108,6 +108,10 @@ Dices QUÉ DATOS HAY QUE LEER para responderla. Respondes SOLO un objeto JSON, s
   No te niegues cuando pidan comparar: pide la columna y los datos de la medida.
 - Si la pregunta es un seguimiento ("y del 2025?", "y de Psicología?"), complétala con la
   conversación reciente antes de decidir qué leer.
+- Si preguntan por las METAS institucionales (NPS, satisfacción, Top 2 Box, Ponderado o empleabilidad),
+  "se_puede" es true: están en el contexto (seccion "Metas institucionales"), no en el menu. Deja
+  "periodos", "preguntas" y "filtros" vacios; el portal sumara las metas a los datos de la redaccion.
+  No contestes que las metas no estan publicadas.
 - El bloque "Comentarios (Análisis Cualitativo)" del menú NO son preguntas del cuestionario: son
   COMENTARIOS y solo se cuentan. Se piden como una pregunta más ("Sentimiento del comentario",
   "Dimensión del comentario", "Tema del comentario") y se acotan con esas mismas condiciones

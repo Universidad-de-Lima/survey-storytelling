@@ -1230,8 +1230,8 @@ function titulares(D, etiquetaNivel) {    const T = { ejecutivo: '', operativo: 
           <h4 class="cuali-titulo">Composición por categoría</h4>
           <p class="cuali-ayuda" id="cuali-ayuda-composicion">Cada categoría agrupa sus dimensiones: a la
             izquierda el porcentaje de frases negativas, a la derecha el de positivas, y al final el número
-            de frases. Ordenado de más a menos volumen. Si el globo dice dónde mirar, esta tabla dice cómo
-            está repartido el conjunto.</p>
+            de frases. Ordenado de más a menos volumen. Solo se dibujan las categorías con ${MINIMO_FRASES}
+            frases o más. Si el globo dice dónde mirar, esta tabla dice cómo está repartido el conjunto.</p>
         </div>
         <div id="cuali-barras"></div>
       </div>
@@ -1256,7 +1256,7 @@ function titulares(D, etiquetaNivel) {    const T = { ejecutivo: '', operativo: 
         <div class="cuali-card">
           <div class="cuali-cabecera">
             <h4 class="cuali-titulo">Prioridades por dimensión</h4>
-            <p class="cuali-ayuda" id="cuali-ayuda-prioridades">Cada globo es una dimensión, haz clic en él para ver los comentarios tal como los escribieron. Solo se dibujan las dimensiones con 8 frases o más. Para más detalle consultar la tabla <strong>Búsqueda de comentarios</strong></p>
+            <p class="cuali-ayuda" id="cuali-ayuda-prioridades">Cada globo es una dimensión, haz clic en él para ver los comentarios tal como los escribieron. Solo se dibujan las dimensiones con ${MINIMO_FRASES} frases o más. Para más detalle consultar la tabla <strong>Búsqueda de comentarios</strong></p>
           </div>
           <div id="cuali-matriz"></div>
           <div class="cuali-leyenda">
@@ -1668,6 +1668,9 @@ function titulares(D, etiquetaNivel) {    const T = { ejecutivo: '', operativo: 
 // el tema va en `categoria` y la categoría en `categoria_padre`; antes el informe leía un
 // campo `dimension` que los datos no traen, así que la matriz caía toda en un único globo
 // «(sin dimensión)» y la composición agrupaba temas finos donde iba la categoría.
+    // Regla de los dos gráficos del bloque: con menos frases no se dibuja (no se lee).
+    const MINIMO_FRASES = 8;
+
 function temaDe(c) {
   return String((c && (c.categoria || c.aspecto_normalizado)) || '').trim();
 }
@@ -1685,7 +1688,7 @@ function nombreFila(fila) {
 function renderCualitativo() {
       const D = _data.getSurveyData() || {};
       const R = D.resumen_cualitativo;
-      const filas = ((R && R.nucleos) || []).filter(function (f) { return f.n >= 8; });
+      const filas = ((R && R.nucleos) || []).filter(function (f) { return f.n >= MINIMO_FRASES; });
       CUALI_ESTADO.filas = filas.length ? filas : null;
       if (filas.length) {
         const cajaM = document.getElementById('cuali-matriz');
@@ -2220,12 +2223,19 @@ function renderCualitativo() {
               ? Math.round(100 * g.ints.reduce(function (a, b) { return a + b; }, 0) / g.ints.length) / 100
               : 0,
           };
-        }).sort(function (a, b) { return b.n - a.n; });
+        }).sort(function (a, b) { return b.n - a.n; })
+          // Misma regla que los globos: las categorías con pocas frases no se dibujan.
+          .filter(function (f) { return f.n >= MINIMO_FRASES; });
       }
 
     function dibujarBarras(filas) {
       const caja = document.getElementById('cuali-barras');
       if (!caja) return;
+      if (!filas.length) {
+        caja.innerHTML = '<p class="cuali-vacio">Ninguna categoría llega a ' + MINIMO_FRASES +
+          ' frases con este filtro: sin volumen suficiente no se dibuja.</p>';
+        return;
+      }
       const top = filas.slice();   // todos los temas del periodo, ordenados por volumen
       // Ancho real disponible: se descuenta el relleno del contenedor para que 1 unidad del
       // viewBox sea 1 píxel (antes el SVG salía 6 px más estrecho y toda la escala se reducía).
@@ -2331,7 +2341,8 @@ function renderCualitativo() {
         ayudaBarras.textContent = 'Las ' + fmtInt(dimensiones) + ' dimensiones se agrupan en ' +
           fmtInt(cats) + (cats === 1 ? ' categoría' : ' categorías') +
           ': a la izquierda el porcentaje de frases negativas, a la derecha el de positivas, y al ' +
-          'final el número de frases. Ordenado de más a menos volumen. Si el globo dice dónde mirar, ' +
+          'final el número de frases. Ordenado de más a menos volumen y solo se dibujan las ' +
+          'categorías con ' + MINIMO_FRASES + ' frases o más. Si el globo dice dónde mirar, ' +
           'esta tabla dice cómo está repartido el conjunto.';
       }
 

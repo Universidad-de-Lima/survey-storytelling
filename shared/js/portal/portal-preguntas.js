@@ -201,10 +201,47 @@ window.SurveyPortalPreguntas = (function () {
   }
 
   /** El contexto como texto, tal como viaja al modelo. */
+  /** Las metas vigentes, leídas de la configuración del sitio (no escritas aquí). */
+  function textoMetas() {
+    var meta = function (n) {
+      return (window.SURVEY_META ? window.SURVEY_META(n) : undefined);
+    };
+    var entero = function (v) { return String(Math.round(Number(v) * 100) / 100).replace('.', ','); };
+    var lineas = [];
+    var nps = meta('NPS'), npsMedio = meta('NPS_MEDIO');
+    if (nps != null && npsMedio != null) {
+      lineas.push('- NPS: meta ' + entero(nps) + ' y línea media ' + entero(npsMedio) +
+        '. Verde desde ' + entero(nps) + ', ámbar de ' + entero(npsMedio) + ' a ' +
+        entero(nps - 0.01) + ' y rojo por debajo de ' + entero(npsMedio) + '.');
+    }
+    var csat = meta('CSAT'), csatMedio = meta('CSAT_MEDIO');
+    if (csat != null && csatMedio != null) {
+      lineas.push('- Nivel de Satisfacción (CSAT): meta ' + entero(csat) + ' y línea media ' +
+        entero(csatMedio) + '. Verde desde ' + entero(csat) + ', ámbar de ' + entero(csatMedio) +
+        ' a ' + entero(csat - 0.01) + ' y rojo por debajo de ' + entero(csatMedio) + '.');
+    }
+    var t2b = meta('T2B'), pond = meta('PONDERADO'), empleo = meta('EMPLEABILIDAD');
+    var otras = [];
+    if (t2b != null) otras.push('Top 2 Box meta ' + entero(t2b));
+    if (pond != null) otras.push('Promedio Ponderado meta ' + entero(pond) + ' (su tarjeta va siempre en gris)');
+    if (empleo != null) otras.push('Índice de Empleabilidad meta ' + entero(empleo));
+    if (otras.length) lineas.push('- Otras metas: ' + otras.join('; ') + '.');
+    var prom = meta('NPS_PROMOTOR'), pas = meta('NPS_PASIVO');
+    if (prom != null && pas != null) {
+      lineas.push('- En el NPS cada respuesta se clasifica así: promotor de ' + entero(prom) +
+        ' a 10, pasivo de ' + entero(pas) + ' a ' + entero(prom - 1) + ' y detractor del resto hacia abajo.');
+    }
+    if (!lineas.length) return '';
+    lineas.push('- Estas son las metas vigentes en esta instalación: se citan tal cual y no se inventan otras.');
+    return '## Metas institucionales\n' + lineas.join('\n');
+  }
+
+
   function textoDeContexto(c) {
     var partes = [];
     [['que_es', 'Qué es'], ['como_estan_los_datos', 'Cómo están los datos'],
       ['como_esta_organizado', 'Cómo está organizado el cuestionario'], ['reglas', 'Reglas'],
+
       ['cierre_de_la_encuesta', 'El cierre de la encuesta'],
       ['columnas_que_no_son_preguntas', 'Columnas que no son preguntas'],
       ['dimensiones', 'Dimensiones (qué preguntas forman cada una)'],
@@ -222,6 +259,8 @@ window.SurveyPortalPreguntas = (function () {
           partes.push('## ' + par[1] + '\n' + v);
         }
       });
+    var metas = textoMetas();
+    if (metas) partes.splice(Math.min(4, partes.length), 0, metas);
     return ('# Contexto del asistente\n' + partes.join('\n\n')).slice(0, 24000);
   }
 
@@ -980,6 +1019,20 @@ function bloqueDeComentarios(plan, tablas, alcance) {
         if (!plan) {
           return { aviso: mensajeDeFallo(ULTIMO_MOTIVO) };
         }
+        if (plan.se_puede === false && /meta|objetivo|umbral|corte|color|escala/.test(sin(texto))) {
+          var soloMetas = textoMetas();
+          if (soloMetas) {
+            return redactar(texto, soloMetas).then(function (escrito) {
+              if (!escrito) return { aviso: 'No pude redactar la respuesta en este momento.' };
+              return {
+                texto: sinFuente(escrito.texto),
+                fuente: 'Fuente: Metas institucionales',
+                modelo: escrito.modelo,
+                datos: soloMetas
+              };
+            });
+          }
+        }
         if (plan.se_puede === false) {
           return { aviso: plan.motivo || 'Solo respondo con los datos de las encuestas publicadas.' };
         }
@@ -995,6 +1048,13 @@ function bloqueDeComentarios(plan, tablas, alcance) {
               };
             });
           };
+        if (/meta|objetivo|umbral|corte|color|escala/.test(sin(texto))) {
+          var sumarMetas = textoMetas();
+          if (sumarMetas) {
+            datos = { texto: (datos.texto ? datos.texto + '\n\n' : '') + sumarMetas,
+                      fuentes: datos.fuentes.concat('Metas institucionales') };
+          }
+        }
         // El comparativo publicado es dato, no adorno: si el modelo lo cita, tiene que validar.
         if (resumenes.length) {
           var extra = textoResumenes(resumenes);
@@ -1178,6 +1238,12 @@ function bloqueDeComentarios(plan, tablas, alcance) {
 
 
   return {
+    // Solo para comprobar el contexto que viaja al modelo (no se usa en la interfaz).
+    // Metas vigentes (para responder sin IA y para sumarlas a los datos de una respuesta).
+    metasTexto: textoMetas,
+    contextoTexto: function () {
+      return cargarContexto().then(function (c) { return textoDeContexto(c); });
+    },
     comentariosDe: function (plan, tablas, alcance) {
     return Promise.resolve(tablas && tablas.length ? tablas : null).then(function (hechas) {
       return hechas || cargarTodasLasTablas();

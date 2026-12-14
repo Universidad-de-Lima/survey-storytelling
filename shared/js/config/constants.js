@@ -21,7 +21,7 @@ window.SURVEY_CONFIG = {
   META_PONDERADO: 80,
   META_EMPLEABILIDAD: 85,
   // La línea media del NPS (para las pantallas que pintan el rango medio).
-  META_NPS_MEDIO: 40,
+  META_NPS_MEDIO: 50,
   // El corte ámbar del Nivel de Satisfacción: entre la meta y este valor, aviso.
   META_CSAT_MEDIO: 80,
   // Los cortes de la escala del NPS: de 9 a 10 promotor, de 7 a 8 pasivo, el resto detractor.

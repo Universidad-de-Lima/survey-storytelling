@@ -275,7 +275,28 @@ window.PortalAsistentePanel = (function () {
   function pideComparativo(texto) {
     var t = llano(texto);
     if (/dimension|carrera|ciclo|facultad|tema|comentario|pregunta |estudios generales/.test(t)) return false;
+    // Metas, umbrales, cortes y colores no son un comparativo: son cifras de configuracion,
+    // asi que la pregunta sigue su camino normal (el modelo las tiene en el contexto).
+    if (/meta|objetivo|umbral|corte|color|escala/.test(t)) return false;
     return /comparativ|comparar|compara |versus|cada encuesta|todas las encuestas|entre encuestas|cada periodo|todos los periodos|\bnps\b|satisfaccion/.test(t);
+  }
+
+  /** Pregunta que solo pide metas, umbrales, cortes o colores (no un dato de las encuestas). */
+  function pideMetas(texto) {
+    var t = llano(texto);
+    if (!/meta|objetivo|umbral|corte|color|escala/.test(t)) return false;
+    return !/dimension|carrera|ciclo|facultad|tema|comentario|encuesta|periodo|promedio|avance|brecha|alcanz/.test(t);
+  }
+
+  /** Las metas se responden con la configuracion vigente, sin gastar IA. */
+  function respuestaMetas() {
+    var m = motor();
+    var texto = (m && m.metasTexto) ? m.metasTexto() : '';
+    if (!texto) return null;
+    return {
+      texto: texto.replace(/^##\s*Metas institucionales\s*/i, '').trim(),
+      fuente: 'Fuente: metas vigentes del portal'
+    };
   }
 
   function dosDecimales(v) {
@@ -359,9 +380,12 @@ window.PortalAsistentePanel = (function () {
 
     // Comparativo pedido por la persona con el portal en el panel general: se arma con los KPI
     // publicados de todas las encuestas y períodos (cifras exactas, sin depender del modelo).
-    var aMedida = (!alcance.fase && pideComparativo(texto))
-      ? comparativoGlobal().then(function (r) { return r || respuestaDelMotor(); })
-      : respuestaDelMotor();
+    var metas = pideMetas(texto) ? respuestaMetas() : null;
+    var aMedida = metas
+      ? Promise.resolve(metas)
+      : ((!alcance.fase && pideComparativo(texto))
+        ? comparativoGlobal().then(function (r) { return r || respuestaDelMotor(); })
+        : respuestaDelMotor());
 
     function respuestaDelMotor() {
       return m.responderPregunta(preguntaParaElMotor(texto, alcance), alcance);
