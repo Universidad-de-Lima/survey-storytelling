@@ -456,13 +456,14 @@ async function interpretar(pregunta, contexto, menu, paso = 'formulario', bloque
   throw ultimoError ?? new Error('Ningún modelo pudo interpretar la pregunta.');
 }
 
-// ---------- Origen permitido ----------
-// La única web que debe usar este intérprete es el portal publicado en GitHub
-// Pages. Cualquier otro origen se rechaza. No es una barrera frente a curl (que
+// ---------- Orígenes permitidos ----------
+// El portal publicado en GitHub Pages y la copia que el mismo proyecto sirve en
+// Vercel. Cualquier otro origen se rechaza. No es una barrera frente a curl (que
 // puede falsear la cabecera), pero impide que otra página del navegador gaste
 // la cuota de IA con solo visitar un enlace.
 const ORIGENES_PERMITIDOS = new Set([
   'https://universidad-de-lima.github.io',
+  'https://survey-storytelling.vercel.app',
 ]);
 
 function aplicarCors(req, res) {
