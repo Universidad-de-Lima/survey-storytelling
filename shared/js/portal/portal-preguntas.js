@@ -65,9 +65,15 @@ window.SurveyPortalPreguntas = (function () {
   // Primero dice qué datos hay que leer; después redacta con ellos.
   // No calcula ni inventa (ver survey-tracker/apps/backend/api/interpretar.js).
   //
-  // Dónde está la IA: UNA sola dirección. El portal se sirve desde el mismo servidor que
-  // atiende /api/interpretar (localhost o la intranet), así que la ruta es siempre relativa.
+  // Dónde está la IA:
+  //  - En local o en la intranet, el portal se sirve desde el mismo servidor que atiende
+  //    /api/interpretar: la ruta es relativa.
+  //  - En GitHub Pages no hay backend: el handler api/interpretar.js se despliega en
+  //    Vercel y se llama por su URL absoluta (la función solo acepta este origen).
+  var IA_REMOTA = 'https://survey-storytelling.vercel.app/api/interpretar';
   function endpointDeIA() {
+    var host = (typeof location !== 'undefined' && location.hostname) || '';
+    if (/(^|\.)github\.io$/i.test(host)) return IA_REMOTA;
     return '/api/interpretar';
   }
 
