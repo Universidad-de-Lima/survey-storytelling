@@ -39,7 +39,7 @@ window.PortalAsistentePanel = (function () {
     boton.type = 'button';
     boton.id = 'asistenteBoton';
     boton.className = 'asistente-boton';
-    boton.setAttribute('aria-label', 'Abrir el asistente de datos');
+    boton.setAttribute('aria-label', 'Abrir el Asistente de Encuestas de Satisfacción');
     boton.setAttribute('aria-expanded', 'false');
     boton.setAttribute('aria-controls', 'asistentePanel');
     boton.innerHTML = '<img src="shared/img/favicon.png" alt="" width="30" height="30">';
@@ -50,12 +50,12 @@ window.PortalAsistentePanel = (function () {
     panel.className = 'asistente';
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-modal', 'false');
-    panel.setAttribute('aria-label', 'Asistente de datos');
+    panel.setAttribute('aria-label', 'Asistente de Encuestas de Satisfacción');
     panel.hidden = true;
     panel.innerHTML =
       '<header class="asistente-cabecera">' +
         '<img class="asistente-icono" src="shared/img/favicon.png" alt="" width="22" height="22">' +
-        '<span class="asistente-titulo">Asistente</span>' +
+        '<span class="asistente-titulo">Asistente de Encuestas de Satisfacción</span>' +
         '<button type="button" class="icon-btn asistente-cerrar" id="asistenteCerrar" ' +
           'aria-label="Cerrar el asistente">' + (window.svg ? window.svg('x', 16) : '×') + '</button>' +
       '</header>' +
@@ -274,7 +274,7 @@ window.PortalAsistentePanel = (function () {
    */
   function pideComparativo(texto) {
     var t = llano(texto);
-    if (/dimension|carrera|ciclo|facultad|tema|comentario|pregunta /.test(t)) return false;
+    if (/dimension|carrera|ciclo|facultad|tema|comentario|pregunta |estudios generales/.test(t)) return false;
     return /comparativ|comparar|compara |versus|cada encuesta|todas las encuestas|entre encuestas|cada periodo|todos los periodos|\bnps\b|satisfaccion/.test(t);
   }
 

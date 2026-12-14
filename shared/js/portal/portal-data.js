@@ -263,12 +263,14 @@
       const csatCarrera = resumenes.csat_carrera || [];
       const npsCicloCarrera = resumenes.nps_ciclo_carrera || [];
       const csatCicloCarrera = resumenes.csat_ciclo_carrera || [];
+      const empleabilidadCarrera = resumenes.empleabilidad_carrera || [];
+      const empleabilidadCicloCarrera = resumenes.empleabilidad_ciclo_carrera || [];
 
       if (resumenesRes[0].status === 'rejected') {
         console.warn('[portal] resumenes.json no disponible (' + cacheKey + '):', resumenesRes[0].reason);
       }
 
-      const surveyData = normalizeData({ dashboard, filtros, dimensiones, sentimiento, npsCarrera, csatCarrera, npsCicloCarrera, csatCicloCarrera, resumenCualitativo, alertas });
+      const surveyData = normalizeData({ dashboard, filtros, dimensiones, sentimiento, npsCarrera, csatCarrera, npsCicloCarrera, csatCicloCarrera, empleabilidadCarrera, empleabilidadCicloCarrera, resumenCualitativo, alertas });
 
       // Comparativa de las tarjetas de KPI: se pide solo el resumen del periodo anterior.
       // Si no hay anterior (o no llega), las tarjetas dicen «Primera medición».
@@ -337,6 +339,8 @@
     const npsCarrera = Array.isArray(raw.npsCarrera) ? raw.npsCarrera : [];
     const csatCicloCarrera = Array.isArray(raw.csatCicloCarrera) ? raw.csatCicloCarrera : [];
     const npsCicloCarrera = Array.isArray(raw.npsCicloCarrera) ? raw.npsCicloCarrera : [];
+    const empleabilidadCarrera = Array.isArray(raw.empleabilidadCarrera) ? raw.empleabilidadCarrera : [];
+    const empleabilidadCicloCarrera = Array.isArray(raw.empleabilidadCicloCarrera) ? raw.empleabilidadCicloCarrera : [];
 
     const weight = (sum, total) => total ? sum / total : 0;
 
@@ -397,6 +401,9 @@
     });
 
     const surveyData = {
+      // La escala viaja con los datos: al volver a un ítem ya cacheado hay que reaplicarla,
+      // o los cálculos (Top 3, radar, colores) se quedan con la del ítem anterior.
+      escala: (dashboard && dashboard.escala) || filtros.escala || null,
       resumen: dashboard.resumen,
       _export: dashboard._export || null,
       csat_dist: dashboard.csat,
@@ -412,6 +419,8 @@
       nps_carrera: npsCarrera,
       csat_ciclo_carrera: csatCicloCarrera,
       nps_ciclo_carrera: npsCicloCarrera,
+      empleabilidad_carrera: empleabilidadCarrera,
+      empleabilidad_ciclo_carrera: empleabilidadCicloCarrera,
       dimensiones_raw: dimensiones,
       dims: groupDims(dimensiones),
       cats: aggCats(dimensiones),
@@ -434,6 +443,11 @@
       nivel = nivelDeFase('1.1');
     }
     SURVEY_DATA = await loadSurveyData(nivel, periodo, conCualitativo);
+    // Al cambiar de ítem los datos pueden venir de la caché, así que la escala se aplica
+    // aquí y no solo al normalizar: si no, un ítem con otra escala (posgrado) deja la suya.
+    if (SURVEY_DATA && window.SURVEY_CONFIG && window.SURVEY_CONFIG.aplicarEscala) {
+      window.SURVEY_CONFIG.aplicarEscala(SURVEY_DATA.escala);
+    }
     if (!SURVEY_DATA) {
       console.error('[portal] No se pudieron cargar los datos de encuestas (' + nivel + '/' + periodo + ')');
     }
@@ -464,17 +478,35 @@
     return ciclos.filter(c => (parseInt(c, 10) || 0) <= max);
   }
 
+  /** Grado académico de un programa: «Maestría en …» → Maestría, «Doctorado en …» → Doctorado. */
+  function gradoDePrograma(programa) {
+    const p = String(programa || '');
+    if (/^doctorad/i.test(p)) return 'Doctorado';
+    if (/^maestr/i.test(p)) return 'Maestría';
+    return '';
+  }
+
+  /** Los programas de un grado académico; null cuando no hay grado elegido. */
+  function programasDelGrado(grado) {
+    if (!grado) return null;
+    const todos = (SURVEY_DATA.filtros || {}).carreras || [];
+    return todos.filter(c => gradoDePrograma(c) === grado);
+  }
+
   function filtrarDatos(datos, facultad, carrera, ciclo) {
     if (!datos) return [];
     const ciclos = Array.isArray(ciclo) ? ciclo : ciclo ? [ciclo] : null;
+    // `carrera` acepta una lista: el filtro de Grado académico agrupa varios programas.
+    const carreras = Array.isArray(carrera) ? carrera : (carrera ? [carrera] : null);
+    const pasaCarrera = (valor) => !carreras || carreras.indexOf(valor) !== -1;
     return datos.filter(row => {
       if (esPseudoEstudiosGen(facultad)) {
         return CICLOS_ESTUDIOS_GENERALES.indexOf(row.ciclo) !== -1 &&
-          (!carrera || row.carrera === carrera) &&
+          pasaCarrera(row.carrera) &&
           (!ciclos || ciclos.indexOf(row.ciclo) !== -1);
       }
       return (!facultad || row.facultad === facultad) &&
-        (!carrera || row.carrera === carrera) &&
+        pasaCarrera(row.carrera) &&
         (!ciclos || ciclos.indexOf(row.ciclo) !== -1);
     });
   }
@@ -516,8 +548,8 @@
       if (g && g.fac && SURVEY_DATA.dims_by_fac && SURVEY_DATA.dims_by_fac[g.fac]) return SURVEY_DATA.dims_by_fac[g.fac];
       return SURVEY_DATA.dims;
     }
-    if (!g || (!g.fac && !g.car && (!g.ciclos || !g.ciclos.length))) return SURVEY_DATA.dims;
-    const rows = filtrarDatos(raw, g.fac, g.car, g.ciclos);
+    if (!g || (!g.fac && !g.car && !g.grado && (!g.ciclos || !g.ciclos.length))) return SURVEY_DATA.dims;
+    const rows = filtrarDatos(raw, g.fac, g.car || programasDelGrado(g.grado), g.ciclos);
     if (!rows.length) return SURVEY_DATA.dims;
     return groupDimsRows(rows);
   }
@@ -676,6 +708,9 @@
     getDetalleData: getDetalleData,
     esEstudiosGen: esEstudiosGen,
     unidad: unidadDe,
+    gradoDePrograma: gradoDePrograma,
+    programasDelGrado: programasDelGrado,
+      esEstudiosGenPortal: esEstudiosGen,
     getCarrerasForFiltro: getCarrerasForFiltro,
     getCiclosForFiltro: getCiclosForFiltro,
     PROGRAMA_ESTUDIOS_GENERALES: PROGRAMA_ESTUDIOS_GENERALES,

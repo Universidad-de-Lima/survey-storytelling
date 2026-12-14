@@ -126,11 +126,35 @@
 
   // Carreras del filtro: «Programa de Estudios Generales» primero, como en el filtro de
   // facultad, y el resto por orden alfabético.
-  function opcionesDeCarrera(fac) {
+  /** Los grados académicos que hay en la encuesta, en orden Maestría → Doctorado. */
+  function gradosDeLaEncuesta() {
+    const carreras = _data.getCarrerasForFiltro('') || [];
+    const vistos = [];
+    carreras.forEach(function (c) {
+      const g = _data.gradoDePrograma ? _data.gradoDePrograma(c) : '';
+      if (g && vistos.indexOf(g) === -1) vistos.push(g);
+    });
+    const orden = { 'Maestría': 0, 'Doctorado': 1 };
+    return vistos.sort(function (a, b) {
+      const oa = orden[a] === undefined ? 9 : orden[a];
+      const ob = orden[b] === undefined ? 9 : orden[b];
+      return oa - ob || a.localeCompare(b, 'es');
+    });
+  }
+
+  function opcionesDeCarrera(fac, grado) {
     var todas = (_data.getCarrerasForFiltro(fac) || []).slice();
-    var eg = todas.filter(function (c) { return c === _data.PROGRAMA_ESTUDIOS_GENERALES; });
-    var resto = todas.filter(function (c) { return c !== _data.PROGRAMA_ESTUDIOS_GENERALES; }).sort();
-    return eg.concat(resto);
+    if (grado) todas = todas.filter(function (c) {
+      return (_data.gradoDePrograma ? _data.gradoDePrograma(c) : '') === grado;
+    });
+    // Estudios Generales no es una carrera: si se elige como unidad, la lista queda vacía
+    // y el desplegable solo muestra «Todas las carreras».
+    const esUnidadEG = !!(fac && _data.esEstudiosGenPortal && _data.esEstudiosGenPortal(fac));
+    if (esUnidadEG) return [];
+    todas = todas.filter(function (c) { return c !== _data.PROGRAMA_ESTUDIOS_GENERALES; });
+    // Alfabético: antes se forzaba Estudios Generales al principio y en 1.8 (dependencias)
+    // rompía el orden.
+    return todas.sort(function (a, b) { return a.localeCompare(b, 'es'); });
   }
 
   // Actualiza las opciones de carrera/ciclo (y categorías en radar) sin
@@ -139,9 +163,11 @@
     const g = window.__surveyFilter ? window.__surveyFilter[grupo] : null;
     if (!g) return;
 
+    const gradoSel = $('srv-grado-' + grupo);
+    g.grado = gradoSel ? gradoSel.value : '';
     const carSel = $('srv-car-' + grupo);
     if (carSel) {
-      populateSelect(carSel, opcionVaciaDeCarrera(), opcionesDeCarrera(g.fac));
+      populateSelect(carSel, opcionVaciaDeCarrera(), opcionesDeCarrera(g.fac, g.grado));
       if (carSel.__custom && carSel.__custom.update) carSel.__custom.update();
     }
 
@@ -180,7 +206,7 @@
         items.map(f => '<option value="' + esc(f) + '"' + (sel.fac === f ? ' selected' : '') + '>' + esc(f) + '</option>').join('');
     }
     function carOptionsHtml() {
-      const cars = opcionesDeCarrera(sel.fac);
+      const cars = opcionesDeCarrera(sel.fac, sel.grado);
       return '<option value="">' + opcionVaciaDeCarrera() + '</option>' +
         cars.map(c => '<option value="' + esc(c) + '"' + (sel.car === c ? ' selected' : '') + '>' + esc(c) + '</option>').join('');
     }
@@ -214,8 +240,26 @@
 
     if (muestraFac) {
       html += '<div class="filter-group">' +
-        '<label class="filter-label" for="srv-fac-' + grupo + '">Facultad:</label>' +
+        '<label class="filter-label" for="srv-fac-' + grupo + '">' +
+          // En Alumnos Pregrado el filtro incluye el Programa de Estudios Generales,
+          // así que se rotula «Unidad»; en el resto sigue siendo «Facultad».
+          (['1.1', '1.3', '1.4', '1.6'].indexOf(window.state && window.state.activePhaseId) !== -1
+            ? 'Unidad' : 'Facultad') + ':</label>' +
         '<select class="filter-select" id="srv-fac-' + grupo + '">' + facOptionsHtml() + '</select></div>';
+    }
+
+    // En posgrado la encuesta mide programas de dos grados: elegir el grado agrupa sus
+    // programas, igual que la facultad agrupa las carreras.
+    const grados = gradosDeLaEncuesta();
+    if (muestraCar && grados.length > 1) {
+      html += '<div class="filter-group">' +
+        '<label class="filter-label" for="srv-grado-' + grupo + '">Grado:</label>' +
+        '<select class="filter-select" id="srv-grado-' + grupo + '">' +
+          '<option value="">Todos los grados</option>' +
+          grados.map(function (g) {
+            return '<option value="' + esc(g) + '">' + esc(g) + '</option>';
+          }).join('') +
+        '</select></div>';
     }
 
     if (muestraCar) {
@@ -246,7 +290,33 @@
     else if (grupo === 'preguntas') window.SurveyPortalSurvey.renderPreguntas();
     else if (grupo === 'cuali' && window.SurveyPortalSurvey.reRenderCuali)
       window.SurveyPortalSurvey.reRenderCuali();
+    else if (grupo === 'cualiComp' && window.SurveyPortalSurvey.reRenderCualiComp)
+      window.SurveyPortalSurvey.reRenderCualiComp();
+      else if (grupo === 'kpi' && window.SurveyPortalSurvey.reRenderKpi)
+      window.SurveyPortalSurvey.reRenderKpi();
   }
+
+/**
+ * Al cambiar de periodo (o de ítem) la vista se redibuja con el filtro guardado; aquí solo
+ * se descartan los valores que ya no existen en el periodo nuevo (otra encuesta, otro año).
+ * Los bloques no se repintan: ya se dibujan con el filtro puesto.
+ */
+function restaurarGrupos() {
+  const est = window.__surveyFilter;
+  if (!est) return;
+  Object.keys(est).forEach(function (grupo) {
+    const g = est[grupo];
+    if (!g) return;
+    if (g.car) {
+      const validas = _data.getCarrerasForFiltro(g.fac || '');
+      if (validas.indexOf(g.car) === -1) g.car = '';
+    }
+    if (g.grado) {
+      const programas = _data.programasDelGrado ? _data.programasDelGrado(g.grado) : null;
+      if (programas && !programas.length) g.grado = '';
+    }
+  });
+}
 
   // Filtros de la vista 1.1 (grupos independientes: top3 / radar / detalle)
   function __applyFilter(grupo) {
@@ -264,6 +334,10 @@
     g.fac = facSel ? facSel.value : '';
     const carSel = $('srv-car-' + grupo);
     g.car = carSel ? carSel.value : '';
+    // Un programa de otro grado deja de valer: el grado elegido manda.
+    if (g.grado && g.car && _data.gradoDePrograma && _data.gradoDePrograma(g.car) !== g.grado) {
+      g.car = '';
+    }
     const cicSel = $('srv-ciclo-' + grupo);
     const cicVals = cicSel ? Array.from(cicSel.selectedOptions).map(o => o.value).filter(Boolean) : [];
     g.ciclos = cicVals.length ? cicVals : '';
@@ -285,15 +359,19 @@
     if (grupo === 'detalle') {
       filter.detalle = { fac: '', ciclos: [] };
     } else if (grupo === 'radar') {
-      filter.radar = { fac: '', car: '', ciclos: [], cats: [] };
+      filter.radar = { fac: '', car: '', grado: '', ciclos: [], cats: [] };
     } else if (grupo === 'preguntas') {
-      filter.preguntas = { fac: '', car: '', ciclos: [] };
+      filter.preguntas = { fac: '', car: '', grado: '', ciclos: [] };
     } else if (grupo === 'visibilidad') {
-      filter.visibilidad = { fac: '', car: '', ciclos: [] };
-    } else if (grupo === 'cuali') {
-      filter.cuali = { fac: '', car: '', ciclos: [] };
-    } else {
-      filter.top3 = { fac: '', car: '', ciclos: [] };
+      filter.visibilidad = { fac: '', car: '', grado: '', ciclos: [] };
+      } else if (grupo === 'cuali') {
+        filter.cuali = { fac: '', car: '', grado: '', ciclos: [] };
+      } else if (grupo === 'cualiComp') {
+        filter.cualiComp = { fac: '', car: '', grado: '', ciclos: [] };
+      } else if (grupo === 'kpi') {
+        filter.kpi = { fac: '', car: '', grado: '', ciclos: [] };
+      } else {
+      filter.top3 = { fac: '', car: '', grado: '', ciclos: [] };
     }
 
     // Resetear el DOM de los selects del grupo (los widgets custom/multiselect no se re-crean)
@@ -301,6 +379,11 @@
     if (facSel) {
       facSel.value = '';
       if (facSel.__custom && facSel.__custom.update) facSel.__custom.update();
+    }
+    const gradoSel = $('srv-grado-' + grupo);
+    if (gradoSel) {
+      gradoSel.value = '';
+      if (gradoSel.__custom && gradoSel.__custom.update) gradoSel.__custom.update();
     }
     const carSel = $('srv-car-' + grupo);
     if (carSel) {
@@ -377,6 +460,7 @@
     bindCustomSelect: bindCustomSelect,
     bindMultiselect: bindMultiselect,
     reRenderGrupo: reRenderGrupo,
+    restaurarGrupos: restaurarGrupos,
     formatMultiselectLabel: formatMultiselectLabel
   };
 })();

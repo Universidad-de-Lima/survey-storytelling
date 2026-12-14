@@ -50,7 +50,7 @@
   function esVersionDirectores() {
     if (_opciones.variante) return _opciones.variante !== 'publica';
     const marca = (document.body && document.body.getAttribute('data-portal-variant')) || '';
-    if (marca) return marca === 'directores';
+    if (marca) return marca === 'directores' || marca === 'dup';
     const camino = (window.location && window.location.pathname) || '';
     return /directores/i.test(camino);
   }
@@ -232,6 +232,12 @@
     }
   }
 
+  // `Math.round(-0.4)` devuelve -0: al pintarlo con el signo daba «+-0». Se normaliza.
+  function enteroSinCeroNegativo(valor) {
+    const n = Math.round(Number(valor) || 0);
+    return n === 0 ? 0 : n;
+  }
+
   function tablaFilaHtml(item) {
     const fmt = window.SurveyFormatters || {};
     // La columna se llama «Nivel de Satisfacción» en la vista pública (Top 2 Box) y «Top 3 Box»
@@ -241,12 +247,14 @@
     const rotuloUnidad = (_data.unidad ? _data.unidad().etiqueta : 'Carrera');
     const csatValor = esPublico ? item.csat_pos : item.csat_score;
     const csatVs = esPublico ? item.vsPromPos : item.vsPromCsat;
-    const vsCsatTxt = csatVs >= 0
-      ? '<span class="valor-sube">+' + fmt.formatInteger(Math.round(csatVs)) + '</span>'
-      : '<span class="valor-baja">' + fmt.formatInteger(Math.round(csatVs)) + '</span>';
-    const vsNpsTxt = item.vsPromNps >= 0
-      ? '<span class="valor-sube">+' + fmt.formatInteger(Math.round(item.vsPromNps)) + '</span>'
-      : '<span class="valor-baja">' + fmt.formatInteger(Math.round(item.vsPromNps)) + '</span>';
+    const csatVsEntero = enteroSinCeroNegativo(csatVs);
+    const vsCsatTxt = csatVsEntero > 0
+      ? '<span class="valor-sube">+' + fmt.formatInteger(csatVsEntero) + '</span>'
+      : '<span class="valor-' + (csatVsEntero < 0 ? 'baja' : 'sube') + '">' + fmt.formatInteger(csatVsEntero) + '</span>';
+    const npsVsEntero = enteroSinCeroNegativo(item.vsPromNps);
+    const vsNpsTxt = npsVsEntero > 0
+      ? '<span class="valor-sube">+' + fmt.formatInteger(npsVsEntero) + '</span>'
+      : '<span class="valor-' + (npsVsEntero < 0 ? 'baja' : 'sube') + '">' + fmt.formatInteger(npsVsEntero) + '</span>';
     return '<tr>' +
       '<td data-rotulo="' + esc(rotuloUnidad) + '">' + esc(item.carrera) + '</td>' +
       '<td class="text-center" data-rotulo="Encuestados">' + fmt.formatInteger(item.encuestas) + '</td>' +
@@ -283,6 +291,86 @@
     }
   }
 
+  // ── Orden por columna ──────────────────────────────────────────────────────
+  // Tres pasos por columna: de mayor a menor, de menor a mayor y vuelta al orden
+  // natural (el que trae el cálculo de cada tabla). Solo en las tablas del informe:
+  // la del bloque cualitativo no participa.
+  const ORDEN = {
+    detalle: { clave: '', dir: -1 },
+    preguntas: { clave: '', dir: -1 },
+    visibilidad: { clave: '', dir: -1 },
+  };
+  const COLADOR_TEXTO = new Intl.Collator('es', { numeric: true, sensitivity: 'base' });
+  const ID_TABLA = { detalle: 'tabla-detalle', preguntas: 'tabla-preguntas', visibilidad: 'tabla-visibilidad' };
+
+  // `obtener(item, clave)` devuelve el valor a comparar de esa fila y columna.
+  function ordenarPor(tabla, filas, obtener) {
+    const estado = ORDEN[tabla];
+    if (!estado || !estado.clave) return filas;
+    return filas.slice().sort(function (a, b) {
+      const va = obtener(a, estado.clave);
+      const vb = obtener(b, estado.clave);
+      const r = typeof va === 'string' ? COLADOR_TEXTO.compare(va, vb) : (Number(va) || 0) - (Number(vb) || 0);
+      return r * estado.dir;
+    });
+  }
+
+  function pintarFlechas(tabla) {
+    const estado = ORDEN[tabla];
+    if (!estado) return;
+    const id = ID_TABLA[tabla] || tabla;
+    document.querySelectorAll('#' + id + ' thead th[data-orden]').forEach(function (th) {
+      const activa = th.getAttribute('data-orden') === estado.clave;
+      th.setAttribute('aria-sort', activa ? (estado.dir === 1 ? 'ascending' : 'descending') : 'none');
+      const flecha = th.querySelector('.th-flecha');
+      if (flecha) flecha.textContent = activa ? (estado.dir === 1 ? '↑' : '↓') : '';
+    });
+  }
+
+  function ciclarOrden(tabla, clave) {
+    const estado = ORDEN[tabla];
+    if (!estado) return;
+    if (estado.clave !== clave) {
+      estado.clave = clave;
+      estado.dir = -1;               // primer clic: de mayor a menor
+    } else if (estado.dir === -1) {
+      estado.dir = 1;
+    } else {
+      estado.clave = '';             // tercer clic: orden natural
+      estado.dir = -1;
+    }
+    if (tabla === 'detalle') renderTablaDetalle();
+    else if (tabla === 'preguntas') renderPreguntas();
+    else if (tabla === 'visibilidad') renderVisibilidad();
+  }
+
+  // Valor de cada columna de la tabla «detallado por …».
+  function valorDetalle(item, clave, esPublico) {
+    switch (clave) {
+      case 'unidad': return item.carrera || '';
+      case 'encuestados': return Number(item.encuestas) || 0;
+      case 'nivel': return Number(esPublico ? item.csat_pos : item.csat_score) || 0;
+      case 'nivel_vs': return Number(esPublico ? item.vsPromPos : item.vsPromCsat) || 0;
+      case 'nps': return Number(item.nps_score) || 0;
+      case 'nps_vs': return Number(item.vsPromNps) || 0;
+      default: return 0;
+    }
+  }
+
+  // Un solo manejador delegado: las tablas se repintan enteras al filtrar.
+  document.addEventListener('click', function (evento) {
+    const boton = evento.target.closest ? evento.target.closest('.survey-table thead .th-orden') : null;
+    if (!boton) return;
+    const th = boton.closest('th');
+    const tabla = boton.closest('table');
+    if (!th || !tabla) return;
+    // El id del DOM no coincide con la clave del estado: se traduce.
+    const nombre = Object.keys(ID_TABLA).find(function (k) { return ID_TABLA[k] === tabla.id; });
+    if (!nombre) return;                 // la tabla del bloque cualitativo no participa
+    const clave = th.getAttribute('data-orden');
+    if (clave) ciclarOrden(nombre, clave);
+  });
+
   function renderTablaDetalle() {
     const tbody = $('tbody-detalle');
     if (!tbody) return;
@@ -293,8 +381,12 @@
     if (refCsatEl) refCsatEl.textContent = '(' + fmt.formatDecimal(esPublico ? det.csatPosRef : det.csatRef, 2) + ' %)';
     const refNpsEl = $('detalle-promedio-nps-ref');
     if (refNpsEl) refNpsEl.textContent = '(' + fmt.formatDecimal(det.npsRef, 2) + ')';
-    tbody.innerHTML = det.rows.map(tablaFilaHtml).join('');
+    const filas = ordenarPor('detalle', det.rows, function (item, clave) {
+      return valorDetalle(item, clave, esPublico);
+    });
+    tbody.innerHTML = filas.map(tablaFilaHtml).join('');
     igualarCabecerasPromedio();
+    pintarFlechas('detalle');
   }
 
   // ── Nivel de satisfacción detallado (tabla por dimensión con distribución) ──
@@ -309,7 +401,7 @@
     // en filtrarDatos filtra TODO (truthy en JS); '' o null = sin restricción.
     const ciclos = (Array.isArray(rawCic) && rawCic.length) ? rawCic : '';
     const raw = _data.getSurveyData().dimensiones_raw || [];
-    const filtered = _data.filtrarDatos(raw, g.fac, g.car, ciclos);
+    const filtered = _data.filtrarDatos(raw, g.fac, g.car || _data.programasDelGrado(g.grado), ciclos);
     const dimMap = {};
     filtered.forEach((r) => {
       if (!dimMap[r.dimension]) {
@@ -340,6 +432,11 @@
         ? (nPosEscala >= 3 ? item.top3box : item.top2box)
         : (resaltaTop2 ? item.top2box : item.top3box));
 
+    // Lo que muestra la columna de valor (Nivel de Satisfacción o Top 3 Box).
+    function posPctDe(item) {
+      return nPosEscala >= 3 ? item.top3box : item.top2box;
+    }
+
     const data = Object.entries(dimMap)
       .map(([dim, val]) => {
         const total = val.totSat + val.muySat + val.sat + val.insat + val.totInsat;
@@ -367,19 +464,34 @@
       .filter((item) => item.total > 0 || item.encuestas > 0)
       .sort((a, b) => claveOrden(b) - claveOrden(a));
 
+    // Orden por columna elegido por el usuario (la clave de cada columna tiene prefijo preg_).
+    const filasPreguntas = ordenarPor('preguntas', data, function (item, clave) {
+      switch (clave) {
+        case 'preg_dim': return item.dimension || '';
+        case 'preg_resp': return Number(item.encuestas) || 0;
+        case 'preg_nivel': return Number(posPctDe(item));
+        case 'preg_nivel_vs': return Number(posPctDe(item)) - Number(referenciaPreguntas);
+        case 'preg_t2b': return Number(item.top2box) || 0;
+        case 'preg_ponderado': return Number(item.ponderado) || 0;
+        case 'preg_categoria': return item.categoria || '';
+        default: return 0;
+      }
+    });
+
     const fmt = window.SurveyFormatters || {};
     const esc = _core.esc;
     // Referencia de «VS PROMEDIO»: la misma que usa la tabla «Detalle por …» (positivas de toda
     // la encuesta en la portada). Solo se pinta la columna en la portada pública.
     const detalleRefs = _data.getDetalleData();
     const referencia = enPublico ? detalleRefs.csatPosRef : detalleRefs.csatRef;
+    const referenciaPreguntas = referencia;
     const refEl = $('preguntas-promedio-ref');
     if (refEl) {
       refEl.textContent = '(' + (fmt.formatDecimal ? fmt.formatDecimal(referencia, 2)
         : Number(referencia).toFixed(2).replace('.', ',')) + ' %)';
     }
     const fragment = document.createDocumentFragment();
-    data.forEach((item) => {
+    filasPreguntas.forEach((item) => {
       const tr = document.createElement('tr');
       const catCorta =
         item.categoria === 'Administrativo y Bienestar' ? 'Servicios' :
@@ -409,11 +521,11 @@
       // Diferencia de la dimensión con el promedio de la encuesta, como en la tabla
       // «Detalle por …»: entero con signo y color (sube / baja).
       const deltaPromedio = parseFloat(posPct) - Number(referencia);
-      const deltaTxt = Math.round(deltaPromedio);
+      const deltaTxt = enteroSinCeroNegativo(deltaPromedio);
       const celdaVsPromedio = enPublico
         ? '<td class="text-center" data-rotulo="Vs prom.">' +
-          '<span class="' + (deltaTxt >= 0 ? 'valor-sube' : 'valor-baja') + '">' +
-          (deltaTxt >= 0 ? '+' : '') + (fmt.formatInteger ? fmt.formatInteger(deltaTxt) : deltaTxt) +
+          '<span class="' + (deltaTxt < 0 ? 'valor-baja' : 'valor-sube') + '">' +
+          (deltaTxt > 0 ? '+' : '') + (fmt.formatInteger ? fmt.formatInteger(deltaTxt) : deltaTxt) +
           '</span></td>'
         : '';
 
@@ -425,7 +537,7 @@
         (enPublico ? '<td class="text-center" data-rotulo="Respuestas">' + (fmt.formatInteger ? fmt.formatInteger(item.total) : item.total) + '</td>' : '') +
         celdaMetrica +
         celdaVsPromedio +
-        '<td class="text-center celda-negrita" data-rotulo="Ponderado">' + score(item.ponderado) + '</td>' +
+        (MOSTRAR_PONDERADO ? '<td class="text-center celda-negrita" data-rotulo="Ponderado">' + score(item.ponderado) + '</td>' : '') +
         '<td class="text-center" data-rotulo="Categoría">' + esc(catCorta) + '</td>' +
         '<td data-rotulo="Distribución"><div class="distribution-bar animated">' +
           '<div class="distribution-segment csat-totsat" style="--w:' + item.pctTotSat + '%" data-pct="' + (fmt.formatPercent ? fmt.formatPercent(item.pctTotSat, 2) : '') + '" data-label="' + ET('Totalmente satisfecho') + '" data-value="' + (fmt.formatInteger ? fmt.formatInteger(item.totSat) : item.totSat) + ' (' + (fmt.formatPctDecimal ? fmt.formatPctDecimal(item.totSat, item.total) : '') + ')"></div>' +
@@ -474,6 +586,7 @@
     });
     tbody.replaceChildren();
     tbody.appendChild(fragment);
+    pintarFlechas('preguntas');
   }
 
   // ── Visibilidad de Servicios (réplica index.html renderVisibilidad) ──
@@ -482,7 +595,7 @@
     const rawCic = g.ciclos;
     const ciclos = (Array.isArray(rawCic) && rawCic.length) ? rawCic : '';
     const raw = _data.getSurveyData().dimensiones_raw || [];
-    const filtered = _data.filtrarDatos(raw, g.fac, g.car, ciclos);
+    const filtered = _data.filtrarDatos(raw, g.fac, g.car || _data.programasDelGrado(g.grado), ciclos);
     const dimMap = {};
     filtered.forEach((r) => {
       if (!dimMap[r.dimension]) dimMap[r.dimension] = { noConozco: 0, noUtilizo: 0, conoce: 0, encuestas: 0 };
@@ -514,8 +627,20 @@
     const fmt = window.SurveyFormatters || {};
     const esc = _core.esc;
     const vis = visibilidadDeclarada(_data.getSurveyData());
+
+    // Orden por columna (las de visibilidad se numeran vis_0, vis_1, …).
+    const filasVisibilidad = ordenarPor('visibilidad', data, function (item, clave) {
+      if (clave === 'vis_dim') return item.dimension || '';
+      if (clave === 'vis_resp') return Number(item.encuestas) || 0;
+      const m = /^vis_(\d+)$/.exec(clave);
+      if (m) {
+        const decl = vis[Number(m[1])];
+        return decl ? Number(item[decl.pct]) || 0 : 0;
+      }
+      return 0;
+    });
     const fragment = document.createDocumentFragment();
-    data.forEach((item) => {
+    filasVisibilidad.forEach((item) => {
       const tr = document.createElement('tr');
       const pctTxt = function (valor, base) {
         return (fmt.formatInteger ? fmt.formatInteger(valor) : valor) + ' (' +
@@ -554,6 +679,7 @@
     });
     tbody.replaceChildren();
     tbody.appendChild(fragment);
+    pintarFlechas('visibilidad');
 
     updateInsightAtencion(data);
   }
@@ -791,6 +917,12 @@ function titulares(D, etiquetaNivel) {    const T = { ejecutivo: '', operativo: 
     return T;
   }
 
+    // El «Promedio Ponderado» solo se publica en la página que lo pide expresamente con
+    // `data-portal-ponderado="1"` (dpa.html). En el resto se oculta de la pantalla —KPI y
+    // tablas—, aunque el cálculo sigue en los JSON y el asistente lo puede citar.
+    const MOSTRAR_PONDERADO =
+      !!document.body && document.body.getAttribute('data-portal-ponderado') === '1';
+
   async function renderSurveyView(opciones) {
     if (opciones) _opciones = Object.assign({}, _opciones, opciones);
     const op = opciones || {};
@@ -832,6 +964,9 @@ function titulares(D, etiquetaNivel) {    const T = { ejecutivo: '', operativo: 
       if (!isFinite(a) || !isFinite(p)) return null;
       return Math.round((a - p) * 100) / 100;
     };
+    // El bloque ejecutivo se redibuja desde otra función: se deja a mano el resumen del
+    // periodo anterior para poder comparar también cuando hay filtro.
+    window.__anteriorResumen = anterior || null;
     const campoAnterior = function (clave, campo) {
       const bloque = anterior && anterior[clave];
       return bloque && bloque[campo] != null ? bloque[campo] : null;
@@ -857,41 +992,130 @@ function titulares(D, etiquetaNivel) {    const T = { ejecutivo: '', operativo: 
     const colorNps = (_fmt.colorDeNps) || function () { return GRIS; };
     const nPositivas = (window.SURVEY_POSITIVAS ? window.SURVEY_POSITIVAS() : []).length || 3;
     const resaltaT3B = !esDireccion || nPositivas >= 3;
-    const kpis = [
-      { label: esDireccion ? 'Top 3 Box' : 'Nivel de Satisfacción',
-        value: fmtNum(esDireccion ? csatTop3 : r.csat.score, 2) + ' %',
-        color: esDireccion ? (resaltaT3B ? colorNivel(csatTop3) : GRIS) : colorNivel(r.csat.score),
-        icon: 'check-circle',
-        delta: deltaDe(esDireccion ? csatTop3 : r.csat.score,
-                       esDireccion ? campoAnterior('csat', 'top3_pct') : campoAnterior('csat', 'score')) }
-    ];
-    if (!esPublico) {
-      kpis.push({ label: 'Top 2 Box', value: fmtNum(r.csat.t2b_pct, 2) + ' %',
-        color: resaltaT3B ? GRIS : colorNivel(r.csat.t2b_pct), icon: 'trending-up',
-        delta: deltaDe(r.csat.t2b_pct, campoAnterior('csat', 't2b_pct')) });
-      kpis.push({ label: 'Promedio Ponderado', value: fmtNum(r.csat.ponderado, 2) + ' %', color: GRIS, icon: 'bar-chart',
-        delta: deltaDe(r.csat.ponderado, campoAnterior('csat', 'ponderado')) });
-    }
-    kpis.push({ label: 'Índice Promotor Neto', value: fmtNum(r.nps.score, 2), color: colorNps(r.nps.score), icon: 'users',
-      delta: deltaDe(r.nps.score, campoAnterior('nps', 'score')) });
-    if (r.empleabilidad && r.empleabilidad.score != null) {
-      kpis.push({ label: 'Índice de Empleabilidad', value: fmtNum(r.empleabilidad.score, 2) + ' %',
-        color: colorNivel(r.empleabilidad.score), icon: 'graduation-cap',
-        delta: deltaDe(r.empleabilidad.score, campoAnterior('empleabilidad', 'score')) });
-    }
-    const kpiHtml = kpis.map(k =>
-      '<div class="survey-kpi" style="--kpi-color:' + k.color + '; --kpi-texto:' + textoDeKpi(k.color) + ';">' +
-        '<div class="survey-kpi-bar-top"></div>' +
-        '<div class="survey-kpi-body">' +
-          '<p class="survey-kpi-label">' + k.label + '</p>' +
-          '<p class="survey-kpi-value">' + k.value + '</p>' +
-          lineaTendencia(k.delta) +
-        '</div>' +
-        '<div class="survey-kpi-icon">' +
-          '<svg width="16" height="16" viewBox="0 0 24 24" class="icono-svg">' + ICONS[k.icon] + '</svg>' +
-        '</div>' +
-      '</div>'
-    ).join('');
+    /**
+     * Las tarjetas del ejecutivo. Sin argumento usan las cifras publicadas del periodo; con
+     * `datos` (filtro del bloque activo) se recalculan sobre ese subconjunto y se omiten las
+     * que no se pueden recalcular por unidad (grupos, empleabilidad) y la comparación anual.
+     */
+    /** Icono de la tarjeta: mezcla el ESTADO (el color, que sale del valor frente a la meta)
+     *  con la VARIACIÓN frente al periodo anterior.
+     *  · gris (sin meta que juzgar): solo la dirección, en gris; sin datos, check.
+     *  · verde: sube → flecha que sube · se mantiene → check · baja → alerta.
+     *  · rojo: baja → flecha que baja · sube o se mantiene → alerta.
+     *  · ámbar: siempre alerta (no se celebra ni se condena a medias).
+     *  · primera medición (sin comparación) se trata como «se mantiene». */
+    const estadoDeColor = function (color) {
+      const c = String(color || '').toLowerCase();
+      if (c.indexOf('kpi-neutro') !== -1) return 'gris';
+      if (c.indexOf('ulima-red') !== -1) return 'rojo';
+      if (c.indexOf('ulima-green') !== -1) return 'verde';
+      return 'ambar';
+    };
+    const iconoDeTendencia = function (delta, color, sube, baja) {
+      const estado = estadoDeColor(color);
+      const sinCambio = delta == null || !isFinite(Number(delta)) || Number(delta) === 0;
+      // El gris no juzga: cuenta la dirección y nunca avisa de nada.
+      if (estado === 'gris') return sinCambio ? 'check-circle' : (Number(delta) > 0 ? sube : baja);
+      if (sinCambio) return estado === 'verde' ? 'check-circle' : 'alert-circle';
+      const subeDeVerdad = Number(delta) > 0;
+      if (estado === 'verde') return subeDeVerdad ? sube : 'alert-circle';
+      if (estado === 'rojo') return subeDeVerdad ? 'alert-circle' : baja;
+      return 'alert-circle';
+    };
+    const tarjetasKpi = function (datos) {
+      const filtrado = !!datos;
+      const nivel = filtrado ? datos.csat.score : (esDireccion ? csatTop3 : r.csat.score);
+      const t2b = filtrado ? datos.csat.t2b_pct : r.csat.t2b_pct;
+      const npsVal = filtrado ? datos.nps.score : r.nps.score;
+      // Con filtro la comparación sale del mismo subconjunto del periodo anterior (si ese
+      // periodo publicó los agregados por unidad); si no, del resumen anual de siempre.
+      const ant = (filtrado && datos && datos.previo) ? datos.previo : anterior;
+      const campoAnt = function (bloque, campo) {
+        const b = ant && ant[bloque];
+        return b && b[campo] != null ? b[campo] : null;
+      };
+      const valorNivel = esDireccion && !filtrado ? csatTop3 : nivel;
+      const deltaNivel = deltaDe(valorNivel, esDireccion && !filtrado
+        ? campoAnt('csat', 'top3_pct') : campoAnt('csat', 'score'));
+      const deltaT2b = deltaDe(t2b, campoAnt('csat', 't2b_pct'));
+      const deltaNps = deltaDe(npsVal, campoAnt('nps', 'score'));
+      const deltaPonderado = deltaDe(filtrado ? (datos && datos.csat.ponderado) : r.csat.ponderado,
+        campoAnt('csat', 'ponderado'));
+      // Con filtro se usa el índice del subconjunto; solo si ese periodo no publica el
+      // desglose se cae a la cifra del periodo (y la tarjeta lo advierte).
+      const empleoFiltrado = filtrado && datos ? datos.empleabilidad : null;
+      const empleoValor = empleoFiltrado ? empleoFiltrado.score : (r.empleabilidad && r.empleabilidad.score);
+      const deltaEmpleo = deltaDe(empleoValor,
+        (filtrado && datos && datos.previo && datos.previo.empleabilidad)
+          ? datos.previo.empleabilidad.score : campoAnt('empleabilidad', 'score'));
+      // El color es el mismo que pinta la tarjeta: se calcula una vez y lo usan el valor y el icono.
+      const colorNivelDelNivel = esDireccion
+        ? (resaltaT3B ? colorNivel(nivel) : GRIS)
+        : colorNivel(nivel);
+      const colorT2b = resaltaT3B ? GRIS : colorNivel(t2b);
+      const colorEmpleo = (empleoValor != null) ? colorNivel(empleoValor) : GRIS;
+      const lista = [
+        { clave: 'nivel', label: esDireccion ? 'Top 3 Box' : 'Nivel de Satisfacción',
+          value: fmtNum(nivel, 2) + ' %',
+          color: colorNivelDelNivel,
+          icon: iconoDeTendencia(deltaNivel, colorNivelDelNivel, 'trending-up', 'trending-down'),
+          delta: deltaNivel }
+      ];
+      if (!esPublico) {
+        lista.push({ clave: 'top2', label: 'Top 2 Box', value: fmtNum(t2b, 2) + ' %',
+          color: colorT2b,
+          icon: iconoDeTendencia(deltaT2b, colorT2b, 'gauge-right', 'gauge-left'),
+          delta: deltaT2b });
+        if (MOSTRAR_PONDERADO) {
+          const pond = filtrado && datos ? datos.csat.ponderado : r.csat.ponderado;
+          lista.push({ clave: 'ponderado', label: 'Promedio Ponderado', value: fmtNum(pond, 2) + ' %',
+            color: GRIS,
+            icon: iconoDeTendencia(deltaPonderado, GRIS, 'balance-up', 'balance-down'),
+            delta: deltaPonderado });
+        }
+      }
+      // La empleabilidad se mide una vez por periodo (no por unidad): con filtro se mantiene
+      // la cifra del periodo, y la propia línea lo advierte.
+      if (empleoValor != null) {
+        lista.push({ clave: 'empleabilidad', label: 'Índice de Empleabilidad',
+          value: fmtNum(empleoValor, 2) + ' %',
+          color: colorEmpleo,
+          icon: iconoDeTendencia(deltaEmpleo, colorEmpleo, 'briefcase-up', 'briefcase-down'),
+          delta: deltaEmpleo,
+          nota: (!filtrado || empleoFiltrado) ? '' : 'periodo completo' });
+      }
+      // Cierra la fila: el Índice Promotor Neto va siempre al final.
+      lista.push({ clave: 'nps', label: 'Índice Promotor Neto', value: fmtNum(npsVal, 2),
+        color: colorNps(npsVal),
+        icon: iconoDeTendencia(deltaNps, colorNps(npsVal), 'bar-chart-up', 'bar-chart-down'),
+        delta: deltaNps });
+      return lista;
+    };
+    const htmlDeTarjetas = function (lista) {
+      return lista.map(k =>
+        '<div class="survey-kpi" data-kpi="' + k.clave + '" style="--kpi-color:' + k.color +
+          '; --kpi-texto:' + textoDeKpi(k.color) + ';">' +
+          '<div class="survey-kpi-bar-top"></div>' +
+          '<div class="survey-kpi-body">' +
+            '<p class="survey-kpi-label">' + k.label + '</p>' +
+            '<p class="survey-kpi-value">' + k.value + '</p>' +
+            (k.sinTendencia ? '' : lineaTendencia(k.delta)) +
+            (k.nota ? '<span class="survey-kpi-nota">' + k.nota + '</span>' : '') +
+          '</div>' +
+          '<div class="survey-kpi-icon">' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" class="icono-svg">' + ICONS[k.icon] + '</svg>' +
+          '</div>' +
+        '</div>'
+      ).join('');
+    };
+    // Si hay un filtro puesto (al cambiar de periodo o de ítem), las tarjetas se pintan
+    // directamente con el subconjunto: pintar el total y repintar costaba dos pasadas.
+    const datosKpi = conteosDelBloqueKpi(seleccionDeGrupo('kpi'));
+    const kpiHtml = htmlDeTarjetas(tarjetasKpi(datosKpi || undefined));
+    // Se guarda para el redibujo cuando cambie el filtro del bloque.
+    window.__pintarKpiEjecutivo = function (datos) {
+      return htmlDeTarjetas(datos ? tarjetasKpi(datos) : tarjetasKpi());
+    };
 
     // Filtros (3 grupos independientes + preguntas)
     const filtroTop3Html = _filters.buildFiltroHtml('top3');
@@ -908,23 +1132,36 @@ function titulares(D, etiquetaNivel) {    const T = { ejecutivo: '', operativo: 
         detalle: { fac: '', ciclos: [] }
       };
       window.__surveyFilter.cuali = window.__surveyFilter.cuali || { fac: '', car: '', ciclos: [] };
+      // Los gráficos de composición y matriz llevan su propia barra de filtros.
+      window.__surveyFilter.cualiComp = window.__surveyFilter.cualiComp || { fac: '', car: '', ciclos: [] };
+      // El bloque de KPI y sus dos distribuciones llevan su propia barra.
+      window.__surveyFilter.kpi = window.__surveyFilter.kpi || { fac: '', car: '', ciclos: [] };
     })();
     const filtroCualiHtml = _filters.buildFiltroHtml('cuali');
+  const filtroCualiCompHtml = _filters.buildFiltroHtml('cualiComp');
 
     // ── DISTRIBUCIONES CSAT / NPS ──
-    const distribucionesHtml =
+      // Cada distribución va dentro de su tarjeta, con el título adentro (como «Prioridades
+      // por dimensión»), y las dos juntas cierran el bloque del ejecutivo.
+      // Cada distribución va en su propia sección, una debajo de la otra, con el título
+      // dentro de su tarjeta (como «Prioridades por dimensión»).
+      const distribucionesHtml =
         '<section class="survey-section">' +
-          '<h3 class="survey-subsection-title">Distribución del Nivel de Satisfacción · SAT</h3>' +
-          '<div class="csat-distribution">' +
-            '<div class="csat-bar" id="csat-bar"></div>' +
-            '<div class="legend" id="csat-legend"></div>' +
+          '<div class="cuali-card distribucion-card">' +
+            '<h4 class="cuali-titulo">Distribución del Nivel de Satisfacción · SAT</h4>' +
+            '<div class="csat-distribution">' +
+              '<div class="csat-bar" id="csat-bar"></div>' +
+              '<div class="legend" id="csat-legend"></div>' +
+            '</div>' +
           '</div>' +
         '</section>' +
         '<section class="survey-section">' +
-          '<h3 class="survey-subsection-title">Distribución del Índice Promotor Neto · NPS</h3>' +
-          '<div class="csat-distribution">' +
-            '<div class="csat-bar" id="nps-bar"></div>' +
-            '<div class="legend" id="nps-legend"></div>' +
+          '<div class="cuali-card distribucion-card">' +
+            '<h4 class="cuali-titulo">Distribución del Índice Promotor Neto · NPS</h4>' +
+            '<div class="csat-distribution">' +
+              '<div class="csat-bar" id="nps-bar"></div>' +
+              '<div class="legend" id="nps-legend"></div>' +
+            '</div>' +
           '</div>' +
         '</section>';
 
@@ -943,12 +1180,23 @@ function titulares(D, etiquetaNivel) {    const T = { ejecutivo: '', operativo: 
     // pero ninguna respuesta, y Estudiantes Posgrado no tiene la pregunta).
     // `UNIDAD_DECL` se declara aquí porque la sección cualitativa ya la usa en sus cabeceras.
     const UNIDAD_DECL = unidadDe(D);
+    // Texto del desplegable del explorador cuando no hay filtro: «Todas las carreras»,
+    // «Todos los programas», «Todas las dependencias»…
+    const pluralUnidad = String(UNIDAD_DECL.plural || 'carreras');
+    const VACIO_UNIDAD = ({
+      carreras: 'Todas las carreras',
+      programas: 'Todos los programas',
+      dependencias: 'Todas las dependencias',
+      'carreras o programas': 'Todas las carreras o programas',
+    }[String(UNIDAD_DECL.plural || 'carreras').toLowerCase()]) || ('Todas las ' + pluralUnidad);
     const esDirectores = esVersionDirectores();
     const hayCualitativo = !!((D.sentimiento && D.sentimiento.resumen
       && (D.sentimiento.resumen.total_con_comentario || 0) > 0));
     // Aviso de revisión: comentarios que mencionan expresiones de riesgo. No es un filtro:
     // el comentario sigue en su sitio y cuenta igual. Solo se pide que alguien lo lea.
-    const casosAlerta = (D.alertas && Array.isArray(D.alertas.casos)) ? D.alertas.casos : [];
+    // El aviso de revisión es exclusivo de dpa.html: la página lo pide con data-portal-alertas.
+    const pideAlertas = !!(document.body && document.body.getAttribute('data-portal-alertas') === '1');
+    const casosAlerta = (pideAlertas && D.alertas && Array.isArray(D.alertas.casos)) ? D.alertas.casos : [];
     const avisoRevision = casosAlerta.length ? `
       <details class="alerta-revision" id="alerta-revision">
         <summary class="alerta-revision-titulo">
@@ -975,6 +1223,7 @@ function titulares(D, etiquetaNivel) {    const T = { ejecutivo: '', operativo: 
       ${avisoRevision}
 
       <h3 class="survey-subsection-title">Composición y Matriz de sentimiento</h3>
+            <div class="cuali-filtro">${filtroCualiCompHtml}</div>
             <div class="cuali-graficos">
 <div class="card cuali-grafico-card">
         <div class="cuali-cabecera">
@@ -1060,12 +1309,19 @@ function titulares(D, etiquetaNivel) {    const T = { ejecutivo: '', operativo: 
           <div class="filter-group grupo-flexible">
             <label class="filter-label" for="explorador-sentimiento">Sentimiento:</label>
             <select class="filter-select" id="explorador-sentimiento">
-              <option value="">Todos</option>
+              <option value="">Todos los sentimientos</option>
               <option value="positivo">Positivo</option>
               <option value="neutro">Neutro</option>
               <option value="negativo">Negativo</option>
             </select>
           </div>
+          <div class="salto-filtros" aria-hidden="true"></div>
+        <div class="filter-group grupo-flexible" id="explorador-unidad-grupo">
+          <label class="filter-label" for="explorador-unidad">${UNIDAD_DECL.etiqueta}:</label>
+          <select class="filter-select" id="explorador-unidad" data-vacio="${VACIO_UNIDAD}">
+            <option value="">${VACIO_UNIDAD}</option>
+          </select>
+        </div>
           <button class="filter-reset a-la-derecha" id="explorador-reset" type="button">Limpiar</button>
         </div>
         <div class="tabla-banda">
@@ -1152,6 +1408,8 @@ function titulares(D, etiquetaNivel) {    const T = { ejecutivo: '', operativo: 
         return (Number(r['No utilizo']) || 0) + (Number(r['No conozco']) || 0) > 0;
       });
     })();
+      // El bloque del ejecutivo (tarjetas y sus dos distribuciones) lleva su propia barra.
+      const filtroKpiHtml = _filters.buildFiltroHtml('kpi');
 
     // Las etapas del NPS solo existen si la encuesta pregunta ciclo o nivel. Sin ellas la frase
     // no se pinta: antes salía «Inicial (NaN) → Intermedio (NaN) → Avanzado (NaN)».
@@ -1176,8 +1434,9 @@ function titulares(D, etiquetaNivel) {    const T = { ejecutivo: '', operativo: 
     <section class="survey-section" id="ejecutivo">
       <h3 class="survey-section-title">${svg('gauge', 16)}Análisis Ejecutivo</h3>
       ${T.ejecutivo ? '<p class="section-headline">' + T.ejecutivo + '</p>' : ''}
-      <h3 class="survey-subsection-title">Indicadores clave de desempeño · KPI</h3>
-      <div class="survey-kpi-grid">${kpiHtml}</div>
+      <h3 class="survey-subsection-title">Indicadores y distribución clave de desempeño · KPI</h3>
+      ${filtroKpiHtml}
+      <div class="survey-kpi-grid" id="kpi-grid">${kpiHtml}</div>
     </section>
 
     ${distribucionesHtml}
@@ -1218,13 +1477,13 @@ function titulares(D, etiquetaNivel) {    const T = { ejecutivo: '', operativo: 
       <div class="survey-table-wrap">
         <table class="survey-table" id="tabla-preguntas">
           <thead><tr>
-            <th class="${esPublico ? 'col-20' : 'col-25'}">Dimensión</th>
-            ${esPublico ? '<th class="text-center col-9">Respuestas</th>' : ''}
-            <th class="text-center col-12">${esPublico ? 'Nivel de Satisfacción' : 'Top 3 Box'}</th>
-            ${esPublico ? '<th class="text-center col-15 th-minusculas">vs KPI <span id="preguntas-promedio-ref"></span></th>' : ''}
-            ${esPublico ? '' : '<th class="text-center col-12">Top 2 Box</th>'}
-            <th class="text-center col-12">Ponderado</th>
-            <th class="text-center col-12">Categoría</th>
+            <th class="${esPublico ? 'col-20' : 'col-25'}" data-orden="preg_dim" aria-sort="none"><button type="button" class="th-orden">Dimensión <span class="th-flecha" aria-hidden="true"></span></button></th>
+            ${esPublico ? '<th class="text-center col-9" data-orden="preg_resp" aria-sort="none"><button type="button" class="th-orden">Respuestas <span class="th-flecha" aria-hidden="true"></span></button></th>' : ''}
+            <th class="text-center col-12" data-orden="preg_nivel" aria-sort="none"><button type="button" class="th-orden">${esPublico ? 'Nivel de Satisfacción' : 'Top 3 Box'} <span class="th-flecha" aria-hidden="true"></span></button></th>
+            ${esPublico ? '<th class="text-center col-15 th-minusculas" data-orden="preg_nivel_vs" aria-sort="none"><button type="button" class="th-orden">vs. PROM <span id="preguntas-promedio-ref"></span> <span class="th-flecha" aria-hidden="true"></span></button></th>' : ''}
+            ${esPublico ? '' : '<th class="text-center col-12" data-orden="preg_t2b" aria-sort="none"><button type="button" class="th-orden">Top 2 Box <span class="th-flecha" aria-hidden="true"></span></button></th>'}
+            ${MOSTRAR_PONDERADO ? '<th class="text-center col-12" data-orden="preg_ponderado" aria-sort="none"><button type="button" class="th-orden">Ponderado <span class="th-flecha" aria-hidden="true"></span></button></th>' : ''}
+            <th class="text-center col-12" data-orden="preg_categoria" aria-sort="none"><button type="button" class="th-orden">Categoría <span class="th-flecha" aria-hidden="true"></span></button></th>
             <th class="text-center col-15">Distribución</th>
           </tr></thead>
           <tbody id="tbody-preguntas"></tbody>
@@ -1247,19 +1506,19 @@ function titulares(D, etiquetaNivel) {    const T = { ejecutivo: '', operativo: 
         <table class="survey-table" id="tabla-detalle" role="region" aria-label="NPS y Nivel de Satisfacción por ${UNIDAD_DECL.singular}">
           <caption class="sr-only">Detalle de NPS y Nivel de Satisfacción por ${UNIDAD_DECL.singular}</caption>
           <thead><tr>
-            <th class="col-15" scope="col">${UNIDAD_DECL.etiqueta}</th>
-            <th scope="col" class="text-center col-17">Encuestados</th>
-            <th scope="col" class="text-center col-17">${esPublico ? 'Nivel de Satisfacción' : 'Top 3 Box'}</th>
-            <th scope="col" class="text-center col-17 th-minusculas">vs KPI <span id="detalle-promedio-ref"></span></th>
-            <th scope="col" class="text-center col-17">Índice Promotor Neto</th>
-            <th scope="col" class="text-center col-17 th-minusculas">vs KPI <span id="detalle-promedio-nps-ref"></span></th>
+            <th class="col-15" scope="col" data-orden="unidad" aria-sort="none"><button type="button" class="th-orden">${UNIDAD_DECL.etiqueta} <span class="th-flecha" aria-hidden="true"></span></button></th>
+            <th scope="col" class="text-center col-17" data-orden="encuestados" aria-sort="none"><button type="button" class="th-orden">Encuestados <span class="th-flecha" aria-hidden="true"></span></button></th>
+            <th scope="col" class="text-center col-17" data-orden="nivel" aria-sort="none"><button type="button" class="th-orden">${esPublico ? 'Nivel de Satisfacción' : 'Top 3 Box'} <span class="th-flecha" aria-hidden="true"></span></button></th>
+            <th scope="col" class="text-center col-17 th-minusculas" data-orden="nivel_vs" aria-sort="none"><button type="button" class="th-orden">vs. PROM <span id="detalle-promedio-ref"></span> <span class="th-flecha" aria-hidden="true"></span></button></th>
+            <th scope="col" class="text-center col-17" data-orden="nps" aria-sort="none"><button type="button" class="th-orden">Índice Promotor Neto <span class="th-flecha" aria-hidden="true"></span></button></th>
+            <th scope="col" class="text-center col-17 th-minusculas" data-orden="nps_vs" aria-sort="none"><button type="button" class="th-orden">vs. PROM <span id="detalle-promedio-nps-ref"></span> <span class="th-flecha" aria-hidden="true"></span></button></th>
           </tr></thead>
           <tbody id="tbody-detalle"></tbody>
         </table>
       </div>
       <div class="legend">
-        <span>Las columnas <strong>vs KPI</strong>. muestran la diferencia en puntos frente a su
-          respectivo <strong>indicador clave de desempeño</strong>; en
+        <span>Las columnas <strong>vs. PROM</strong>. muestran la diferencia en puntos frente a su
+          respectivo <strong>promedio</strong>; en
           <span class="en-verde">verde</span> por encima y en
           <span class="en-rojo">rojo</span> por debajo.</span>
       </div>
@@ -1275,12 +1534,13 @@ function titulares(D, etiquetaNivel) {    const T = { ejecutivo: '', operativo: 
         <table class="survey-table" id="tabla-visibilidad" role="region" aria-label="Visibilidad por dimensión">
           <caption class="sr-only">Visibilidad por dimensión de cada ${UNIDAD_DECL.singular}</caption>
           <thead><tr>
-            <th class="col-35" scope="col">Dimensión</th>
-            <th scope="col" class="text-center col-15">Respuestas</th>
-            ${VISIBILIDAD_DECL.map(function (v) {
-              // La caja la pone el CSS (`th { text-transform: uppercase }`): aquí va normal.
-              return '<th scope="col" class="text-center col-15">' + esc(v.etiqueta) + '</th>';
-            }).join('')}
+              <th class="col-35" scope="col" data-orden="vis_dim" aria-sort="none"><button type="button" class="th-orden">Dimensión <span class="th-flecha" aria-hidden="true"></span></button></th>
+              <th scope="col" class="text-center col-15" data-orden="vis_resp" aria-sort="none"><button type="button" class="th-orden">Respuestas <span class="th-flecha" aria-hidden="true"></span></button></th>
+              ${VISIBILIDAD_DECL.map(function (v, i) {
+                // La caja la pone el CSS (`th { text-transform: uppercase }`): aquí va normal.
+                return '<th scope="col" class="text-center col-15" data-orden="vis_' + i + '" aria-sort="none">' +
+                  '<button type="button" class="th-orden">' + esc(v.etiqueta) + ' <span class="th-flecha" aria-hidden="true"></span></button></th>';
+              }).join('')}
             <th scope="col" class="text-center col-20">Distribución</th>
           </tr></thead>
           <tbody id="tbody-visibilidad"></tbody>
@@ -1308,7 +1568,8 @@ function titulares(D, etiquetaNivel) {    const T = { ejecutivo: '', operativo: 
     const contenedor = document.getElementById(op.contenedor || 'artifactBody');
     if (!contenedor) { console.error('[informe] sin contenedor para la vista'); return; }
     contenedor.innerHTML = html;
-    renderDistributions();
+    if (datosKpi) renderDistributions(datosKpi.csat, datosKpi.nps);
+    else renderDistributions();
     renderTop3Cards(_data.getDimsTop3());
     window.SurveyPortalRadar.renderRadarIndependiente();
     _filters.bindCustomSelect('srv-fac-top3', 'top3');
@@ -1326,6 +1587,15 @@ function titulares(D, etiquetaNivel) {    const T = { ejecutivo: '', operativo: 
     _filters.bindCustomSelect('srv-fac-visibilidad', 'visibilidad');
     _filters.bindCustomSelect('srv-car-visibilidad', 'visibilidad');
     _filters.bindMultiselect('srv-ciclo-visibilidad', 'visibilidad');
+      // El bloque del ejecutivo (tarjetas y sus dos distribuciones) se dibuja en todas las
+      // versiones del portal, así que sus filtros se enlazan aquí y no en el cualitativo.
+      _filters.bindCustomSelect('srv-fac-kpi', 'kpi');
+      _filters.bindCustomSelect('srv-car-kpi', 'kpi');
+      _filters.bindMultiselect('srv-ciclo-kpi', 'kpi');
+      // El filtro de grado académico solo existe en las encuestas de posgrado.
+      ['top3', 'radar', 'preguntas', 'visibilidad', 'kpi', 'detalle'].forEach(function (g) {
+        _filters.bindCustomSelect('srv-grado-' + g, g);
+      });
     // Poblar paneles de los multiselects (ciclo, categorías) y cascada en el
     // render inicial: SurveyMultiselect.create() no llama update()/renderOptions().
     _filters.refreshSelects('top3');
@@ -1337,6 +1607,9 @@ function titulares(D, etiquetaNivel) {    const T = { ejecutivo: '', operativo: 
     renderTablaDetalle();
     if (hayVisibilidad) renderVisibilidad();
     if (esDirectores && hayCualitativo) renderCualitativo();
+    // Al cambiar de ítem o de periodo la vista se redibuja: se vuelve a aplicar el filtro
+    // que estaba puesto, para que las cifras sigan siendo las del subconjunto elegido.
+    if (_filters.restaurarGrupos) _filters.restaurarGrupos();
   }
 
   // ── Análisis Cualitativo: matriz de prioridades, citas y explorador ────────
@@ -1349,10 +1622,10 @@ function titulares(D, etiquetaNivel) {    const T = { ejecutivo: '', operativo: 
   // El SVG se dibuja con un viewBox igual al ancho real del contenedor: así 1 unidad = 1 px
   // y los tamaños de letra no se encogen al escalar (antes 640 unidades en 552 px = 0,86).
     // Comentarios del periodo que pasan el filtro activo de la sección.
-    function comentariosConFiltro() {
+    function comentariosConFiltro(seleccion) {
       const D2 = _data.getSurveyData() || {};
       const fuente = (D2.sentimiento && D2.sentimiento.comentarios) || [];
-      const sel = CUALI_ESTADO.sel || {};
+      const sel = (seleccion === undefined ? (CUALI_ESTADO.sel || {}) : (seleccion || {}));
       const esEG = !!(sel.fac && window.SurveyDOMHelpers && window.SurveyDOMHelpers.esEstudiosGen
         && window.SurveyDOMHelpers.esEstudiosGen(sel.fac));
       const ciclosEG = (window.SURVEY_CONFIG && window.SURVEY_CONFIG.CICLOS_ESTUDIOS_GENERALES) || [];
@@ -1361,7 +1634,8 @@ function titulares(D, etiquetaNivel) {    const T = { ejecutivo: '', operativo: 
         : (sel.ciclos || []);
       return fuente.filter(function (c) {
         if (c.es_valido === false) return false;
-        if (sel.car && c.carrera !== sel.car) return false;
+        const programasCuali = sel.car || (_data.programasDelGrado ? _data.programasDelGrado(sel.grado) : null);
+        if (programasCuali && !(Array.isArray(programasCuali) ? programasCuali : [programasCuali]).includes(c.carrera)) return false;
         if (sel.fac && !esEG && c.facultad !== sel.fac) return false;
         if (ciclosBuscados.length && ciclosBuscados.indexOf(c.ciclo) === -1) return false;
         return true;
@@ -1430,28 +1704,46 @@ function renderCualitativo() {
     }
 
     // ── Filtros de la sección (Facultad · Carrera · Ciclo) ──
+  /** La selección de cualquier grupo de filtros (cuali, cualiComp, …). */
+  function seleccionDeGrupo(grupo) {
+    const g = (window.__surveyFilter && window.__surveyFilter[grupo]) || {};
+    const lista = function (v) { return Array.isArray(v) ? v : (v ? [v] : []); };
+    return {
+      fac: /todas/i.test(g.fac || '') ? '' : (g.fac || ''),
+      car: /todas/i.test(g.car || '') ? '' : (g.car || ''),
+      grado: g.grado || '',
+      ciclos: lista(g.ciclos),
+    };
+  }
+
     function seleccionCuali() {
       const g = (window.__surveyFilter && window.__surveyFilter.cuali) || {};
       const lista = function (v) { return Array.isArray(v) ? v : (v ? [v] : []); };
       return {
         fac: /todas/i.test(g.fac || '') ? '' : (g.fac || ''),
         car: /todas/i.test(g.car || '') ? '' : (g.car || ''),
+        grado: g.grado || '',
         ciclos: lista(g.ciclos),
       };
     }
 
-    function enlazarFiltrosCuali() {
-      const F = _filters;
-      if (!F) return;
-      try {
-        F.bindCustomSelect('srv-fac-cuali', 'cuali');
-        F.bindCustomSelect('srv-car-cuali', 'cuali');
-        F.bindMultiselect('srv-ciclo-cuali', 'cuali');
-      } catch (e) { /* los filtros son opcionales */ }
-    }
+      function enlazarFiltrosCuali() {
+        const F = _filters;
+        if (!F) return;
+        try {
+          F.bindCustomSelect('srv-fac-cuali', 'cuali');
+          F.bindCustomSelect('srv-car-cuali', 'cuali');
+          F.bindMultiselect('srv-ciclo-cuali', 'cuali');
+          F.bindCustomSelect('srv-fac-cualiComp', 'cualiComp');
+          F.bindCustomSelect('srv-car-cualiComp', 'cualiComp');
+          F.bindMultiselect('srv-ciclo-cualiComp', 'cualiComp');
+          F.bindCustomSelect('srv-grado-cuali', 'cuali');
+          F.bindCustomSelect('srv-grado-cualiComp', 'cualiComp');
+        } catch (e) { /* los filtros son opcionales */ }
+      }
 
     function hayFiltroCuali(sel) {
-      return !!(sel.fac || sel.car || (sel.ciclos && sel.ciclos.length));
+      return !!(sel.fac || sel.car || sel.grado || (sel.ciclos && sel.ciclos.length));
     }
 
     // El buscador de comentarios vive en su propio componente: al cambiar los filtros hay que
@@ -1462,6 +1754,130 @@ function renderCualitativo() {
         try { Sv.updateDetalle(); } catch (e) { /* opcional */ }
       }
     }
+
+  /** Los conteos de satisfacción y NPS del subconjunto elegido.
+   *  Salen de los agregados publicados por carrera y por carrera-ciclo: no hay que leer
+   *  respuestas.json ni recalcular nada en el navegador. Sin filtro devuelve null. */
+  function conteosDelBloqueKpi(sel) {
+    const D = _data.getSurveyData() || {};
+    if (!sel || (!sel.fac && !sel.car && !sel.grado && !(sel.ciclos && sel.ciclos.length))) return null;
+
+    // Estudios Generales solo se comporta como grupo derivado (por ciclos) en las encuestas que
+    // miden ciclos; en 1.6 es una unidad de verdad y se filtra como cualquier otra.
+    const declaraCiclos = !!((D.filtros || {}).has_ciclo);
+    const esEG = declaraCiclos && !!(sel.fac && window.SurveyDOMHelpers
+      && window.SurveyDOMHelpers.esEstudiosGen && window.SurveyDOMHelpers.esEstudiosGen(sel.fac));
+    const ciclosEG = (window.SURVEY_CONFIG && window.SURVEY_CONFIG.CICLOS_ESTUDIOS_GENERALES) || [];
+    const ciclos = esEG
+      ? ((sel.ciclos && sel.ciclos.length) ? sel.ciclos : ciclosEG)
+      : (sel.ciclos || []);
+
+    const porCiclo = ciclos.length > 0 || esEG;
+    const programas = sel.car || _data.programasDelGrado(sel.grado);
+    const pasa = function (f) {
+      if (programas && !(Array.isArray(programas) ? programas : [programas]).includes(f.carrera)) return false;
+      // En 1.6 la fila de Estudios Generales llega con la unidad en `facultad`; se acepta
+      // también en `carrera` por si el publicador la dejó ahí.
+      if (sel.fac && !esEG && f.facultad !== sel.fac && f.carrera !== sel.fac) return false;
+      if (ciclos.length && ciclos.indexOf(f.ciclo) === -1) return false;
+      return true;
+    };
+
+    const esc = ['Totalmente satisfecho', 'Muy satisfecho', 'Satisfecho', 'Insatisfecho', 'Totalmente insatisfecho'];
+    const claves = esc.concat(['No utilizo', 'No conozco']);
+
+    const sumar = function (filasCsat, filasNps) {
+      const c = {};
+      claves.forEach(function (k) { c[k] = 0; });
+      const n = { promotores: 0, pasivos: 0, detractores: 0 };
+      (filasCsat || []).forEach(function (f) {
+        if (!pasa(f)) return;
+        claves.forEach(function (k) { c[k] += Number(f[k] || 0); });
+      });
+      (filasNps || []).forEach(function (f) {
+        if (!pasa(f)) return;
+        n.promotores += Number(f.promotores || 0);
+        n.pasivos += Number(f.pasivos || 0);
+        n.detractores += Number(f.detractores || 0);
+      });
+      return { csat: c, nps: n };
+    };
+
+    /** Conteos → cifras de la tarjeta (incluye el Promedio Ponderado). */
+    const cerrar = function (c, n) {
+      const t2 = esc.reduce(function (s, k) { return s + c[k]; }, 0);
+      const t3 = c['Totalmente satisfecho'] + c['Muy satisfecho'] + c['Satisfecho'];
+      const td = c['Totalmente satisfecho'] + c['Muy satisfecho'];
+      const nt = n.promotores + n.pasivos + n.detractores;
+      const pond = t2 ? ((5 * c['Totalmente satisfecho'] + 4 * c['Muy satisfecho'] + 3 * c['Satisfecho']
+        + 2 * c['Insatisfecho'] + 1 * c['Totalmente insatisfecho']) / t2) / 5 * 100 : 0;
+      return {
+        csat: Object.assign({}, c, {
+          score: t2 ? Math.round((t3 / t2) * 10000) / 100 : 0,
+          t2b_pct: t2 ? Math.round((td / t2) * 10000) / 100 : 0,
+          ponderado: Math.round(pond * 100) / 100,
+          total: t2,
+        }),
+        nps: Object.assign({}, n, {
+          score: nt ? Math.round(((n.promotores - n.detractores) / nt) * 10000) / 100 : 0,
+          total: nt,
+        }),
+      };
+    };
+
+    // Índice de Empleabilidad del subconjunto: el ETL publica sus conteos por unidad.
+    const sumarEmpleo = function (filas) {
+      let emp = 0, tot = 0;
+      (filas || []).forEach(function (f) {
+        if (!pasa(f)) return;
+        emp += Number(f.empleados || 0);
+        tot += Number(f.total || 0);
+      });
+      return tot ? { empleados: emp, total: tot, score: Math.round((emp / tot) * 10000) / 100 } : null;
+    };
+
+    const actual = sumar(porCiclo ? D.csat_ciclo_carrera : D.csat_carrera,
+                         porCiclo ? D.nps_ciclo_carrera : D.nps_carrera);
+    const totalActual = esc.reduce(function (s, k) { return s + actual.csat[k]; }, 0);
+    if (!totalActual && !(actual.nps.promotores + actual.nps.pasivos + actual.nps.detractores)) return null;
+
+    // El mismo subconjunto en el periodo anterior, si ese periodo publicó sus agregados.
+    let previo = null;
+    const antResumen = window.__anteriorResumen || null;
+    if (antResumen && (antResumen.csat_carrera || antResumen.csat_ciclo_carrera)) {
+      const ant = sumar(porCiclo ? antResumen.csat_ciclo_carrera : antResumen.csat_carrera,
+                        porCiclo ? antResumen.nps_ciclo_carrera : antResumen.nps_carrera);
+      const tAnt = esc.reduce(function (s, k) { return s + ant.csat[k]; }, 0);
+      if (tAnt || (ant.nps.promotores + ant.nps.pasivos + ant.nps.detractores)) {
+        previo = cerrar(ant.csat, ant.nps);
+      }
+    }
+
+    const empleoActual = sumarEmpleo(porCiclo ? D.empleabilidad_ciclo_carrera : D.empleabilidad_carrera);
+    let empleoPrevio = null;
+    if (antResumen && (antResumen.empleabilidad_carrera || antResumen.empleabilidad_ciclo_carrera)) {
+      empleoPrevio = sumarEmpleo(porCiclo
+        ? antResumen.empleabilidad_ciclo_carrera : antResumen.empleabilidad_carrera);
+    }
+
+    return Object.assign(cerrar(actual.csat, actual.nps), {
+      empleabilidad: empleoActual,
+      previo: previo ? Object.assign({}, previo, { empleabilidad: empleoPrevio }) : null,
+    });
+  }
+
+  /** Redibuja el bloque ejecutivo con el filtro elegido (o con las cifras del periodo). */
+  function reRenderKpi() {
+    const sel = seleccionDeGrupo('kpi');
+    const datos = conteosDelBloqueKpi(sel);
+    const caja = document.getElementById('kpi-grid');
+    if (caja && window.__pintarKpiEjecutivo) {
+      caja.innerHTML = window.__pintarKpiEjecutivo(datos);
+    }
+    if (datos) renderDistributions(datos.csat, datos.nps);
+    else renderDistributions();
+  }
+
 
     function aplicarFiltrosCuali() {
       const D = _data.getSurveyData() || {};
@@ -1474,7 +1890,32 @@ function renderCualitativo() {
         return;
       }
       const filas = agregarCuali(comentarios, sel).filter(function (f) { return f.n >= 3; });
-      if (filas.length) dibujarCualitativo(filas, D);
+      if (filas.length) {
+        dibujarCualitativo(filas, D);
+      } else {
+        // Con un filtro muy fino no quedan temas con 3 frases o más: los gráficos no se dibujan,
+        // pero las cifras del panel sí deben corresponder a lo filtrado (antes quedaban las de todo).
+        const delFiltro = comentariosConFiltro(sel);
+        let pos = 0, neg = 0, neu = 0;
+        const ints = [];
+        delFiltro.forEach(function (c) {
+          if (c.es_valido === false) return;
+          const s = (c.sentimiento || 'neutro').toLowerCase();
+          if (s === 'positivo') pos += 1; else if (s === 'negativo') neg += 1; else neu += 1;
+          if (c.intensidad) ints.push(Number(c.intensidad));
+        });
+        const n = pos + neg + neu;
+        const poner = function (id, valor) {
+          const el = document.getElementById(id);
+          if (el) el.textContent = valor;
+        };
+        poner('cuali-n', fmtInt(n));
+        poner('cuali-neg', fmtNum(n ? (100 * neg / n) : 0, 2) + ' %');
+        poner('cuali-neu', fmtNum(n ? (100 * neu / n) : 0, 2) + ' %');
+        poner('cuali-pos', fmtNum(n ? (100 * pos / n) : 0, 2) + ' %');
+        poner('cuali-int', fmtNum(ints.length
+          ? ints.reduce(function (a, b) { return a + b; }, 0) / ints.length : 0, 2));
+      }
       refrescarExploradorCuali();
     }
 
@@ -1489,7 +1930,8 @@ function renderCualitativo() {
       const mapa = new Map();
       comentarios.forEach(function (c) {
         if (c.es_valido === false) return;
-        if (sel.car && c.carrera !== sel.car) return;
+        const programasCuali2 = sel.car || (_data.programasDelGrado ? _data.programasDelGrado(sel.grado) : null);
+        if (programasCuali2 && !(Array.isArray(programasCuali2) ? programasCuali2 : [programasCuali2]).includes(c.carrera)) return;
         if (sel.fac && !esEG && c.facultad !== sel.fac) return;
         if (ciclosBuscados.length && ciclosBuscados.indexOf(c.ciclo) === -1) return;
         const cat = temaDe(c) || '(sin tema)';
@@ -1640,8 +2082,8 @@ function renderCualitativo() {
       };
 
       pintarNucleo(null);
-      dibujarBarras(filasPorTemaPadre());
-      dibujarMatrizIntensidad(D.resumen_cualitativo);
+        dibujarBarras(filasPorTemaPadre(seleccionDeGrupo('cualiComp')));
+        dibujarMatrizIntensidad(matrizSegunFiltro('cualiComp'));
 
       function texto(id, valor) {
         const el = document.getElementById(id);
@@ -1746,9 +2188,9 @@ function renderCualitativo() {
     }
 
       // Barras por CATEGORÍA: las 9 categorías del libro, cada una agrupando sus temas.
-      function filasPorTemaPadre() {
+      function filasPorTemaPadre(seleccion) {
         const mapa = new Map();
-        comentariosConFiltro().forEach(function (c) {
+        comentariosConFiltro(seleccion).forEach(function (c) {
           if (c.es_valido === false) return;
           const padre = categoriaDe(c);
           let g = mapa.get(padre);
@@ -1928,6 +2370,24 @@ function renderCualitativo() {
     let _matrizR = null;
     let _matrizAncho = 0;
 
+  /** La matriz de intensidad del grupo pedido: la publicada si no hay filtro,
+   *  o recalculada sobre los comentarios que pasan el filtro. */
+  function matrizSegunFiltro(grupo) {
+    const D = _data.getSurveyData() || {};
+    const sel = seleccionDeGrupo(grupo);
+    if (!hayFiltroCuali(sel)) return D.resumen_cualitativo;
+    const matriz = { negativo: {}, neutro: {}, positivo: {} };
+    comentariosConFiltro(sel).forEach(function (c) {
+      const s = (c.sentimiento || 'neutro').toLowerCase();
+      if (!matriz[s]) return;
+      if (c.intensidad == null) return;
+      const i = String(Math.min(Math.max(parseInt(c.intensidad, 10) || 1, 1), 5));
+      matriz[s][i] = (matriz[s][i] || 0) + 1;
+    });
+    return { resumen: { matriz_intensidad: matriz } };
+  }
+
+
     function dibujarMatrizIntensidad(R) {
       const caja = document.getElementById('cuali-matriz-intensidad');
       if (!caja || !R) return;
@@ -2090,10 +2550,10 @@ function renderCualitativo() {
     }
 
     // ── Distribución CSAT / NPS (barras apiladas por periodo) ──
-    function renderDistributions() {
+    function renderDistributions(csatEntrada, npsEntrada) {
     const D = _data.getSurveyData() || {};
-    const csat = D.csat_dist || {};
-    const nps = D.nps_dist || {};
+    const csat = csatEntrada || D.csat_dist || {};
+    const nps = npsEntrada || D.nps_dist || {};
 
     const pct = (value, total) => (total > 0 ? (value / total) * 100 : 0);
     const fmtDecimal = (n, digits) => Number(n).toFixed(digits).replace('.', ',');
@@ -2392,6 +2852,12 @@ function renderCualitativo() {
 
   window.SurveyPortalSurvey = {
     reRenderCuali: function () { aplicarFiltrosCuali(); },
+    reRenderCualiComp: function () {
+      const sel = seleccionDeGrupo('cualiComp');
+      dibujarBarras(filasPorTemaPadre(sel));
+      dibujarMatrizIntensidad(matrizSegunFiltro('cualiComp'));
+    },
+    reRenderKpi: function () { reRenderKpi(); },
     renderSurveyView: renderSurveyView,
     renderDistributions: renderDistributions,
     renderTop3Cards: renderTop3Cards,

@@ -35,8 +35,32 @@ window.SurveyPortalPreguntas = (function () {
   // los demas se anuncian en el catalogo y se piden cuando la pregunta los necesita.
   var PERIODOS_POR_ENCUESTA = {};
   var PRESUPUESTO_MENU = 36000;
+  // «Programa de Estudios Generales» no es un valor del CSV: en las encuestas con ciclo
+  // agrupa los dos primeros. La definición vive en config/constants.js.
+  var CICLOS_ESTUDIOS_GENERALES = (window.SURVEY_CONFIG && window.SURVEY_CONFIG.CICLOS_ESTUDIOS_GENERALES) || ['1° Ciclo', '2° Ciclo'];
   // Los cinco resumenes del periodo llegan juntos en resumenes.json.
   var ARCHIVOS = ['dashboard_data', 'resumenes', 'filtros'];
+
+  /** Las encuestas (niveles) que esta página ofrece: index, dpa, directores o dup. */
+  function fasesPermitidas() {
+    var todas = Object.keys(FASE_NIVEL);
+    var items = window.__itemsDeLaPagina;
+    if (!items || !items.length || !window.SurveyPortalData || !window.SurveyPortalData.nivelDeFase) return todas;
+    var niveles = {};
+    items.forEach(function (id) {
+      var nv = window.SurveyPortalData.nivelDeFase(id);
+      if (nv) niveles[nv] = true;
+    });
+    var vistas = todas.filter(function (f) { return niveles[FASE_NIVEL[f]]; });
+    return vistas.length ? vistas : todas;
+  }
+
+  /** ¿Esta página dibuja el Análisis Cualitativo? (la portada pública no). */
+  function cualitativoVisible() {
+    var marca = (document.body && document.body.getAttribute('data-portal-variant')) || '';
+    if (marca) return marca !== 'publica';
+    return /directores/i.test(window.location.pathname || '');
+  }
 
   // Primero dice qué datos hay que leer; después redacta con ellos.
   // No calcula ni inventa (ver survey-tracker/apps/backend/api/interpretar.js).
@@ -49,6 +73,7 @@ window.SurveyPortalPreguntas = (function () {
 
   var CATALOGO = null;   // periodos con sus JSON chicos
   var TABLAS = {};       // respuestas.json por periodo (grande: se lee solo si hace falta)
+  var COMENTARIOS = {};   // comentarios por periodo (solo donde hay Analisis Cualitativo)
   var CONTEXTO = null;   // el contexto del asistente (que es, como estan los datos, reglas)
   var MEMORIA = [];      // los ultimos turnos (pregunta y respuesta), para entender "y del 2025?"
 
@@ -120,7 +145,7 @@ window.SurveyPortalPreguntas = (function () {
 
   function cargar() {
     if (CATALOGO) return Promise.resolve(CATALOGO);
-    var fases = Object.keys(FASE_NIVEL);
+    var fases = fasesPermitidas();
     return Promise.all(fases.map(function (f) {
       return periodosDeFase(f).then(function (periodos) {
         PERIODOS_POR_ENCUESTA[f] = periodos.slice();
@@ -147,10 +172,16 @@ window.SurveyPortalPreguntas = (function () {
 
   /** Lee respuestas.json de un periodo (grande: solo cuando hace falta) y lo deja en memoria. */
   function cargarTabla(p) {
-    if (TABLAS[p.periodo]) return Promise.resolve(TABLAS[p.periodo]);
+    // Por base y no por periodo: varias encuestas comparten el periodo "2026".
+    if (TABLAS[p.base]) return Promise.resolve(TABLAS[p.base]);
     return leer(p.base + 'respuestas.json').then(function (r) {
-      if (r && r.cabeceras) TABLAS[p.periodo] = r;
-      return TABLAS[p.periodo] || null;
+      if (r && r.cabeceras) {
+        // Los filtros del periodo viajan con la tabla: el grupo de Estudios Generales
+        // necesita saber si la encuesta tiene ciclo.
+        r.filtros = p.filtros || {};
+        TABLAS[p.base] = r;
+      }
+      return TABLAS[p.base] || null;
     }).catch(function () { return null; });
   }
 
@@ -218,6 +249,22 @@ window.SurveyPortalPreguntas = (function () {
   }
 
   /** Un renglón del menú: el nombre de la columna y, si tiene, sus opciones publicadas. */
+  /** ¿La columna pedida es la de Facultad y la encuesta tiene ciclo? */
+  function esLaFacultad(tabla, nombre) {
+    var fac = columnaDeId(tabla, 'facultad', 'Facultad');
+    return !!fac && sin(nombre) === sin(fac);
+  }
+
+  /** El grupo de Estudios Generales se añade a las opciones de Facultad (no está en el CSV). */
+  function opcionesConEstudiosGenerales(tabla, nombre, valores) {
+    var lista = (valores || []).slice();
+    if (!tabla || !tabla.filtros || !tabla.filtros.has_ciclo) return lista;
+    if (!esLaFacultad(tabla, nombre)) return lista;
+    if (lista.some(function (o) { return /estudios generales/i.test(String(o)); })) return lista;
+    lista.push('Programa de Estudios Generales');
+    return lista;
+  }
+
   function lineaDeColumna(nombre, valores) {
     var ops = (valores || []).filter(function (o) { return o && o !== '(sin respuesta)'; });
     return '- ' + nombre + (ops.length ? ': ' + ops.slice(0, 40).join(' | ') : '');
@@ -233,11 +280,24 @@ window.SurveyPortalPreguntas = (function () {
     var ops = (tabla && tabla.opciones) || {};
     var decl = declaracionesDe(tabla);
     var lineas = ['## Menú — ' + etiquetaDe(p)];
+    // El Análisis Cualitativo solo se ofrece donde la página lo dibuja, y sus cifras son
+    // COMENTARIOS, no respuestas: el modelo solo puede contarlos.
+    var comentarios = cualitativoVisible();
 
     // Un respuestas.json publicado antes de la declaración no trae `preguntas`: el menú
     // se arma como siempre (la lista plana de columnas con sus opciones).
     if (!decl) {
-      cab.forEach(function (q) { lineas.push(lineaDeColumna(q, ops[q])); });
+      cab.forEach(function (q) { lineas.push(lineaDeColumna(q, opcionesConEstudiosGenerales(tabla, q, ops[q]))); });
+      // El Análisis Cualitativo se ofrece solo donde la página lo dibuja. Son conteos de
+      // COMENTARIOS (no de respuestas): sirven para «cuántos negativos hay en tal unidad».
+      if (comentarios) {
+        lineas.push('');
+        lineas.push('## Comentarios (Análisis Cualitativo) — cuántos COMENTARIOS hay, no respuestas');
+        lineas.push('- Sentimiento del comentario: negativo | neutro | positivo');
+        lineas.push('- Dimensión del comentario: la dimensión del libro a la que se refiere');
+        lineas.push('- Tema del comentario: el tema concreto dentro de la dimensión');
+        lineas.push('Se pueden acotar por Carrera, Facultad o Ciclo, y contar por cualquiera de esas columnas.');
+      }
       return lineas.join('\n').slice(0, 12000);
     }
 
@@ -247,12 +307,12 @@ window.SurveyPortalPreguntas = (function () {
     var otras = [];
     cab.forEach(function (q) {
       var d = decl[q] || {};
-      if (d.tipo === 'agrupacion') agrupacion.push(lineaDeColumna(q, ops[q]));
+      if (d.tipo === 'agrupacion') agrupacion.push(lineaDeColumna(q, opcionesConEstudiosGenerales(tabla, q, ops[q])));
       else if (d.tipo === 'medida') {
         var e = d.escala || 'sin escala';
         if (!porEscala[e]) { porEscala[e] = []; escalas.push(e); }
-        porEscala[e].push(lineaDeColumna(q, ops[q]));
-      } else otras.push(lineaDeColumna(q, ops[q]));
+        porEscala[e].push(lineaDeColumna(q, opcionesConEstudiosGenerales(tabla, q, ops[q])));
+      } else otras.push(lineaDeColumna(q, opcionesConEstudiosGenerales(tabla, q, ops[q])));
     });
 
     if (agrupacion.length) {
@@ -266,6 +326,11 @@ window.SurveyPortalPreguntas = (function () {
     if (otras.length) {
       lineas.push('### Otras columnas (no son preguntas)');
       lineas = lineas.concat(otras);
+    }
+    if (tabla && tabla.filtros && tabla.filtros.has_ciclo) {
+      lineas.push('- Nota: el valor "Programa de Estudios Generales" solo existe en la columna Facultad '
+        + '(no en Carrera ni en Dependencia) y no es un valor del CSV: agrupa los ciclos '
+        + CICLOS_ESTUDIOS_GENERALES.join(' y ') + '. Para pedirlo, usa ese único filtro de Facultad.');
     }
     return lineas.join('\n').slice(0, 12000);
   }
@@ -424,9 +489,29 @@ window.SurveyPortalPreguntas = (function () {
   }
 
   /** Las filas que cumplen los filtros pedidos (los nombres se validan contra lo publicado). */
+  /** ¿Este filtro pide el grupo de Estudios Generales en la columna de Facultad? */
+  function esFiltroEstudiosGenerales(tabla, f) {
+    if (!tabla || !tabla.filtros || !tabla.filtros.has_ciclo) return false;
+    if (!esLaFacultad(tabla, f.pregunta)) return false;
+    return (f.valores || []).some(function (v) { return /estudios generales/i.test(String(v)); });
+  }
+
   function aplicarFiltros(tabla, filas, filtros) {
     return (filtros || []).reduce(function (acc, f) {
       var cab = tabla.cabeceras || [];
+
+      // El grupo de Estudios Generales se aplica sobre la columna Ciclo: son los dos primeros.
+      if (esFiltroEstudiosGenerales(tabla, f)) {
+        var iCiclo = cab.indexOf(columnaDeId(tabla, 'ciclo', 'Ciclo'));
+        if (iCiclo === -1) return acc;
+        var opsCiclo = tabla.opciones[cab[iCiclo]] || [];
+        var idsCiclo = CICLOS_ESTUDIOS_GENERALES
+          .map(function (c) { return opsCiclo.indexOf(c); })
+          .filter(function (k) { return k !== -1; });
+        if (!idsCiclo.length) return acc;
+        return acc.filter(function (fila) { return idsCiclo.indexOf(fila[iCiclo]) !== -1; });
+      }
+
       var i = cab.indexOf(nombrePublicado(tabla, f.pregunta) || '');
       if (i === -1) return acc;
       var ops = tabla.opciones[nombrePublicado(tabla, f.pregunta)] || [];
@@ -510,9 +595,16 @@ window.SurveyPortalPreguntas = (function () {
   function bloqueDeSatisfaccion(p) {
     var c = p.dash && p.dash.resumen && p.dash.resumen.csat;
     if (!c) return null;
+    var lineas = ['- ' + pct(c.score) + ' de satisfaccion (los tres mejores niveles: ' + n(c.t3b) +
+      ' de ' + n(c.total) + ' respuestas).'];
+    // El promedio ponderado no se muestra en las pantallas, pero sigue publicado: si lo
+    // preguntan, el asistente lo puede citar.
+    if (c.ponderado !== null && c.ponderado !== undefined) {
+      lineas.push('- Promedio ponderado: ' + pct(c.ponderado) + '.');
+    }
     return {
       titulo: 'Satisfaccion en ' + etiquetaDe(p),
-      lineas: ['- ' + pct(c.score) + ' de satisfaccion (los tres mejores niveles: ' + n(c.t3b) + ' de ' + n(c.total) + ' respuestas).']
+      lineas: lineas
     };
   }
 
@@ -657,6 +749,129 @@ window.SurveyPortalPreguntas = (function () {
    * Los datos que pidio el plan, sacados de los JSON publicados. Devuelve el texto que se le
    * manda al modelo para redactar y las encuestas de las que salio.
    */
+
+/** ¿La pregunta del plan es una de las de comentarios? */
+function esDeComentarios(nombre) {
+  var x = sin(nombre);
+  return x.indexOf('comentario') !== -1 || x.indexOf('sentimiento del') !== -1 ||
+    x.indexOf('dimension del') !== -1 || x.indexOf('tema del') !== -1;
+}
+
+/** Los comentarios del período (una sola lectura por período). */
+function cargarComentarios(p) {
+  if (COMENTARIOS[p.base] !== undefined) return Promise.resolve(COMENTARIOS[p.base]);
+  return leer(p.base + 'sentimiento.json').then(function (s) {
+    COMENTARIOS[p.base] = (s && s.comentarios) || [];
+    return COMENTARIOS[p.base];
+  }).catch(function () {
+    COMENTARIOS[p.base] = [];
+    return [];
+  });
+}
+
+/** Qué campo de un comentario toca una condición del plan (null si no es de comentarios). */
+function condicionDeComentarios(filtro) {
+  var q = sin(filtro && filtro.pregunta);
+  if (q.indexOf('sentimiento') !== -1) return 'sentimiento';
+  if (q.indexOf('dimension') !== -1) return 'categoria_padre';
+  if (q.indexOf('tema') !== -1) return 'categoria';
+  if (q.indexOf('comentario') !== -1) return 'comentario';
+  return null;
+}
+
+/**
+ * Cuenta comentarios del subconjunto pedido. Solo cifras: cuántos positivos, neutros y
+ * negativos, y el reparto por la columna que se pida (carrera, facultad, ciclo...).
+ */
+function bloqueDeComentarios(plan, tablas, alcance) {
+  if (!cualitativoVisible()) return Promise.resolve(null);
+  var dichas = ((plan && plan.preguntas) || []).concat(((plan && plan.filtros) || []).map(function (f) {
+    return f && f.pregunta;
+  }));
+  if (!dichas.some(esDeComentarios)) return Promise.resolve(null);
+
+  // Solo las encuestas que esta página muestra y, si hay un ítem abierto, solo ese:
+  // el asistente no informa de encuestas que el portal no está mostrando.
+  var permitidas = fasesPermitidas();
+  var soloFase = (alcance && alcance.fase) || null;
+  var visibles = tablas.filter(function (x) {
+    return permitidas.indexOf(x.p.fase) !== -1 && (!soloFase || x.p.fase === soloFase);
+  });
+  var fases = ((plan && plan.periodos) || []).map(sin);
+  var elegidas = visibles.filter(function (x) {
+    if (!fases.length) return true;
+    return fases.some(function (f) {
+      return sin(x.p.periodo).indexOf(f) !== -1 || f.indexOf(sin(x.p.periodo)) !== -1;
+    });
+  });
+  if (!elegidas.length) elegidas = visibles;
+  if (!elegidas.length) return Promise.resolve(null);
+
+  var cuentaDe = function (lista, campo) {
+    var m = {};
+    lista.forEach(function (c) {
+      var k = String(c[campo] == null ? 'sin dato' : c[campo]);
+      m[k] = (m[k] || 0) + 1;
+    });
+    return m;
+  };
+
+  return Promise.all(elegidas.map(function (x) {
+    return cargarComentarios(x.p).then(function (todos) { return { p: x.p, comentarios: todos }; });
+  })).then(function (paquetes) {
+    paquetes = paquetes.filter(function (q) { return q.comentarios.length; });
+    if (!paquetes.length) return null;
+
+    var texto = ['## Comentarios analizados (Analisis Cualitativo) - cifras de COMENTARIOS, no de respuestas'];
+    paquetes.forEach(function (q) {
+      var filtros = (plan.filtros || []).filter(function (f) {
+        var c = condicionDeComentarios(f);
+        return c !== null || sin(f && f.pregunta).length > 0;
+      });
+      var pasa = function (c) {
+        if (c.es_valido === false) return false;
+        var ok = true;
+        filtros.forEach(function (f) {
+          var valores = (f.valores || []).map(sin);
+          if (!valores.length) return;
+          var campo = condicionDeComentarios(f);
+          if (campo === 'sentimiento') ok = ok && valores.indexOf(sin(c.sentimiento)) !== -1;
+          else if (campo === 'categoria_padre') ok = ok && valores.indexOf(sin(c.categoria_padre)) !== -1;
+          else if (campo === 'categoria') ok = ok && valores.indexOf(sin(c.categoria)) !== -1;
+          else if (campo === null) {
+            var q2 = sin(f.pregunta);
+            var v = q2.indexOf('carrera') !== -1 ? c.carrera
+              : q2.indexOf('facultad') !== -1 ? c.facultad
+              : q2.indexOf('ciclo') !== -1 ? c.ciclo : null;
+            ok = ok && v != null && valores.indexOf(sin(v)) !== -1;
+          }
+        });
+        return ok;
+      };
+      var delFiltro = q.comentarios.filter(pasa);
+      var porSent = cuentaDe(delFiltro, 'sentimiento');
+      texto.push('- ' + etiquetaDe(q.p) + ': ' + n(delFiltro.length) + ' comentarios' +
+        (delFiltro.length ? ' (negativos ' + n(porSent.negativo || 0) + ', neutros ' +
+          n(porSent.neutro || 0) + ', positivos ' + n(porSent.positivo || 0) + ')' : ''));
+
+      (plan.preguntas || []).forEach(function (preg) {
+        var qp = sin(preg);
+        var campo = qp.indexOf('sentimiento') !== -1 ? 'sentimiento'
+          : qp.indexOf('carrera') !== -1 ? 'carrera'
+          : qp.indexOf('facultad') !== -1 ? 'facultad'
+          : qp.indexOf('ciclo') !== -1 ? 'ciclo'
+          : qp.indexOf('dimension') !== -1 ? 'categoria_padre'
+          : qp.indexOf('tema') !== -1 ? 'categoria' : null;
+        if (!campo) return;
+        var m = cuentaDe(delFiltro, campo);
+        var claves = Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).slice(0, 25);
+        if (!claves.length) return;
+        texto.push('  ' + preg + ': ' + claves.map(function (k) { return k + ' ' + n(m[k]); }).join(' - '));
+      });
+    });
+    return { texto: texto.join('\n'), fuentes: ['Analisis Cualitativo'] };
+  });
+}
   function bloquesDe(plan, tablas) {
     var partes = [];
     var fuentes = [];
@@ -688,7 +903,7 @@ window.SurveyPortalPreguntas = (function () {
     // Sin el catálogo no se sabe qué períodos tiene cada encuesta: hay que cargarlo primero.
     return cargar().then(function () {
       var tareas = [];
-      Object.keys(FASE_NIVEL).forEach(function (fase) {
+      fasesPermitidas().forEach(function (fase) {
         (PERIODOS_POR_ENCUESTA[fase] || []).forEach(function (periodo) {
           tareas.push(cargarPeriodo(fase, periodo));
         });
@@ -764,6 +979,16 @@ window.SurveyPortalPreguntas = (function () {
         }
         return ampliarTablas(tablas, plan).then(function (todas) {
           var datos = bloquesDe(plan, todas);
+          // Las cifras del Analisis Cualitativo se suman cuando la pregunta las pide.
+          var conComentarios = function (d) {
+            return bloqueDeComentarios(plan, todas, alcance).then(function (cualis) {
+              if (!cualis) return d;
+              return {
+                texto: (d.texto ? d.texto + String.fromCharCode(10, 10) : '') + cualis.texto,
+                fuentes: d.fuentes.concat(cualis.fuentes)
+              };
+            });
+          };
         // El comparativo publicado es dato, no adorno: si el modelo lo cita, tiene que validar.
         if (resumenes.length) {
           var extra = textoResumenes(resumenes);
@@ -772,27 +997,30 @@ window.SurveyPortalPreguntas = (function () {
             fuentes: datos.fuentes
           };
         }
-        if (!datos.texto) {
-          return { aviso: 'No encontre esos datos entre los publicados.' };
-        }
-          return redactar(texto, datos.texto).then(function (escrito) {
-          if (!escrito) {
-            return { aviso: ULTIMO_MOTIVO ? mensajeDeFallo(ULTIMO_MOTIVO)
-              : 'No pude redactar la respuesta en este momento. Vuelve a intentarlo.' };
+        return conComentarios(datos).then(function (datosFinal) {
+          datos = datosFinal;
+          if (!datos.texto) {
+            return { aviso: 'No encontre esos datos entre los publicados.' };
           }
-          if (!respuestaSostenida(escrito.texto, datos.texto)) {
+          return redactar(texto, datos.texto).then(function (escrito) {
+            if (!escrito) {
+              return { aviso: ULTIMO_MOTIVO ? mensajeDeFallo(ULTIMO_MOTIVO)
+                : 'No pude redactar la respuesta en este momento. Vuelve a intentarlo.' };
+            }
+            if (!respuestaSostenida(escrito.texto, datos.texto)) {
+              return {
+                aviso: 'Preferí no responder: la respuesta traía cifras que no estan en los datos publicados.',
+                datos: datos.texto
+              };
+            }
             return {
-              aviso: 'Preferí no responder: la respuesta traía cifras que no estan en los datos publicados.',
+              texto: sinFuente(escrito.texto),
+              fuente: 'Fuente: ' + ((fuenteDelTexto(escrito.texto) || datos.fuentes.join(' y '))),
+              modelo: escrito.modelo,
               datos: datos.texto
             };
-          }
-          return {
-            texto: sinFuente(escrito.texto),
-            fuente: 'Fuente: ' + ((fuenteDelTexto(escrito.texto) || datos.fuentes.join(' y '))),
-            modelo: escrito.modelo,
-            datos: datos.texto
-          };
           });
+        });
         });
       });
     });
@@ -888,7 +1116,7 @@ window.SurveyPortalPreguntas = (function () {
    */
   function construirMenuGlobal(tablas) {
     var catalogo = ['## Encuestas y periodos publicados'];
-    Object.keys(FASE_NOMBRE).forEach(function (fase) {
+    fasesPermitidas().forEach(function (fase) {
       var periodos = PERIODOS_POR_ENCUESTA[fase] || [];
       if (!periodos.length) return;
       catalogo.push('- ' + FASE_NOMBRE[fase] + ': ' + periodos.join(', '));
@@ -912,8 +1140,8 @@ window.SurveyPortalPreguntas = (function () {
     });
     if (!faltan.length) return Promise.resolve(tablas);
     var tareas = [];
-    Object.keys(PERIODOS_POR_ENCUESTA).forEach(function (fase) {
-      PERIODOS_POR_ENCUESTA[fase].forEach(function (periodo) {
+    fasesPermitidas().forEach(function (fase) {
+      (PERIODOS_POR_ENCUESTA[fase] || []).forEach(function (periodo) {
         var coincide = faltan.some(function (f) {
           return sin(periodo).indexOf(f) !== -1 || f.indexOf(sin(periodo)) !== -1;
         });
@@ -944,6 +1172,11 @@ window.SurveyPortalPreguntas = (function () {
 
 
   return {
+    comentariosDe: function (plan, tablas, alcance) {
+    return Promise.resolve(tablas && tablas.length ? tablas : null).then(function (hechas) {
+      return hechas || cargarTodasLasTablas();
+    }).then(function (todas) { return bloqueDeComentarios(plan, todas, alcance); });
+  },
     cargar: cargar,
     responderPregunta: responderPregunta,
     planificar: planificar,

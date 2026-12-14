@@ -1977,5 +1977,464 @@
       "No conozco": 0,
       "score": 80.0
     }
+  ],
+  "empleabilidad_carrera": [
+    {
+      "carrera": "Doctorado en Administración",
+      "facultad": "Otra",
+      "empleados": 43,
+      "total": 46,
+      "score": 93.48
+    },
+    {
+      "carrera": "Doctorado en Comunicación",
+      "facultad": "Otra",
+      "empleados": 31,
+      "total": 31,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "facultad": "Otra",
+      "empleados": 53,
+      "total": 56,
+      "score": 94.64
+    },
+    {
+      "carrera": "Maestría en Banca y Finanzas",
+      "facultad": "Otra",
+      "empleados": 40,
+      "total": 41,
+      "score": 97.56
+    },
+    {
+      "carrera": "Maestría en Ciencia de Datos para los Negocios",
+      "facultad": "Otra",
+      "empleados": 22,
+      "total": 25,
+      "score": 88.0
+    },
+    {
+      "carrera": "Maestría en Comunicación y Gestión de Contenidos",
+      "facultad": "Otra",
+      "empleados": 32,
+      "total": 34,
+      "score": 94.12
+    },
+    {
+      "carrera": "Maestría en Derecho Empresarial",
+      "facultad": "Otra",
+      "empleados": 93,
+      "total": 95,
+      "score": 97.89
+    },
+    {
+      "carrera": "Maestría en Dirección de Operaciones y Proyectos",
+      "facultad": "Otra",
+      "empleados": 65,
+      "total": 68,
+      "score": 95.59
+    },
+    {
+      "carrera": "Maestría en Gestión de Ingeniería de la Construcción",
+      "facultad": "Otra",
+      "empleados": 26,
+      "total": 28,
+      "score": 92.86
+    },
+    {
+      "carrera": "Maestría en Gestión de la Innovación",
+      "facultad": "Otra",
+      "empleados": 39,
+      "total": 41,
+      "score": 95.12
+    },
+    {
+      "carrera": "Maestría en Gestión de las Ciudades",
+      "facultad": "Otra",
+      "empleados": 48,
+      "total": 49,
+      "score": 97.96
+    },
+    {
+      "carrera": "Maestría en Liderazgo Positivo y Gestión del Talento",
+      "facultad": "Otra",
+      "empleados": 15,
+      "total": 16,
+      "score": 93.75
+    },
+    {
+      "carrera": "Maestría en Marketing y Gestión Comercial",
+      "facultad": "Otra",
+      "empleados": 39,
+      "total": 39,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "facultad": "Otra",
+      "empleados": 77,
+      "total": 79,
+      "score": 97.47
+    }
+  ],
+  "empleabilidad_ciclo_carrera": [
+    {
+      "carrera": "Doctorado en Administración",
+      "ciclo": "Nivel 1",
+      "empleados": 13,
+      "total": 13,
+      "score": 100.0
+    },
+    {
+      "carrera": "Doctorado en Administración",
+      "ciclo": "Nivel 3",
+      "empleados": 15,
+      "total": 15,
+      "score": 100.0
+    },
+    {
+      "carrera": "Doctorado en Administración",
+      "ciclo": "Nivel 5",
+      "empleados": 11,
+      "total": 13,
+      "score": 84.62
+    },
+    {
+      "carrera": "Doctorado en Administración",
+      "ciclo": "Nivel 6",
+      "empleados": 4,
+      "total": 5,
+      "score": 80.0
+    },
+    {
+      "carrera": "Doctorado en Comunicación",
+      "ciclo": "Nivel 1",
+      "empleados": 11,
+      "total": 11,
+      "score": 100.0
+    },
+    {
+      "carrera": "Doctorado en Comunicación",
+      "ciclo": "Nivel 3",
+      "empleados": 9,
+      "total": 9,
+      "score": 100.0
+    },
+    {
+      "carrera": "Doctorado en Comunicación",
+      "ciclo": "Nivel 4",
+      "empleados": 2,
+      "total": 2,
+      "score": 100.0
+    },
+    {
+      "carrera": "Doctorado en Comunicación",
+      "ciclo": "Nivel 5",
+      "empleados": 9,
+      "total": 9,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "ciclo": "Nivel 1",
+      "empleados": 29,
+      "total": 30,
+      "score": 96.67
+    },
+    {
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "ciclo": "Nivel 2",
+      "empleados": 11,
+      "total": 11,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "ciclo": "Nivel 3",
+      "empleados": 0,
+      "total": 1,
+      "score": 0.0
+    },
+    {
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "ciclo": "Nivel 4",
+      "empleados": 3,
+      "total": 3,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "ciclo": "Nivel 5",
+      "empleados": 4,
+      "total": 5,
+      "score": 80.0
+    },
+    {
+      "carrera": "Maestría en Administración y Dirección de Negocios",
+      "ciclo": "Nivel 6",
+      "empleados": 6,
+      "total": 6,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Banca y Finanzas",
+      "ciclo": "Nivel 1",
+      "empleados": 26,
+      "total": 26,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Banca y Finanzas",
+      "ciclo": "Nivel 3",
+      "empleados": 1,
+      "total": 1,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Banca y Finanzas",
+      "ciclo": "Nivel 4",
+      "empleados": 10,
+      "total": 11,
+      "score": 90.91
+    },
+    {
+      "carrera": "Maestría en Banca y Finanzas",
+      "ciclo": "Nivel 5",
+      "empleados": 3,
+      "total": 3,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Ciencia de Datos para los Negocios",
+      "ciclo": "Nivel 1",
+      "empleados": 22,
+      "total": 25,
+      "score": 88.0
+    },
+    {
+      "carrera": "Maestría en Comunicación y Gestión de Contenidos",
+      "ciclo": "Nivel 1",
+      "empleados": 16,
+      "total": 16,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Comunicación y Gestión de Contenidos",
+      "ciclo": "Nivel 4",
+      "empleados": 11,
+      "total": 11,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Comunicación y Gestión de Contenidos",
+      "ciclo": "Nivel 5",
+      "empleados": 5,
+      "total": 7,
+      "score": 71.43
+    },
+    {
+      "carrera": "Maestría en Derecho Empresarial",
+      "ciclo": "Nivel 1",
+      "empleados": 21,
+      "total": 21,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Derecho Empresarial",
+      "ciclo": "Nivel 2",
+      "empleados": 25,
+      "total": 27,
+      "score": 92.59
+    },
+    {
+      "carrera": "Maestría en Derecho Empresarial",
+      "ciclo": "Nivel 3",
+      "empleados": 19,
+      "total": 19,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Derecho Empresarial",
+      "ciclo": "Nivel 4",
+      "empleados": 22,
+      "total": 22,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Derecho Empresarial",
+      "ciclo": "Nivel 5",
+      "empleados": 6,
+      "total": 6,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Dirección de Operaciones y Proyectos",
+      "ciclo": "Nivel 1",
+      "empleados": 21,
+      "total": 21,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Dirección de Operaciones y Proyectos",
+      "ciclo": "Nivel 2",
+      "empleados": 25,
+      "total": 28,
+      "score": 89.29
+    },
+    {
+      "carrera": "Maestría en Dirección de Operaciones y Proyectos",
+      "ciclo": "Nivel 4",
+      "empleados": 9,
+      "total": 9,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Dirección de Operaciones y Proyectos",
+      "ciclo": "Nivel 5",
+      "empleados": 2,
+      "total": 2,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Dirección de Operaciones y Proyectos",
+      "ciclo": "Nivel 6",
+      "empleados": 8,
+      "total": 8,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Gestión de Ingeniería de la Construcción",
+      "ciclo": "Nivel 1",
+      "empleados": 26,
+      "total": 28,
+      "score": 92.86
+    },
+    {
+      "carrera": "Maestría en Gestión de la Innovación",
+      "ciclo": "Nivel 1",
+      "empleados": 21,
+      "total": 21,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Gestión de la Innovación",
+      "ciclo": "Nivel 4",
+      "empleados": 12,
+      "total": 13,
+      "score": 92.31
+    },
+    {
+      "carrera": "Maestría en Gestión de la Innovación",
+      "ciclo": "Nivel 6",
+      "empleados": 6,
+      "total": 7,
+      "score": 85.71
+    },
+    {
+      "carrera": "Maestría en Gestión de las Ciudades",
+      "ciclo": "Nivel 2",
+      "empleados": 26,
+      "total": 27,
+      "score": 96.3
+    },
+    {
+      "carrera": "Maestría en Gestión de las Ciudades",
+      "ciclo": "Nivel 4",
+      "empleados": 15,
+      "total": 15,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Gestión de las Ciudades",
+      "ciclo": "Nivel 6",
+      "empleados": 7,
+      "total": 7,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Liderazgo Positivo y Gestión del Talento",
+      "ciclo": "Nivel 1",
+      "empleados": 8,
+      "total": 9,
+      "score": 88.89
+    },
+    {
+      "carrera": "Maestría en Liderazgo Positivo y Gestión del Talento",
+      "ciclo": "Nivel 2",
+      "empleados": 6,
+      "total": 6,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Liderazgo Positivo y Gestión del Talento",
+      "ciclo": "Nivel 3",
+      "empleados": 1,
+      "total": 1,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Marketing y Gestión Comercial",
+      "ciclo": "Nivel 1",
+      "empleados": 20,
+      "total": 20,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Marketing y Gestión Comercial",
+      "ciclo": "Nivel 4",
+      "empleados": 16,
+      "total": 16,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Marketing y Gestión Comercial",
+      "ciclo": "Nivel 5",
+      "empleados": 3,
+      "total": 3,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "ciclo": "Nivel 1",
+      "empleados": 18,
+      "total": 18,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "ciclo": "Nivel 2",
+      "empleados": 19,
+      "total": 20,
+      "score": 95.0
+    },
+    {
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "ciclo": "Nivel 3",
+      "empleados": 10,
+      "total": 10,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "ciclo": "Nivel 4",
+      "empleados": 24,
+      "total": 25,
+      "score": 96.0
+    },
+    {
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "ciclo": "Nivel 5",
+      "empleados": 1,
+      "total": 1,
+      "score": 100.0
+    },
+    {
+      "carrera": "Maestría en Tributación y Política Fiscal",
+      "ciclo": "Nivel 6",
+      "empleados": 5,
+      "total": 5,
+      "score": 100.0
+    }
   ]
 }

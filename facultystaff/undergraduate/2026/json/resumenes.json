@@ -717,5 +717,7 @@
     }
   ],
   "nps_ciclo_carrera": [],
-  "csat_ciclo_carrera": []
+  "csat_ciclo_carrera": [],
+  "empleabilidad_carrera": [],
+  "empleabilidad_ciclo_carrera": []
 }

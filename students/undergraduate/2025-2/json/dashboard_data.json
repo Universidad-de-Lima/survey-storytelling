@@ -25,6 +25,14 @@
       "t2b_pct": 69.06,
       "top3_pct": 96.97,
       "ponderado": 81.22061030515259
+    },
+    "grupos": {
+      "estudios_generales": {
+        "etiqueta": "Satisfacción Estudios Generales",
+        "score": 98.8,
+        "positivas": 493,
+        "total": 499
+      }
     }
   },
   "hallazgos": {
@@ -76,7 +84,7 @@
   },
   "_export": {
     "nombre_encuesta": "encuesta_de_satisfacción_estudiantil_pregrado_2025_2",
-    "fecha_generacion": "2026-12-02"
+    "fecha_generacion": "2026-12-05"
   },
   "preguntas": [
     {

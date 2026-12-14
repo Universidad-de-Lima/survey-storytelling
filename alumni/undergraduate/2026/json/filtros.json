@@ -346,8 +346,7 @@
     "Facultad de Derecho",
     "Facultad de Economía",
     "Facultad de Ingeniería",
-    "Facultad de Psicología",
-    "Otra"
+    "Facultad de Psicología"
   ],
   "carreras": [
     "Administración",
@@ -369,6 +368,7 @@
     "Facultad de Ingeniería": [
       "Ingeniería Civil",
       "Ingeniería Industrial",
+      "Ingeniería Metalúrgica",
       "Ingeniería de Sistemas"
     ],
     "Facultad de Derecho": [
@@ -391,9 +391,6 @@
     ],
     "Facultad de Economía": [
       "Economía"
-    ],
-    "Otra": [
-      "Ingeniería Metalúrgica"
     ]
   },
   "campos_control": [

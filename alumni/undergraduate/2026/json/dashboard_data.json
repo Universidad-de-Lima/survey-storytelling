@@ -1,40 +1,40 @@
 {
   "version": "2.1",
   "resumen": {
-    "encuestas": 1122,
+    "encuestas": 1215,
     "carreras": 13,
-    "facultades": 8,
+    "facultades": 7,
     "fecha_inicio": "2026-11-16",
-    "fecha_fin": "2026-12-01",
-    "dias": 15,
-    "dias_recoleccion": 15,
+    "fecha_fin": "2026-12-12",
+    "dias": 26,
+    "dias_recoleccion": 26,
     "año": 2026,
     "periodo": "2026",
     "nps": {
-      "score": 68.89,
-      "promotores": 849,
-      "pasivos": 197,
-      "detractores": 76,
-      "total": 1122
+      "score": 67.49,
+      "promotores": 908,
+      "pasivos": 219,
+      "detractores": 88,
+      "total": 1215
     },
     "csat": {
-      "score": 96.17,
-      "t3b": 1079,
-      "total": 1122,
-      "t2b": 894,
-      "t2b_pct": 79.68,
-      "top3_pct": 96.17,
-      "ponderado": 84.90196078431373
+      "score": 95.97,
+      "t3b": 1166,
+      "total": 1215,
+      "t2b": 958,
+      "t2b_pct": 78.85,
+      "top3_pct": 95.97,
+      "ponderado": 84.5432098765432
     },
     "empleabilidad": {
-      "score": 90.91,
-      "empleados": 1020,
-      "total": 1122
+      "score": 91.03,
+      "empleados": 1106,
+      "total": 1215
     }
   },
   "hallazgos": {
     "csat_pct": 96,
-    "nps_score": 69,
+    "nps_score": 67,
     "nps_tipo": "Excelente",
     "nps_etapas": {},
     "tendencia": "se mantiene",
@@ -42,42 +42,42 @@
     "top_dimensiones": [
       {
         "name": "Aulas de clase",
-        "score": 97.86
+        "score": 97.78
       },
       {
-        "name": "Transmisión de conocimientos",
-        "score": 96.97
+        "name": "Ambientes y salas de estudio",
+        "score": 96.9
       }
     ],
     "top_facultades": [
       {
         "name": "Facultad de Ciencias Empresariales",
-        "score": 98.26
+        "score": 98.4
       },
       {
         "name": "Facultad de Ingeniería",
-        "score": 97.58
+        "score": 97.36
       }
     ]
   },
   "nps": {
-    "promotores": 849,
-    "pasivos": 197,
-    "detractores": 76,
-    "score": 68.89
+    "promotores": 908,
+    "pasivos": 219,
+    "detractores": 88,
+    "score": 67.49
   },
   "csat": {
-    "Totalmente satisfecho": 557,
-    "Muy satisfecho": 337,
-    "Satisfecho": 185,
-    "Insatisfecho": 32,
+    "Totalmente satisfecho": 593,
+    "Muy satisfecho": 365,
+    "Satisfecho": 208,
+    "Insatisfecho": 38,
     "Totalmente insatisfecho": 11,
     "No utilizo": 0,
     "No conozco": 0
   },
   "_export": {
     "nombre_encuesta": "encuesta_de_satisfacción_egresados_pregrado_2026",
-    "fecha_generacion": "2026-12-02"
+    "fecha_generacion": "2026-12-12"
   },
   "preguntas": [
     {

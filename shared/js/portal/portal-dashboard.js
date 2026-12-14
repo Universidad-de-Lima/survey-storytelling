@@ -117,12 +117,19 @@
     const porFase = {};
     (mediciones || []).forEach(function (m) { porFase[m.faseId] = m; });
 
+    // Un ítem cuya página está en construcción en ESTA página no enseña su medición: el aro
+    // va en gris, como el de un ítem sin datos. La regla es la misma que usa el menú.
+    const disponibleEnEstaPagina = function (faseId) {
+      const fn = window.__esFaseDeDashboard;
+      return typeof fn === 'function' ? !!fn(faseId) : true;
+    };
+
     const secciones = GRUPOS_ANILLOS.map(function (grupo) {
       const delGrupo = (fases || []).filter(function (p) { return !p.optional && p.grupo === grupo; });
       if (!delGrupo.length) return '';
       return '<div class="ring-grupo">' + _core.esc(grupo) + '</div>' +
         '<div class="ring-grid">' + delGrupo.map(function (p) {
-          return anilloDeEncuesta(p, porFase[p.id]);
+          return anilloDeEncuesta(p, disponibleEnEstaPagina(p.id) ? porFase[p.id] : null);
         }).join('') + '</div>';
     }).join('');
 
@@ -183,19 +190,36 @@
     const singularPlural = function (n, uno, varios) { return Number(n) === 1 ? uno : varios; };
     const unidad = (_data && _data.unidad) ? _data.unidad()
       : { singular: declaraPrograma ? 'programa' : 'carrera', plural: declaraPrograma ? 'programas' : 'carreras' };
-    const carreras = resumen.carreras != null
-      ? fmtNum(resumen.carreras, 0) + ' ' + singularPlural(resumen.carreras, unidad.singular, unidad.plural)
-      : '';
-    const facultades = (!declaraPrograma && resumen.facultades)
-      ? fmtNum(resumen.facultades, 0) + ' ' + (function () {
-          // Docentes Pregrado tiene 7 facultades y, además, el Programa de Estudios Generales:
-          // contarlas como «8 facultades» sería falso, así que se rotula «unidades académicas».
-          const lista = (D.filtros && D.filtros.facultades) || [];
-          const hayPrograma = lista.some(function (f) { return !/^Facultad\b/i.test(String(f)); });
-          return hayPrograma
-            ? singularPlural(resumen.facultades, 'unidad académica', 'unidades académicas')
-            : singularPlural(resumen.facultades, 'facultad', 'facultades');
-        })()
+    // El Programa de Estudios Generales no es una carrera ni una facultad: en las encuestas
+    // El Programa de Estudios Generales no es una carrera ni una facultad: en las encuestas
+    // que lo incluyen se cuenta aparte y las otras dos cifras se descuentan, para no publicar
+    // El Programa de Estudios Generales no es una carrera ni una facultad: cuando el catálogo
+    // lo trae como una más (Docentes Pregrado) se cuenta aparte y se descuenta de las otras dos
+    // cifras. Se decide por los datos, no por el número del ítem: en Personal No Docente hay una
+    // dependencia que se llama igual y ahí NO se separa.
+    const esElPrograma = function (v) { return /estudios generales/i.test(String(v)); };
+    const listaCarreras = (D.filtros && D.filtros.carreras) || [];
+    const listaFacultades = (D.filtros && D.filtros.facultades) || [];
+    const programaEnFacultades = listaFacultades.some(esElPrograma);
+    const hayGrupoPrograma = !!((resumen.grupos || {}).estudios_generales);
+    const separaPrograma = programaEnFacultades;
+    const hayPrograma = programaEnFacultades || hayGrupoPrograma;
+
+    // Las cifras se cuentan, no se escriben: si el año trae 12, 14 o 15 carreras, se refleja.
+    const totalCarreras = separaPrograma
+      ? listaCarreras.filter(function (v) { return !esElPrograma(v); }).length
+      : resumen.carreras;
+    const totalFacultades = separaPrograma
+      ? listaFacultades.filter(function (v) { return !esElPrograma(v); }).length
+      : resumen.facultades;
+
+    const rotuloCarrera = hayPrograma && !declaraPrograma
+      ? singularPlural(totalCarreras, 'carrera', 'carreras')
+      : singularPlural(totalCarreras, unidad.singular, unidad.plural);
+    const carreras = totalCarreras != null ? fmtNum(totalCarreras, 0) + ' ' + rotuloCarrera : '';
+    const programas = hayPrograma ? '1 programa' : '';
+    const facultades = (!declaraPrograma && totalFacultades)
+      ? fmtNum(totalFacultades, 0) + ' ' + singularPlural(totalFacultades, 'facultad', 'facultades')
       : '';
 
     // Fecha del JSON del periodo (resumen.fecha_fin); sin fallback hardcodeado
@@ -259,6 +283,7 @@
       '</span>' +
       (encuestados ? '<span class="item">' + svg('users', 12) + encuestados + '</span>' : '') +
       (carreras ? '<span class="item">' + svg('graduation-cap', 12) + carreras + '</span>' : '') +
+      (programas ? '<span class="item">' + svg('book-open', 12) + programas + '</span>' : '') +
       (facultades ? '<span class="item">' + svg('landmark', 12) + facultades + '</span>' : '') +
       sizeItem +
       fechaItem +

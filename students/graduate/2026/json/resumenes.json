@@ -651,5 +651,92 @@
     }
   ],
   "nps_ciclo_carrera": [],
-  "csat_ciclo_carrera": []
+  "csat_ciclo_carrera": [],
+  "empleabilidad_carrera": [
+    {
+      "carrera": "Administración",
+      "facultad": "Facultad de Ciencias Empresariales",
+      "empleados": 116,
+      "total": 127,
+      "score": 91.34
+    },
+    {
+      "carrera": "Arquitectura",
+      "facultad": "Facultad de Arquitectura",
+      "empleados": 35,
+      "total": 51,
+      "score": 68.63
+    },
+    {
+      "carrera": "Comunicación",
+      "facultad": "Facultad de Comunicación",
+      "empleados": 202,
+      "total": 241,
+      "score": 83.82
+    },
+    {
+      "carrera": "Contabilidad y Finanzas",
+      "facultad": "Facultad de Ciencias Empresariales",
+      "empleados": 22,
+      "total": 23,
+      "score": 95.65
+    },
+    {
+      "carrera": "Derecho",
+      "facultad": "Facultad de Derecho",
+      "empleados": 62,
+      "total": 74,
+      "score": 83.78
+    },
+    {
+      "carrera": "Economía",
+      "facultad": "Facultad de Economía",
+      "empleados": 29,
+      "total": 31,
+      "score": 93.55
+    },
+    {
+      "carrera": "Ingeniería Civil",
+      "facultad": "Facultad de Ingeniería",
+      "empleados": 28,
+      "total": 33,
+      "score": 84.85
+    },
+    {
+      "carrera": "Ingeniería Industrial",
+      "facultad": "Facultad de Ingeniería",
+      "empleados": 199,
+      "total": 213,
+      "score": 93.43
+    },
+    {
+      "carrera": "Ingeniería de Sistemas",
+      "facultad": "Facultad de Ingeniería",
+      "empleados": 40,
+      "total": 45,
+      "score": 88.89
+    },
+    {
+      "carrera": "Marketing",
+      "facultad": "Facultad de Ciencias Empresariales",
+      "empleados": 20,
+      "total": 21,
+      "score": 95.24
+    },
+    {
+      "carrera": "Negocios Internacionales",
+      "facultad": "Facultad de Ciencias Empresariales",
+      "empleados": 67,
+      "total": 69,
+      "score": 97.1
+    },
+    {
+      "carrera": "Psicología",
+      "facultad": "Facultad de Psicología",
+      "empleados": 50,
+      "total": 63,
+      "score": 79.37
+    }
+  ],
+  "empleabilidad_ciclo_carrera": []
 }

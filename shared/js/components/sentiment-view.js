@@ -67,6 +67,33 @@ window.SurveySentimentView = (() => {
     }
   }
 
+  /** Llena Dependencia y Carrera con lo que traen los comentarios visibles.
+   *  La segunda se limita a la dependencia elegida, para no ofrecer combinaciones vacías. */
+  /** El filtro de la primera columna de la tabla (Carrera, Programa o Dependencia).
+   *  Los valores salen de los comentarios visibles: así nunca ofrece uno vacío. */
+  function populateExploradorUnidad(comentarios) {
+    const sel = $('explorador-unidad');
+    if (!sel) return;
+    const limpio = (v) => (v == null ? '' : String(v).trim());
+    const actual = sel.value;
+    const valores = [...new Set(comentarios.map(c => limpio(c.carrera)))].filter(Boolean).sort((a, b) => a.localeCompare(b, 'es'));
+
+    const textoVacio = sel.getAttribute('data-vacio') || 'Todos';
+    sel.innerHTML = '<option value="">' + textoVacio + '</option>';
+    valores.forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v;
+      opt.textContent = v;
+      sel.appendChild(opt);
+    });
+    if (valores.includes(actual)) sel.value = actual;
+
+    const grupo = $('explorador-unidad-grupo');
+    if (grupo) grupo.hidden = !valores.length;
+    if (sel.__custom) sel.__custom.update();
+  }
+
+
   function resetExploradorFilters() {
     const searchInput = $('explorador-search');
     if (searchInput) searchInput.value = '';
@@ -81,6 +108,11 @@ window.SurveySentimentView = (() => {
     if (sentSelect) {
       sentSelect.value = '';
       if (sentSelect.__custom) sentSelect.__custom.update();
+    const unidadSelect = $('explorador-unidad');
+    if (unidadSelect) {
+      unidadSelect.value = '';
+      if (unidadSelect.__custom) unidadSelect.__custom.update();
+    }
     }
     
     applyExploradorFilters();
@@ -102,6 +134,7 @@ window.SurveySentimentView = (() => {
     const searchVal = normalizarParaBuscar($('explorador-search')?.value);
     const catVal = $('explorador-categoria')?.value || '';
     const sentVal = $('explorador-sentimiento')?.value || '';
+    const unidadVal = $('explorador-unidad')?.value || '';
 
     // First, apply the independent business filters for this specific block
     const baseComments = getFilteredSubset('cuali');
@@ -112,6 +145,7 @@ window.SurveySentimentView = (() => {
       // antes usaba `categoria`, que en estos datos es el tema fino.
       const itemParent = c.categoria_padre || c.categoria;
       if (catVal && itemParent !== catVal) return false;
+        if (unidadVal && String(c.carrera || '').trim() !== unidadVal) return false;
       if (sentVal && c.sentimiento !== sentVal) return false;
 
       if (searchVal) {
@@ -291,6 +325,13 @@ window.SurveySentimentView = (() => {
       sentSelect.__custom = _cs.create(sentSelect, () => {
         applyExploradorFilters();
       });
+
+    const unidadSelect = $('explorador-unidad');
+    if (unidadSelect && !unidadSelect.__custom && _cs) {
+      unidadSelect.__custom = _cs.create(unidadSelect, () => {
+        applyExploradorFilters();
+      });
+    }
     }
 
 
@@ -322,6 +363,7 @@ window.SurveySentimentView = (() => {
   function getFilteredSubset(prefix) {
     if (!state.originalComments) return [];
     let filtroFac = $(`srv-fac-${prefix}`)?.value || '';
+    const filtroGrado = $(`srv-grado-${prefix}`)?.value || '';
     let filtroCar = $(`srv-car-${prefix}`)?.value || '';
     const filtroCiclo = _dh.getSelectedValues($(`srv-ciclo-${prefix}`)) || '';
     
@@ -331,6 +373,8 @@ window.SurveySentimentView = (() => {
 
     return state.originalComments.filter(c => {
       if (filtroCar && c.carrera !== filtroCar) return false;
+      if (!filtroCar && filtroGrado && window.SurveyPortalData
+        && window.SurveyPortalData.gradoDePrograma(c.carrera) !== filtroGrado) return false;
       if (filtroFac) {
         // «Estudios Generales» solo actúa como pseudo-filtro por ciclo en las encuestas que
         // tienen ciclo; en Docentes Pregrado es un grupo real de docentes.
@@ -374,6 +418,7 @@ window.SurveySentimentView = (() => {
   function updateDetalle() {
     const subset = getFilteredSubset('cuali');
     populateExploradorTopicsDropdown(subset);
+      populateExploradorUnidad(subset);
     setupExploradorListeners();
     applyExploradorFilters();
   }

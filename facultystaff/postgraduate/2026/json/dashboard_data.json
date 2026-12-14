@@ -25,6 +25,20 @@
       "t2b_pct": 97.87,
       "top3_pct": 99.29,
       "ponderado": 92.9078014184397
+    },
+    "grupos": {
+      "maestrias": {
+        "etiqueta": "Satisfacción Maestrías",
+        "score": 97.6,
+        "positivas": 122,
+        "total": 125
+      },
+      "doctorados": {
+        "etiqueta": "Satisfacción Doctorados",
+        "score": 100.0,
+        "positivas": 16,
+        "total": 16
+      }
     }
   },
   "hallazgos": {
@@ -63,7 +77,7 @@
   },
   "_export": {
     "nombre_encuesta": "encuesta_de_satisfacción_docente_escuela_de_posgrado_2026",
-    "fecha_generacion": "2026-12-02"
+    "fecha_generacion": "2026-12-05"
   },
   "preguntas": [
     {

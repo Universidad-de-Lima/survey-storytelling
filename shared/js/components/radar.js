@@ -432,7 +432,9 @@
     const rawCic = g ? g.ciclos : '';
     const ciclos = (Array.isArray(rawCic) && rawCic.length) ? rawCic : '';
     const D = _data.getSurveyData();
-    const filtered = _data.filtrarDatos(D.dimensiones_raw, fac, car, ciclos);
+    const grado = g ? g.grado : '';
+    const programas = car || (_data.programasDelGrado ? _data.programasDelGrado(grado) : null);
+    const filtered = _data.filtrarDatos(D.dimensiones_raw, fac, programas, ciclos);
     radarRender({
       svgId: 'radar-chart',
       filteredDimensions: filtered,

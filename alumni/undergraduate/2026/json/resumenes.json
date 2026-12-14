@@ -343,19 +343,19 @@
       "facultad": "Facultad de Arquitectura",
       "carrera": "Arquitectura",
       "ciclo": "NA",
-      "total": 30
+      "total": 31
     },
     {
       "facultad": "Facultad de Ciencias Empresariales",
       "carrera": "Administración",
       "ciclo": "NA",
-      "total": 152
+      "total": 162
     },
     {
       "facultad": "Facultad de Ciencias Empresariales",
       "carrera": "Contabilidad y Finanzas",
       "ciclo": "NA",
-      "total": 41
+      "total": 48
     },
     {
       "facultad": "Facultad de Ciencias Empresariales",
@@ -367,80 +367,80 @@
       "facultad": "Facultad de Ciencias Empresariales",
       "carrera": "Negocios Internacionales",
       "ciclo": "NA",
-      "total": 21
+      "total": 24
     },
     {
       "facultad": "Facultad de Comunicación",
       "carrera": "Comunicación",
       "ciclo": "NA",
-      "total": 206
+      "total": 231
     },
     {
       "facultad": "Facultad de Derecho",
       "carrera": "Derecho",
       "ciclo": "NA",
-      "total": 170
+      "total": 179
     },
     {
       "facultad": "Facultad de Economía",
       "carrera": "Economía",
       "ciclo": "NA",
-      "total": 61
+      "total": 67
     },
     {
       "facultad": "Facultad de Ingeniería",
       "carrera": "Ingeniería Civil",
       "ciclo": "NA",
-      "total": 18
+      "total": 21
     },
     {
       "facultad": "Facultad de Ingeniería",
       "carrera": "Ingeniería Industrial",
       "ciclo": "NA",
-      "total": 288
+      "total": 307
+    },
+    {
+      "facultad": "Facultad de Ingeniería",
+      "carrera": "Ingeniería Metalúrgica",
+      "ciclo": "NA",
+      "total": 17
     },
     {
       "facultad": "Facultad de Ingeniería",
       "carrera": "Ingeniería de Sistemas",
       "ciclo": "NA",
-      "total": 66
+      "total": 71
     },
     {
       "facultad": "Facultad de Psicología",
       "carrera": "Psicología",
       "ciclo": "NA",
-      "total": 37
-    },
-    {
-      "facultad": "Otra",
-      "carrera": "Ingeniería Metalúrgica",
-      "ciclo": "NA",
-      "total": 16
+      "total": 41
     }
   ],
   "nps_carrera": [
     {
       "carrera": "Arquitectura",
-      "promotores": 21,
+      "promotores": 22,
       "pasivos": 5,
       "detractores": 4,
-      "score": 56.67,
+      "score": 58.06,
       "facultad": "Facultad de Arquitectura"
     },
     {
       "carrera": "Administración",
-      "promotores": 127,
-      "pasivos": 20,
+      "promotores": 136,
+      "pasivos": 21,
       "detractores": 5,
-      "score": 80.26,
+      "score": 80.86,
       "facultad": "Facultad de Ciencias Empresariales"
     },
     {
       "carrera": "Contabilidad y Finanzas",
-      "promotores": 33,
-      "pasivos": 6,
+      "promotores": 38,
+      "pasivos": 8,
       "detractores": 2,
-      "score": 75.61,
+      "score": 75.0,
       "facultad": "Facultad de Ciencias Empresariales"
     },
     {
@@ -453,120 +453,120 @@
     },
     {
       "carrera": "Negocios Internacionales",
-      "promotores": 17,
+      "promotores": 20,
       "pasivos": 2,
       "detractores": 2,
-      "score": 71.43,
+      "score": 75.0,
       "facultad": "Facultad de Ciencias Empresariales"
     },
     {
       "carrera": "Comunicación",
-      "promotores": 134,
-      "pasivos": 45,
-      "detractores": 27,
-      "score": 51.94,
+      "promotores": 148,
+      "pasivos": 50,
+      "detractores": 33,
+      "score": 49.78,
       "facultad": "Facultad de Comunicación"
     },
     {
       "carrera": "Derecho",
-      "promotores": 123,
-      "pasivos": 37,
-      "detractores": 10,
-      "score": 66.47,
+      "promotores": 125,
+      "pasivos": 41,
+      "detractores": 13,
+      "score": 62.57,
       "facultad": "Facultad de Derecho"
     },
     {
       "carrera": "Economía",
-      "promotores": 44,
-      "pasivos": 10,
+      "promotores": 48,
+      "pasivos": 12,
       "detractores": 7,
-      "score": 60.66,
+      "score": 61.19,
       "facultad": "Facultad de Economía"
     },
     {
       "carrera": "Ingeniería Civil",
-      "promotores": 16,
-      "pasivos": 2,
+      "promotores": 18,
+      "pasivos": 3,
       "detractores": 0,
-      "score": 88.89,
+      "score": 85.71,
       "facultad": "Facultad de Ingeniería"
     },
     {
       "carrera": "Ingeniería Industrial",
-      "promotores": 232,
-      "pasivos": 44,
-      "detractores": 12,
-      "score": 76.39,
+      "promotores": 245,
+      "pasivos": 49,
+      "detractores": 13,
+      "score": 75.57,
       "facultad": "Facultad de Ingeniería"
-    },
-    {
-      "carrera": "Ingeniería de Sistemas",
-      "promotores": 46,
-      "pasivos": 17,
-      "detractores": 3,
-      "score": 65.15,
-      "facultad": "Facultad de Ingeniería"
-    },
-    {
-      "carrera": "Psicología",
-      "promotores": 27,
-      "pasivos": 7,
-      "detractores": 3,
-      "score": 64.86,
-      "facultad": "Facultad de Psicología"
     },
     {
       "carrera": "Ingeniería Metalúrgica",
       "promotores": 13,
-      "pasivos": 2,
+      "pasivos": 3,
       "detractores": 1,
-      "score": 75.0,
-      "facultad": "Otra"
+      "score": 70.59,
+      "facultad": "Facultad de Ingeniería"
+    },
+    {
+      "carrera": "Ingeniería de Sistemas",
+      "promotores": 50,
+      "pasivos": 18,
+      "detractores": 3,
+      "score": 66.2,
+      "facultad": "Facultad de Ingeniería"
+    },
+    {
+      "carrera": "Psicología",
+      "promotores": 29,
+      "pasivos": 7,
+      "detractores": 5,
+      "score": 58.54,
+      "facultad": "Facultad de Psicología"
     }
   ],
   "csat_carrera": [
     {
       "carrera": "Administración",
       "facultad": "Facultad de Ciencias Empresariales",
-      "Totalmente satisfecho": 80,
-      "Muy satisfecho": 50,
-      "Satisfecho": 19,
+      "Totalmente satisfecho": 85,
+      "Muy satisfecho": 54,
+      "Satisfecho": 20,
       "Insatisfecho": 1,
       "Totalmente insatisfecho": 2,
       "No utilizo": 0,
       "No conozco": 0,
-      "score": 98.03
+      "score": 98.15
     },
     {
       "carrera": "Arquitectura",
       "facultad": "Facultad de Arquitectura",
-      "Totalmente satisfecho": 14,
+      "Totalmente satisfecho": 15,
       "Muy satisfecho": 7,
       "Satisfecho": 8,
       "Insatisfecho": 1,
       "Totalmente insatisfecho": 0,
       "No utilizo": 0,
       "No conozco": 0,
-      "score": 96.67
+      "score": 96.77
     },
     {
       "carrera": "Comunicación",
       "facultad": "Facultad de Comunicación",
-      "Totalmente satisfecho": 82,
-      "Muy satisfecho": 58,
-      "Satisfecho": 49,
-      "Insatisfecho": 13,
+      "Totalmente satisfecho": 90,
+      "Muy satisfecho": 63,
+      "Satisfecho": 58,
+      "Insatisfecho": 16,
       "Totalmente insatisfecho": 4,
       "No utilizo": 0,
       "No conozco": 0,
-      "score": 91.75
+      "score": 91.34
     },
     {
       "carrera": "Contabilidad y Finanzas",
       "facultad": "Facultad de Ciencias Empresariales",
-      "Totalmente satisfecho": 25,
-      "Muy satisfecho": 11,
-      "Satisfecho": 5,
+      "Totalmente satisfecho": 28,
+      "Muy satisfecho": 12,
+      "Satisfecho": 8,
       "Insatisfecho": 0,
       "Totalmente insatisfecho": 0,
       "No utilizo": 0,
@@ -576,32 +576,32 @@
     {
       "carrera": "Derecho",
       "facultad": "Facultad de Derecho",
-      "Totalmente satisfecho": 82,
-      "Muy satisfecho": 49,
-      "Satisfecho": 34,
+      "Totalmente satisfecho": 83,
+      "Muy satisfecho": 52,
+      "Satisfecho": 39,
       "Insatisfecho": 4,
       "Totalmente insatisfecho": 1,
       "No utilizo": 0,
       "No conozco": 0,
-      "score": 97.06
+      "score": 97.21
     },
     {
       "carrera": "Economía",
       "facultad": "Facultad de Economía",
-      "Totalmente satisfecho": 21,
-      "Muy satisfecho": 22,
-      "Satisfecho": 14,
+      "Totalmente satisfecho": 23,
+      "Muy satisfecho": 24,
+      "Satisfecho": 16,
       "Insatisfecho": 3,
       "Totalmente insatisfecho": 1,
       "No utilizo": 0,
       "No conozco": 0,
-      "score": 93.44
+      "score": 94.03
     },
     {
       "carrera": "Ingeniería Civil",
       "facultad": "Facultad de Ingeniería",
-      "Totalmente satisfecho": 13,
-      "Muy satisfecho": 4,
+      "Totalmente satisfecho": 14,
+      "Muy satisfecho": 6,
       "Satisfecho": 1,
       "Insatisfecho": 0,
       "Totalmente insatisfecho": 0,
@@ -612,38 +612,38 @@
     {
       "carrera": "Ingeniería Industrial",
       "facultad": "Facultad de Ingeniería",
-      "Totalmente satisfecho": 153,
-      "Muy satisfecho": 94,
-      "Satisfecho": 34,
-      "Insatisfecho": 6,
+      "Totalmente satisfecho": 161,
+      "Muy satisfecho": 102,
+      "Satisfecho": 36,
+      "Insatisfecho": 7,
       "Totalmente insatisfecho": 1,
       "No utilizo": 0,
       "No conozco": 0,
-      "score": 97.57
+      "score": 97.39
     },
     {
       "carrera": "Ingeniería Metalúrgica",
-      "facultad": "Otra",
+      "facultad": "Facultad de Ingeniería",
       "Totalmente satisfecho": 9,
-      "Muy satisfecho": 2,
+      "Muy satisfecho": 3,
       "Satisfecho": 4,
       "Insatisfecho": 1,
       "Totalmente insatisfecho": 0,
       "No utilizo": 0,
       "No conozco": 0,
-      "score": 93.75
+      "score": 94.12
     },
     {
       "carrera": "Ingeniería de Sistemas",
       "facultad": "Facultad de Ingeniería",
-      "Totalmente satisfecho": 36,
-      "Muy satisfecho": 18,
-      "Satisfecho": 10,
+      "Totalmente satisfecho": 38,
+      "Muy satisfecho": 20,
+      "Satisfecho": 11,
       "Insatisfecho": 1,
       "Totalmente insatisfecho": 1,
       "No utilizo": 0,
       "No conozco": 0,
-      "score": 96.97
+      "score": 97.18
     },
     {
       "carrera": "Marketing",
@@ -660,28 +660,122 @@
     {
       "carrera": "Negocios Internacionales",
       "facultad": "Facultad de Ciencias Empresariales",
-      "Totalmente satisfecho": 11,
+      "Totalmente satisfecho": 14,
       "Muy satisfecho": 6,
       "Satisfecho": 3,
       "Insatisfecho": 0,
       "Totalmente insatisfecho": 1,
       "No utilizo": 0,
       "No conozco": 0,
-      "score": 95.24
+      "score": 95.83
     },
     {
       "carrera": "Psicología",
       "facultad": "Facultad de Psicología",
-      "Totalmente satisfecho": 22,
+      "Totalmente satisfecho": 24,
       "Muy satisfecho": 10,
       "Satisfecho": 3,
-      "Insatisfecho": 2,
+      "Insatisfecho": 4,
       "Totalmente insatisfecho": 0,
       "No utilizo": 0,
       "No conozco": 0,
-      "score": 94.59
+      "score": 90.24
     }
   ],
   "nps_ciclo_carrera": [],
-  "csat_ciclo_carrera": []
+  "csat_ciclo_carrera": [],
+  "empleabilidad_carrera": [
+    {
+      "carrera": "Administración",
+      "facultad": "Facultad de Ciencias Empresariales",
+      "empleados": 142,
+      "total": 162,
+      "score": 87.65
+    },
+    {
+      "carrera": "Arquitectura",
+      "facultad": "Facultad de Arquitectura",
+      "empleados": 30,
+      "total": 31,
+      "score": 96.77
+    },
+    {
+      "carrera": "Comunicación",
+      "facultad": "Facultad de Comunicación",
+      "empleados": 199,
+      "total": 231,
+      "score": 86.15
+    },
+    {
+      "carrera": "Contabilidad y Finanzas",
+      "facultad": "Facultad de Ciencias Empresariales",
+      "empleados": 42,
+      "total": 48,
+      "score": 87.5
+    },
+    {
+      "carrera": "Derecho",
+      "facultad": "Facultad de Derecho",
+      "empleados": 165,
+      "total": 179,
+      "score": 92.18
+    },
+    {
+      "carrera": "Economía",
+      "facultad": "Facultad de Economía",
+      "empleados": 64,
+      "total": 67,
+      "score": 95.52
+    },
+    {
+      "carrera": "Ingeniería Civil",
+      "facultad": "Facultad de Ingeniería",
+      "empleados": 21,
+      "total": 21,
+      "score": 100.0
+    },
+    {
+      "carrera": "Ingeniería Industrial",
+      "facultad": "Facultad de Ingeniería",
+      "empleados": 287,
+      "total": 307,
+      "score": 93.49
+    },
+    {
+      "carrera": "Ingeniería Metalúrgica",
+      "facultad": "Facultad de Ingeniería",
+      "empleados": 17,
+      "total": 17,
+      "score": 100.0
+    },
+    {
+      "carrera": "Ingeniería de Sistemas",
+      "facultad": "Facultad de Ingeniería",
+      "empleados": 63,
+      "total": 71,
+      "score": 88.73
+    },
+    {
+      "carrera": "Marketing",
+      "facultad": "Facultad de Ciencias Empresariales",
+      "empleados": 16,
+      "total": 16,
+      "score": 100.0
+    },
+    {
+      "carrera": "Negocios Internacionales",
+      "facultad": "Facultad de Ciencias Empresariales",
+      "empleados": 21,
+      "total": 24,
+      "score": 87.5
+    },
+    {
+      "carrera": "Psicología",
+      "facultad": "Facultad de Psicología",
+      "empleados": 39,
+      "total": 41,
+      "score": 95.12
+    }
+  ],
+  "empleabilidad_ciclo_carrera": []
 }

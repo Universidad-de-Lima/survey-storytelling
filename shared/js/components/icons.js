@@ -58,6 +58,26 @@ const ICONS = {
   'dictating': '<circle cx="12" cy="4" r="2.5"/><path d="M12 7v5"/><rect x="7" y="12" width="10" height="2.5" rx="1"/><path d="M5 15h14v2.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/>',
   'marker': '<path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>',
   calendar: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+  // ── Dirección de la tendencia (tarjetas KPI) ──
+  // El icono dice cómo va la tarjeta contra el periodo anterior; sin comparación o sin
+  // variación se usa check-circle.
+  'trending-down': '<polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/>',
+  'bar-chart-up': '<line x1="6" x2="6" y1="20" y2="16"/><line x1="12" x2="12" y1="20" y2="12"/><line x1="18" x2="18" y1="20" y2="5"/>',
+  'bar-chart-down': '<line x1="6" x2="6" y1="20" y2="5"/><line x1="12" x2="12" y1="20" y2="12"/><line x1="18" x2="18" y1="20" y2="16"/>',
+  'gauge-right': '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+  'gauge-left': '<path d="m12 14-4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+  // Balanza con el fiel inclinado: el Promedio Ponderado.
+  'balance-up': '<path d="M12 4v17"/><path d="M8.5 21h7"/><path d="M3.5 10.5 20.5 5.5"/>' +
+    '<path d="M3.5 10.5 2.5 14"/><path d="M1 14a2 2 0 0 0 4 0"/>' +
+    '<path d="M20.5 5.5 19.5 9"/><path d="M18 9a2 2 0 0 0 4 0"/>',
+  'balance-down': '<path d="M12 4v17"/><path d="M8.5 21h7"/><path d="M3.5 5.5 20.5 10.5"/>' +
+    '<path d="M3.5 5.5 2.5 9"/><path d="M1 9a2 2 0 0 0 4 0"/>' +
+    '<path d="M20.5 10.5 19.5 14"/><path d="M18 14a2 2 0 0 0 4 0"/>',
+  // Maletín con flecha: el Índice de Empleabilidad.
+  'briefcase-up': '<rect width="20" height="13" x="2" y="8" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>' +
+    '<path d="M12 18v-6"/><path d="m9.5 14.5 2.5-2.5 2.5 2.5"/>',
+  'briefcase-down': '<rect width="20" height="13" x="2" y="8" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>' +
+    '<path d="M12 12v6"/><path d="m9.5 15.5 2.5 2.5 2.5-2.5"/>',
   landmark: '<line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>'
 };
 

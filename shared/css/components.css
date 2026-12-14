@@ -206,15 +206,18 @@
 .ring.pendiente .ring-tend {color: var(--ring-pendiente);}
 
 .ring-aro {position: relative;
-  width: 72px;
-  height: 72px;
+  /* El tamaño del aro vive en --lado-aro: el centro, su separación y la letra se calculan
+     con él, así el número y «NPS» no se apiñan cuando el anillo se achica. */
+  --lado-aro: 72px;
+  width: var(--lado-aro);
+  height: var(--lado-aro);
   margin: 0 auto 7px;
   border-radius: var(--radius-full);}
 
 .ring-aro.vacio {background: conic-gradient(var(--ring-vacio) 0 100%);}
 
 .ring-centro {position: absolute;
-  inset: 8px;
+  inset: calc(var(--lado-aro) * 0.11);
   background: var(--card, #fff);
   border-radius: var(--radius-full);
   display: flex;
@@ -222,19 +225,22 @@
   align-items: center;
   justify-content: center;}
 
-.ring-centro b {font-size: 11px;
+.ring-centro b {font-size: calc(var(--lado-aro) * 0.155);
   font-weight: var(--font-bold);
   line-height: 1;
   font-variant-numeric: tabular-nums;
-overflow-wrap: anywhere;}
+  /* El número no se parte nunca: antes «+66,32» se cortaba en dos líneas. */
+  white-space: nowrap;
+  overflow-wrap: normal;}
 
-.ring-centro i {line-height: 11px;
+.ring-centro i {line-height: 1;
   font-style: normal;
-  font-size: 11px;
+  font-size: calc(var(--lado-aro) * 0.135);
   text-transform: uppercase;
   letter-spacing: normal;
+  white-space: nowrap;
   color: var(--c, var(--muted-foreground, var(--gray-500)));
-  margin-top: 2px;}
+  margin-top: calc(var(--lado-aro) * 0.02);}
 
 .ring-nom {display: block;
   font-size: 11px;
@@ -399,14 +405,10 @@ body[data-portal-variant="publica"] #uploadBtn {display: none;}
 
 body[data-portal-variant="publica"] #uploadModalOverlay {display: none;}
 
-/* La tabla detallada pública no muestra Ponderado ni Categoría (columnas 5 y 6 del orden actual:
-   Dimensión · Respuestas · Nivel de Satisfacción · VS PROMEDIO · Ponderado · Categoría ·
-   Distribución); en Dirección y en la ficha se ven todas. Se ocultan aquí —y no reestructurando las
-   filas— para no romper los data-rotulo que añade el constructor. */
-body[data-portal-variant="publica"] #tabla-preguntas th:nth-child(5),
-body[data-portal-variant="publica"] #tabla-preguntas td:nth-child(5),
-body[data-portal-variant="publica"] #tabla-preguntas th:nth-child(6),
-body[data-portal-variant="publica"] #tabla-preguntas td:nth-child(6) {display: none;}
+/* La tabla detallada pública muestra todas sus columnas. Antes se ocultaban las posiciones 5 y 6
+   dando por hecho que el orden era Dimensión · Respuestas · Nivel · VS PROM · Ponderado · Categoría ·
+   Distribución; como el Ponderado ya no se dibuja en la portada, esa regla escondía Categoría y
+   Distribución. */
 
 .upload-modal-overlay {position: fixed;
   inset: 0;
@@ -1223,14 +1225,14 @@ body[data-portal-variant="publica"] #tabla-preguntas td:nth-child(6) {display: n
    1280×800, 209 px. Los recortes se hacen por ALTO de ventana (no por ancho) para
    no tocar la legibilidad del resto de vistas ni de la ficha. */
 @media (max-height: 950px) {
-  .ring-aro {width: 60px; height: 60px;}
+  .ring-aro {--lado-aro: 60px;}
   .ring-grid {gap: 12px 14px;}
   .ring-grupo {margin: 12px 0 8px; padding-bottom: 4px;}
   .ring-nom, .ring-per, .ring-tend {line-height: 14px;}
   }
 
 @media (max-height: 820px) {
-  .ring-aro {width: 48px; height: 48px;}
+  .ring-aro {--lado-aro: 48px;}
     .ring-grid {gap: 10px 12px;}
   .ring-grupo {margin: 10px 0 6px;}
 }
@@ -1570,6 +1572,8 @@ body[data-portal-variant="publica"] #tabla-preguntas td:nth-child(6) {display: n
 }
 
 .asistente-titulo {
+  line-height: 1.15;
+  white-space: normal;
   font-size: var(--text-lg);
   font-weight: var(--font-semibold);
   color: var(--foreground);
@@ -1734,4 +1738,64 @@ body[data-portal-variant="publica"] #tabla-preguntas td:nth-child(6) {display: n
   }
 
   .asistente-boton {right: var(--space-md); bottom: calc(var(--alto-pie) + var(--space-sm));}
+}
+
+/* Cabeceras ordenables de la tabla «detallado por …»: el botón hereda el estilo del th. */
+.survey-table thead th[data-orden] { padding: 0; }
+.survey-table thead th[data-orden] .th-orden {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  /* La alineación la manda la celda: la primera a la izquierda, el resto centradas. */
+  text-align: inherit;
+  display: block;
+}
+/* El realce al pasar el mouse es el mismo del portal: sube el fondo un escalon de gris
+   (gray-700 -> gray-600), como hacen las filas de la tabla con gray-50. */
+.survey-table thead th[data-orden] .th-orden {
+  border-radius: inherit;
+  transition: background-color 0.2s ease;
+}
+.survey-table thead th[data-orden] .th-orden:hover {
+  background-color: var(--gray-600);
+}
+
+/* El contorno de foco solo aparece al navegar con el teclado: al hacer clic con el ratón
+   el borde blanco se quedaba pegado. Va en blanco porque sobre el fondo oscuro el naranja
+   del resto del portal no se distingue. */
+.survey-table thead th[data-orden] .th-orden:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: -2px;
+}
+.survey-table thead th[data-orden] .th-flecha { font-size: var(--text-sm); line-height: 1; margin-left: 3px; }
+
+/* El filtro de la primera columna y «Limpiar» van en una segunda línea. */
+.salto-filtros { flex-basis: 100%; height: 0; margin: 0; }
+
+/* Las dos distribuciones del ejecutivo van en una sola tarjeta: el título arriba, la barra
+   a todo el ancho y la leyenda debajo. Antes la barra iba dentro de una caja gris propia, que
+   la dejaba estrecha y metía un borde de más. */
+.distribucion-card .csat-distribution {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: var(--space-md) 0 0;
+}
+.distribucion-card .legend { margin-top: var(--space-lg); }
+
+/* Nota de una tarjeta KPI cuyo dato no se recalcula con el filtro (Empleabilidad: se mide
+   una vez por periodo). Va debajo de la línea de tendencia, en gris y pequeña. */
+.survey-kpi-nota {
+  display: block;
+  font-size: var(--text-xs);
+  line-height: 15px;
+  color: var(--muted-foreground);
+  margin-top: 2px;
 }

@@ -242,11 +242,42 @@ function renderMarkdown(md) {
 // dashboards) que bloqueaban encuestas con datos ya generados: 1.2, 1.6, 1.7 y 1.8
 // mostraban "PÁGINA EN CONSTRUCCIÓN" aunque tuvieran sus siete JSON. La fuente ahora
 // es el estado real de los datos (periodos.json de cada nivel).
+// Una página puede limitar qué ítems muestra: `data-portal-items="1.6,1.7,1.8"`.
+function itemsPermitidos() {
+  const lista = (document.body && document.body.getAttribute('data-portal-items')) || '';
+  const ids = lista.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+  return ids.length ? ids : null;
+}
+
+// Una página puede dejar con datos SOLO algunos ítems: `data-portal-solo="1.6,1.7,1.8"`.
+// El menú sigue mostrando todos; los demás abren la página en construcción.
+function itemsSolo() {
+  const lista = (document.body && document.body.getAttribute('data-portal-solo')) || '';
+  const ids = lista.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+  return ids.length ? ids : null;
+}
+
+function variantePortal() {
+  return (document.body && document.body.getAttribute('data-portal-variant')) || '';
+}
+
+// 1.6, 1.7 y 1.8 quedan a la espera del visto bueno de la Dirección de Personal: en la
+// portada pública muestran la misma página que el ítem 1.5, sin dashboard.
+const FASES_EN_ESPERA = ['1.6', '1.7', '1.8'];
+
 function esFaseDeDashboard(phaseId) {
+  const permitidos = itemsPermitidos();
+  if (permitidos && permitidos.indexOf(phaseId) === -1) return false;
+  const solo = itemsSolo();
+  if (solo && solo.indexOf(phaseId) === -1) return false;
+  if (variantePortal() === 'publica' && FASES_EN_ESPERA.indexOf(phaseId) !== -1) return false;
   const d = window.SurveyPortalData || {};
   if (!d.nivelDeFase || !d.tieneDatosDeFase) return false;
   return !!d.nivelDeFase(phaseId) && d.tieneDatosDeFase(phaseId);
 }
+
+// El tablero usa el mismo criterio que el menú para saber qué ítems están en construcción.
+window.__esFaseDeDashboard = esFaseDeDashboard;
 
 // ---------- Artifact fetching ----------
 async function fetchArtifact(filename) {
@@ -290,7 +321,9 @@ function renderSidebar(container) {
   nav.appendChild(el('div', { class: 'sidebar-title', html: '<span class="marca-linea"><span class="marca-insignia">' + rotuloGrupo + '</span></span>' }));
   const ol = el('ol', { class: 'sidebar-list portal-scrollbar' });
 
-  PORTAL_PHASES.forEach((phase, idx) => {
+  const permitidos = itemsPermitidos();
+  PORTAL_PHASES.filter(function (p) { return !permitidos || permitidos.indexOf(p.id) !== -1; })
+    .forEach((phase, idx) => {
     const li = el('li');
     const isActive = state.view === 'phase' && state.activePhaseId === phase.id;
     const btn = el('button', {
@@ -311,8 +344,9 @@ function renderSidebar(container) {
     }
     // Estado real de la fase: con al menos un periodo publicado pasa a «done»; si no,
     // muestra su código.
-    const conDatos = !!(window.SurveyPortalData && window.SurveyPortalData.tieneDatosDeFase
-      && window.SurveyPortalData.tieneDatosDeFase(phase.id));
+    // La insignia sigue a lo que se muestra: un ítem en construcción va en «pending»
+    // aunque su nivel tenga datos publicados.
+    const conDatos = esFaseDeDashboard(phase.id);
     const badge = el('span', {
       class: 'sidebar-badge ' + (conDatos ? 'done' : 'pending'),
       'data-estado': conDatos ? 'done' : 'pending',
@@ -684,15 +718,26 @@ async function init() {
   // Load initial data
   await window.SurveyPortalData.loadPeriodosDeNiveles();
 
-  const periodo = state.activeFile || window.SurveyPortalData.getPeriodoDeFase('1.1');
+  const permitidos = itemsPermitidos() || itemsSolo();
+  if (permitidos && permitidos.length) state.activePhaseId = permitidos[0];
+  const inicial = permitidos ? permitidos[0] : '1.1';
+  const periodo = state.activeFile || window.SurveyPortalData.getPeriodoDeFase(inicial);
   if (periodo) {
-    await window.SurveyPortalData.initSurveyData(window.SurveyPortalData.nivelDeFase('1.1'), periodo, pideCualitativo());
+    await window.SurveyPortalData.initSurveyData(window.SurveyPortalData.nivelDeFase(inicial), periodo, pideCualitativo());
   }
   await window.SurveyPortalData.loadGraduateData();
 
   renderSidebar($('sidebarDesktop'));
   renderSidebar($('sidebarMobile'));
-  window.SurveyPortalDashboard.renderDashboard();
+  const soloEstos = itemsPermitidos() || itemsSolo();
+  // Se deja a mano lo que ofrece esta página (si limita sus ítems) para que el asistente
+  // no responda con encuestas que no se ven aquí.
+  window.__itemsDeLaPagina = soloEstos || null;
+  // Una página puede pedir que se abra en el tablero aunque limite sus ítems
+  // (`data-portal-inicio="dashboard"`).
+  const inicioEnDashboard =
+    ((document.body && document.body.getAttribute('data-portal-inicio')) || '') === 'dashboard';
+  if (!soloEstos || inicioEnDashboard) window.SurveyPortalDashboard.renderDashboard();
 
   // Footer date
   const dateStr = new Date().toLocaleDateString('es-PE', { dateStyle: 'medium' });
@@ -701,6 +746,8 @@ async function init() {
   const ov = getOverview();
   setFooter('footerCompleted', ov.completedCount);
   setFooter('footerTotal', ov.totalCount);
+
+  if (soloEstos && soloEstos.length && !inicioEnDashboard) openPhase(soloEstos[0]);
 }
 
 init();
